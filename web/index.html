@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
   <!--
     If you are serving your web app in a path other than the root, change the
@@ -18,41 +18,1024 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
-
-  <!--
-    Uncomment the tag below to lay the app out underneath the parts of the
-    screen that the device obstructs, such as a display cutout, the rounded
-    corners of the screen, or a home indicator.
-
-    Without it, the browser keeps the app clear of them, and `SafeArea` and
-    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
-    screen, and it is up to the app to keep its own content out of the way,
-    which is what `SafeArea` is for.
-  -->
-  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="狒狒填字 (FFXIV Crossword) — 最终幻想14简体中文填字游戏">
+  <meta name="theme-color" content="#F2ECE0">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="ffxiv_crossword">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="狒狒填字">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>FFXIV Crossword</title>
+  <title>狒狒填字</title>
   <link rel="manifest" href="manifest.json">
+
+  <style>
+    /* Color tokens aligned with lib/ui/ffxiv_theme.dart (light default theme) */
+    :root {
+      --ff-surface: #F6F2E9;
+      --ff-surface-low: #F2ECE0;
+      --ff-surface-lowest: #FFFDF8;
+      --ff-on-surface: #1C2230;
+      --ff-on-surface-variant: #585E6B;
+      --ff-outline: #C2B7A3;
+      --ff-outline-variant: #DDD5C6;
+      --ff-primary: #1E5B94;
+      --ff-primary-light: #357ABD;
+      --ff-gold: #B58938;
+      --ff-gold-dark: #A3792C;
+      --ff-gold-border: #C29B52;
+      --ff-gold-soft: rgba(181, 137, 56, 0.55);
+      --ff-board-backdrop: #1C2331;
+      --ff-cell-bg: #FFFDF8;
+      --ff-cell-highlight: #DCEBF8;
+      --ff-cell-selected: #BEDBF5;
+      --ff-correct-bg: #D9F3E1;
+      --ff-correct-fg: #14532D;
+      --ff-error-bg: #FCE1DF;
+      --ff-error-fg: #8C1D18;
+      --ff-font-sans: "Microsoft YaHei", "PingFang SC", "Noto Sans SC",
+        "Hiragino Sans GB", "Source Han Sans SC", system-ui, -apple-system,
+        sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--ff-surface);
+      color: var(--ff-on-surface);
+      font-family: var(--ff-font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Fullscreen splash overlay matching CrosswordScreen scaffold & AppBar */
+    #ffxiv-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(
+          circle at 50% 42%,
+          rgba(255, 253, 248, 0.85) 0%,
+          rgba(246, 242, 233, 0.96) 58%,
+          var(--ff-surface) 100%
+        );
+      opacity: 1;
+      transition: opacity 280ms ease;
+    }
+
+    #ffxiv-loader.is-hiding {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* AppBar shell matching CrosswordScreen header */
+    .ff-appbar {
+      position: relative;
+      height: 56px;
+      flex: 0 0 56px;
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      background-color: var(--ff-surface-low);
+    }
+
+    .ff-appbar-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ff-appbar-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--ff-gold);
+      flex-shrink: 0;
+    }
+
+    .ff-appbar-title {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ff-on-surface);
+      letter-spacing: 0.01em;
+    }
+
+    /* 3px AppBar bottom progress bar matching CrosswordScreen LinearProgressIndicator */
+    .ff-appbar-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background-color: var(--ff-outline-variant);
+      overflow: hidden;
+    }
+
+    .ff-appbar-progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--ff-primary);
+      transition: width 160ms ease-out, background-color 260ms ease;
+    }
+
+    #ffxiv-loader.is-complete .ff-appbar-progress-fill {
+      background-color: var(--ff-gold);
+    }
+
+    /* Centered stage & FFXIV gilded dialog-style card */
+    .ff-stage {
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 40px;
+    }
+
+    .ff-card {
+      width: min(396px, 100%);
+      padding: 28px 26px 24px;
+      border-radius: 14px;
+      background-color: var(--ff-surface-low);
+      border: 1px solid var(--ff-gold-soft);
+      box-shadow:
+        0 12px 32px rgba(28, 35, 49, 0.08),
+        0 2px 6px rgba(28, 35, 49, 0.05),
+        inset 0 1px 0 rgba(255, 253, 248, 0.75);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Mini 3x3 crossword board emblem using CrosswordGrid palette */
+    .ff-emblem {
+      width: 66px;
+      height: 66px;
+      padding: 5px;
+      border-radius: 11px;
+      background-color: var(--ff-board-backdrop);
+      border: 2px solid var(--ff-gold-border);
+      box-shadow: 0 5px 14px rgba(28, 35, 49, 0.22);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 3px;
+      margin-bottom: 16px;
+    }
+
+    .ff-cell {
+      border-radius: 3px;
+      background-color: var(--ff-cell-bg);
+    }
+
+    .ff-cell--block {
+      background-color: transparent;
+    }
+
+    .ff-cell--hl {
+      background-color: var(--ff-cell-highlight);
+      animation: ff-cell-pulse 1.8s ease-in-out infinite;
+    }
+
+    .ff-cell--hl-2 {
+      animation-delay: 0.25s;
+    }
+
+    .ff-cell--hl-3 {
+      animation-delay: 0.5s;
+    }
+
+    .ff-cell--hl-4 {
+      animation-delay: 0.75s;
+    }
+
+    .ff-cell--selected {
+      background-color: var(--ff-cell-selected);
+      box-shadow: inset 0 0 0 1.5px var(--ff-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 260ms ease, box-shadow 260ms ease;
+    }
+
+    .ff-cell--selected svg {
+      width: 10px;
+      height: 10px;
+      color: var(--ff-primary);
+      transition: color 260ms ease;
+    }
+
+    #ffxiv-loader.is-complete .ff-cell--selected {
+      background-color: var(--ff-correct-bg);
+      box-shadow: inset 0 0 0 1.5px var(--ff-correct-fg);
+    }
+
+    #ffxiv-loader.is-complete .ff-cell--selected svg {
+      color: var(--ff-correct-fg);
+    }
+
+    .ff-card-title {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ff-on-surface);
+      letter-spacing: 0.04em;
+    }
+
+    .ff-card-subtitle {
+      margin: 4px 0 22px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--ff-gold);
+      text-transform: uppercase;
+    }
+
+    /* Main progress bar section */
+    .ff-progress-wrap {
+      width: 100%;
+    }
+
+    .ff-progress-track {
+      position: relative;
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background-color: var(--ff-outline-variant);
+      box-shadow: inset 0 1px 2px rgba(28, 34, 48, 0.1);
+      overflow: hidden;
+    }
+
+    .ff-progress-fill {
+      position: relative;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(
+        90deg,
+        var(--ff-primary) 0%,
+        var(--ff-primary-light) 100%
+      );
+      transition: width 160ms ease-out, background 280ms ease;
+      overflow: hidden;
+    }
+
+    .ff-progress-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.34) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: translateX(-100%);
+      animation: ff-shimmer 1.5s ease-in-out infinite;
+    }
+
+    #ffxiv-loader.is-complete .ff-progress-fill {
+      background: linear-gradient(
+        90deg,
+        var(--ff-gold-dark) 0%,
+        var(--ff-gold-border) 100%
+      );
+    }
+
+    #ffxiv-loader.is-complete .ff-progress-fill::after {
+      animation: none;
+      opacity: 0;
+    }
+
+    .ff-progress-meta {
+      margin-top: 10px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .ff-status {
+      color: var(--ff-on-surface-variant);
+      text-align: left;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ff-detail {
+      color: var(--ff-on-surface-variant);
+      opacity: 0.78;
+      font-variant-numeric: tabular-nums;
+      margin-left: 6px;
+      font-size: 12px;
+    }
+
+    .ff-percent {
+      flex-shrink: 0;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ff-primary);
+      transition: color 260ms ease;
+    }
+
+    #ffxiv-loader.is-complete .ff-percent {
+      color: var(--ff-gold-dark);
+    }
+
+    /* Error state matching CrosswordScreen placeholder error panel */
+    .ff-error {
+      width: 100%;
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background-color: var(--ff-error-bg);
+      color: var(--ff-error-fg);
+      border: 1px solid rgba(140, 29, 24, 0.22);
+      text-align: left;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .ff-error[hidden] {
+      display: none;
+    }
+
+    .ff-error-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .ff-retry-btn {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 16px;
+      border: none;
+      border-radius: 8px;
+      background-color: var(--ff-primary);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: filter 150ms ease;
+    }
+
+    .ff-retry-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    @keyframes ff-shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    @keyframes ff-cell-pulse {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+
+    @media (max-width: 759px) {
+      .ff-appbar {
+        padding: 0 10px;
+      }
+
+      .ff-appbar-brand {
+        gap: 6px;
+      }
+
+      .ff-appbar-icon {
+        width: 16px;
+        height: 16px;
+      }
+
+      .ff-appbar-title {
+        font-size: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ff-cell--hl,
+      .ff-progress-fill::after {
+        animation: none;
+      }
+
+      #ffxiv-loader,
+      .ff-progress-fill,
+      .ff-appbar-progress-fill {
+        transition: none;
+      }
+    }
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
+  <div id="ffxiv-loader" aria-live="polite" aria-busy="true">
+    <header class="ff-appbar" aria-hidden="true">
+      <div class="ff-appbar-brand">
+        <!-- Material auto_awesome icon matching CrosswordScreen AppBar -->
+        <svg class="ff-appbar-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z"/>
+        </svg>
+        <span class="ff-appbar-title">狒狒填字</span>
+      </div>
+      <div class="ff-appbar-progress">
+        <div id="ff-appbar-bar" class="ff-appbar-progress-fill"></div>
+      </div>
+    </header>
 
+    <main class="ff-stage">
+      <section class="ff-card" aria-label="应用加载进度">
+        <div class="ff-emblem" aria-hidden="true">
+          <span class="ff-cell"></span>
+          <span class="ff-cell ff-cell--hl"></span>
+          <span class="ff-cell ff-cell--block"></span>
+          <span class="ff-cell ff-cell--hl ff-cell--hl-2"></span>
+          <span class="ff-cell ff-cell--selected">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z"/>
+            </svg>
+          </span>
+          <span class="ff-cell ff-cell--hl ff-cell--hl-3"></span>
+          <span class="ff-cell ff-cell--block"></span>
+          <span class="ff-cell ff-cell--hl ff-cell--hl-4"></span>
+          <span class="ff-cell"></span>
+        </div>
+
+        <h1 class="ff-card-title">狒狒填字</h1>
+        <p class="ff-card-subtitle">FFXIV CROSSWORD</p>
+
+        <div class="ff-progress-wrap">
+          <div
+            id="ff-progressbar"
+            class="ff-progress-track"
+            role="progressbar"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <div id="ff-bar-fill" class="ff-progress-fill"></div>
+          </div>
+          <div class="ff-progress-meta">
+            <span class="ff-status">
+              <span id="ff-status-text">正在启动引导程序...</span>
+              <span id="ff-detail-text" class="ff-detail"></span>
+            </span>
+            <span id="ff-percent-text" class="ff-percent">0%</span>
+          </div>
+        </div>
+
+        <div id="ff-error-box" class="ff-error" role="alert" hidden>
+          <div class="ff-error-title">资源加载失败</div>
+          <div id="ff-error-msg">网络连接异常或核心脚本加载中断，请检查网络后重试。</div>
+          <button
+            type="button"
+            class="ff-retry-btn"
+            onclick="window.location.reload()"
+          >重新加载</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var loaderEl = document.getElementById('ffxiv-loader');
+      var barFillEl = document.getElementById('ff-bar-fill');
+      var appbarBarEl = document.getElementById('ff-appbar-bar');
+      var progressbarEl = document.getElementById('ff-progressbar');
+      var statusEl = document.getElementById('ff-status-text');
+      var detailEl = document.getElementById('ff-detail-text');
+      var percentEl = document.getElementById('ff-percent-text');
+      var errorBoxEl = document.getElementById('ff-error-box');
+      var errorMsgEl = document.getElementById('ff-error-msg');
+
+      // Stage weights summing to 100% across the Flutter Web startup pipeline.
+      var WEIGHTS = {
+        bootstrap: 5,
+        renderer: 40,
+        appBundle: 30,
+        assets: 20,
+        firstFrame: 5
+      };
+
+      // Estimated uncompressed byte baselines when Content-Length is absent
+      // or represents compressed transfer size (gzip/brotli).
+      var EXPECTED_BYTES = {
+        renderer: 5.5 * 1024 * 1024,
+        appBundle: 3.0 * 1024 * 1024,
+        assets: 1.9 * 1024 * 1024
+      };
+
+      var state = {
+        bootstrap: 0.4,
+        renderer: 0,
+        appBundle: 0,
+        assets: 0,
+        firstFrame: 0,
+        targetPercent: 2,
+        displayedPercent: 2,
+        stageLabel: '正在启动引导程序...',
+        finished: false,
+        failed: false,
+        mainScriptStartMs: 0,
+        mainScriptDone: false,
+        rendererBytesLoaded: 0,
+        rendererBytesTotal: 0,
+        assetBytesLoaded: 0,
+        assetBytesTotal: 0,
+        totalStreamedBytes: 0,
+        totalKnownUncompressedBytes: 0,
+        hasUnknownOrEncodedSize: false,
+        activeDownloads: 0,
+        rafId: 0,
+        trickleTimer: 0,
+        fallbackCheckTimer: 0,
+        viewDetectedAtMs: 0
+      };
+
+      var originalFetch = typeof window.fetch === 'function'
+        ? window.fetch.bind(window)
+        : null;
+      var headObserver = null;
+
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+
+      function formatBytes(bytes) {
+        if (bytes < 1024 * 1024) {
+          return (bytes / 1024).toFixed(0) + ' KB';
+        }
+        return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+      }
+
+      function classifyUrl(rawUrl) {
+        if (!rawUrl) return null;
+        var url = rawUrl.toLowerCase();
+        if (
+          url.indexOf('canvaskit') !== -1 ||
+          url.indexOf('skwasm') !== -1 ||
+          url.indexOf('wimp.wasm') !== -1
+        ) {
+          return 'renderer';
+        }
+        if (
+          url.indexOf('main.dart.wasm') !== -1 ||
+          url.indexOf('main.dart.mjs') !== -1 ||
+          url.indexOf('main.dart.js') !== -1
+        ) {
+          return 'appBundle';
+        }
+        if (
+          url.indexOf('/assets/') !== -1 ||
+          url.indexOf('assetmanifest') !== -1 ||
+          url.indexOf('fontmanifest') !== -1 ||
+          url.endsWith('.ttf') ||
+          url.endsWith('.otf') ||
+          url.endsWith('.frag') ||
+          url.endsWith('.json')
+        ) {
+          return 'assets';
+        }
+        return null;
+      }
+
+      function recomputeTarget() {
+        if (state.finished) {
+          state.targetPercent = 100;
+          return;
+        }
+
+        // If later stages have already started (e.g. renderer served from
+        // cross-origin storage or browser cache), credit prior stages.
+        var effectiveBootstrap = state.bootstrap;
+        var effectiveRenderer = state.renderer;
+        var effectiveBundle = state.appBundle;
+
+        if (state.assets > 0) {
+          effectiveBootstrap = 1;
+          effectiveBundle = 1;
+          if (effectiveRenderer === 0) {
+            effectiveRenderer = 1;
+          }
+        } else if (state.mainScriptDone) {
+          effectiveBootstrap = 1;
+          effectiveBundle = 1;
+        }
+
+        var raw =
+          effectiveBootstrap * WEIGHTS.bootstrap +
+          effectiveRenderer * WEIGHTS.renderer +
+          effectiveBundle * WEIGHTS.appBundle +
+          state.assets * WEIGHTS.assets +
+          state.firstFrame * WEIGHTS.firstFrame;
+
+        // Keep progress monotonic and reserve the final 4% for first frame.
+        var capped = Math.min(96, raw);
+        if (capped > state.targetPercent) {
+          state.targetPercent = capped;
+        }
+
+        // Select the most informative stage label.
+        if (state.assets > 0) {
+          state.stageLabel = '正在加载字体与艾欧泽亚词库...';
+        } else if (state.mainScriptDone && effectiveRenderer >= 0.95) {
+          state.stageLabel = '正在初始化渲染引擎...';
+        } else if (state.renderer > 0 || state.mainScriptStartMs > 0) {
+          state.stageLabel = '正在加载渲染引擎与核心脚本...';
+        } else if (state.bootstrap >= 1) {
+          state.stageLabel = '正在准备运行环境...';
+        }
+      }
+
+      function renderUi() {
+        var rounded = Math.round(state.displayedPercent);
+        var widthStr = state.displayedPercent.toFixed(1) + '%';
+        barFillEl.style.width = widthStr;
+        appbarBarEl.style.width = widthStr;
+        progressbarEl.setAttribute('aria-valuenow', String(rounded));
+        percentEl.textContent = rounded + '%';
+        statusEl.textContent = state.stageLabel;
+
+        if (state.finished) {
+          detailEl.textContent = '';
+        } else if (state.totalStreamedBytes > 32 * 1024) {
+          if (
+            !state.hasUnknownOrEncodedSize &&
+            state.totalKnownUncompressedBytes >= state.totalStreamedBytes &&
+            state.totalKnownUncompressedBytes > 0
+          ) {
+            detailEl.textContent =
+              formatBytes(state.totalStreamedBytes) +
+              ' / ' +
+              formatBytes(state.totalKnownUncompressedBytes);
+          } else {
+            detailEl.textContent = formatBytes(state.totalStreamedBytes);
+          }
+        }
+      }
+
+      function tickAnimation() {
+        var diff = state.targetPercent - state.displayedPercent;
+        if (Math.abs(diff) < 0.15) {
+          state.displayedPercent = state.targetPercent;
+        } else {
+          // Smooth easing toward target while staying responsive.
+          state.displayedPercent += diff * (state.finished ? 0.35 : 0.16);
+        }
+
+        renderUi();
+
+        if (!state.finished || state.displayedPercent < 99.9) {
+          state.rafId = window.requestAnimationFrame(tickAnimation);
+        } else {
+          state.rafId = 0;
+        }
+      }
+
+      function ensureAnimationRunning() {
+        if (!state.rafId) {
+          state.rafId = window.requestAnimationFrame(tickAnimation);
+        }
+      }
+
+      function computeBucketRatio(loaded, knownTotal, expectedBaseline, done) {
+        if (done) return 1;
+        if (knownTotal > 0 && loaded <= knownTotal) {
+          return clamp(loaded / knownTotal, 0, 0.98);
+        }
+        // Asymptotic curve prevents overshoot when compressed or unknown size.
+        var denominator = Math.max(expectedBaseline, loaded * 1.15);
+        return clamp(1 - Math.exp(-loaded / (denominator * 0.55)), 0, 0.95);
+      }
+
+      function trackResponseStream(category, response) {
+        if (!response || !response.ok || !response.body || typeof response.clone !== 'function') {
+          if (category === 'renderer') state.renderer = Math.max(state.renderer, 0.9);
+          if (category === 'appBundle') state.appBundle = Math.max(state.appBundle, 0.9);
+          if (category === 'assets') state.assets = Math.max(state.assets, 0.5);
+          recomputeTarget();
+          return;
+        }
+
+        var contentLengthHeader = response.headers.get('content-length');
+        var contentEncoding = response.headers.get('content-encoding');
+        var parsedLength = contentLengthHeader ? parseInt(contentLengthHeader, 10) : 0;
+        var hasReliableTotal =
+          !contentEncoding &&
+          Number.isFinite(parsedLength) &&
+          parsedLength > 0;
+
+        if (hasReliableTotal) {
+          state.totalKnownUncompressedBytes += parsedLength;
+          if (category === 'renderer') state.rendererBytesTotal += parsedLength;
+          if (category === 'assets') state.assetBytesTotal += parsedLength;
+        } else {
+          state.hasUnknownOrEncodedSize = true;
+        }
+
+        var clone;
+        try {
+          clone = response.clone();
+        } catch (_) {
+          return;
+        }
+
+        var reader = clone.body && clone.body.getReader
+          ? clone.body.getReader()
+          : null;
+        if (!reader) return;
+
+        state.activeDownloads += 1;
+        var resourceLoaded = 0;
+
+        function pump() {
+          return reader.read().then(function (chunk) {
+            if (state.finished) {
+              try { reader.cancel(); } catch (_) {}
+              return;
+            }
+
+            if (chunk.done) {
+              state.activeDownloads = Math.max(0, state.activeDownloads - 1);
+              if (category === 'renderer') {
+                state.renderer = 1;
+              } else if (category === 'appBundle') {
+                state.appBundle = 1;
+                state.mainScriptDone = true;
+              } else if (category === 'assets') {
+                var assetRatio = computeBucketRatio(
+                  state.assetBytesLoaded,
+                  state.assetBytesTotal,
+                  EXPECTED_BYTES.assets,
+                  state.activeDownloads === 0 && state.assetBytesLoaded > 100 * 1024
+                );
+                state.assets = Math.max(state.assets, assetRatio);
+              }
+              recomputeTarget();
+              return;
+            }
+
+            var byteLen = chunk.value ? chunk.value.byteLength : 0;
+            resourceLoaded += byteLen;
+            state.totalStreamedBytes += byteLen;
+
+            if (hasReliableTotal && resourceLoaded > parsedLength) {
+              // Server sent decompressed stream larger than Content-Length.
+              state.hasUnknownOrEncodedSize = true;
+            }
+
+            if (category === 'renderer') {
+              state.rendererBytesLoaded += byteLen;
+              state.renderer = Math.max(
+                state.renderer,
+                computeBucketRatio(
+                  state.rendererBytesLoaded,
+                  state.hasUnknownOrEncodedSize ? 0 : state.rendererBytesTotal,
+                  EXPECTED_BYTES.renderer,
+                  false
+                )
+              );
+            } else if (category === 'appBundle') {
+              state.appBundle = Math.max(
+                state.appBundle,
+                computeBucketRatio(
+                  resourceLoaded,
+                  hasReliableTotal && !state.hasUnknownOrEncodedSize ? parsedLength : 0,
+                  EXPECTED_BYTES.appBundle,
+                  false
+                )
+              );
+            } else if (category === 'assets') {
+              state.assetBytesLoaded += byteLen;
+              state.assets = Math.max(
+                state.assets,
+                computeBucketRatio(
+                  state.assetBytesLoaded,
+                  state.hasUnknownOrEncodedSize ? 0 : state.assetBytesTotal,
+                  EXPECTED_BYTES.assets,
+                  false
+                )
+              );
+            }
+
+            recomputeTarget();
+            return pump();
+          }).catch(function () {
+            state.activeDownloads = Math.max(0, state.activeDownloads - 1);
+          });
+        }
+
+        pump();
+      }
+
+      // Wrap window.fetch during startup only; restored immediately on first frame.
+      if (originalFetch) {
+        window.fetch = function (input, init) {
+          var url = typeof input === 'string'
+            ? input
+            : (input && typeof input.url === 'string' ? input.url : '');
+          var category = classifyUrl(url);
+          var fetchPromise = originalFetch(input, init);
+
+          if (category && !state.finished) {
+            fetchPromise.then(function (response) {
+              if (!state.finished) {
+                trackResponseStream(category, response);
+              }
+            }).catch(function () {
+              // Allow Flutter's loader to handle fetch errors normally.
+            });
+          }
+
+          return fetchPromise;
+        };
+      }
+
+      // Observe <script src="...main.dart.js"> injected by flutter_bootstrap.js.
+      function attachMainScriptTracker(scriptEl) {
+        if (!scriptEl || scriptEl.__ffTracked) return;
+        scriptEl.__ffTracked = true;
+        state.bootstrap = 1;
+        state.mainScriptStartMs = Date.now();
+        state.appBundle = Math.max(state.appBundle, 0.08);
+        recomputeTarget();
+
+        scriptEl.addEventListener('load', function () {
+          state.mainScriptDone = true;
+          state.appBundle = 1;
+          recomputeTarget();
+        }, { once: true });
+
+        scriptEl.addEventListener('error', function () {
+          showError('核心应用脚本 (main.dart.js) 加载失败，请刷新页面重试。');
+        }, { once: true });
+      }
+
+      if (typeof MutationObserver === 'function') {
+        headObserver = new MutationObserver(function (mutations) {
+          for (var i = 0; i < mutations.length; i++) {
+            var added = mutations[i].addedNodes;
+            for (var j = 0; j < added.length; j++) {
+              var node = added[j];
+              if (
+                node &&
+                node.tagName === 'SCRIPT' &&
+                typeof node.src === 'string' &&
+                node.src.toLowerCase().indexOf('main.dart.js') !== -1
+              ) {
+                attachMainScriptTracker(node);
+              }
+            }
+          }
+        });
+        headObserver.observe(document.head || document.documentElement, {
+          childList: true
+        });
+      }
+
+      // Gentle time-based trickle for script-tag downloads and shader warm-up
+      // so the bar stays responsive even when WASM is served from cache.
+      state.trickleTimer = window.setInterval(function () {
+        if (state.finished || state.failed) return;
+
+        if (state.mainScriptStartMs > 0 && !state.mainScriptDone) {
+          var elapsed = Date.now() - state.mainScriptStartMs;
+          var estimatedScriptRatio = clamp(
+            0.08 + 0.82 * (1 - Math.exp(-elapsed / 3500)),
+            0.08,
+            0.9
+          );
+          if (estimatedScriptRatio > state.appBundle) {
+            state.appBundle = estimatedScriptRatio;
+            recomputeTarget();
+          }
+        } else if (state.mainScriptDone && state.assets < 0.88) {
+          // Advance gently while engine initializes fonts and compiles shaders.
+          state.assets = Math.min(0.88, state.assets + 0.04);
+          recomputeTarget();
+        }
+      }, 220);
+
+      // Safety fallback in case a custom build renders flutter-view without
+      // dispatching flutter-first-frame.
+      state.fallbackCheckTimer = window.setInterval(function () {
+        if (state.finished || state.failed) return;
+        var flutterView = document.querySelector('flutter-view, flt-glass-pane');
+        if (flutterView) {
+          if (!state.viewDetectedAtMs) {
+            state.viewDetectedAtMs = Date.now();
+          } else if (Date.now() - state.viewDetectedAtMs > 1800) {
+            completeLoading();
+          }
+        }
+      }, 400);
+
+      function cleanupInstrumentation() {
+        if (originalFetch && window.fetch !== originalFetch) {
+          window.fetch = originalFetch;
+        }
+        if (headObserver) {
+          headObserver.disconnect();
+          headObserver = null;
+        }
+        if (state.trickleTimer) {
+          window.clearInterval(state.trickleTimer);
+          state.trickleTimer = 0;
+        }
+        if (state.fallbackCheckTimer) {
+          window.clearInterval(state.fallbackCheckTimer);
+          state.fallbackCheckTimer = 0;
+        }
+      }
+
+      function showError(message) {
+        if (state.finished) return;
+        state.failed = true;
+        cleanupInstrumentation();
+        statusEl.textContent = '加载中断';
+        detailEl.textContent = '';
+        errorMsgEl.textContent = message;
+        errorBoxEl.hidden = false;
+        loaderEl.setAttribute('aria-busy', 'false');
+      }
+
+      function completeLoading() {
+        if (state.finished) return;
+        state.finished = true;
+        state.bootstrap = 1;
+        state.renderer = 1;
+        state.appBundle = 1;
+        state.assets = 1;
+        state.firstFrame = 1;
+        state.targetPercent = 100;
+        state.displayedPercent = 100;
+        state.stageLabel = '准备就绪';
+
+        cleanupInstrumentation();
+        renderUi();
+
+        loaderEl.classList.add('is-complete');
+        loaderEl.setAttribute('aria-busy', 'false');
+
+        // Brief pause so the completed gold bar is visible before fading out.
+        window.setTimeout(function () {
+          loaderEl.classList.add('is-hiding');
+          window.setTimeout(function () {
+            if (loaderEl && loaderEl.parentNode) {
+              loaderEl.parentNode.removeChild(loaderEl);
+            }
+            delete window.__ffxivLoader;
+          }, 320);
+        }, 160);
+      }
+
+      window.addEventListener('flutter-first-frame', completeLoading, { once: true });
+
+      window.__ffxivLoader = {
+        onBootstrapLoad: function () {
+          state.bootstrap = 1;
+          recomputeTarget();
+        },
+        onBootstrapError: function () {
+          showError('引导脚本 (flutter_bootstrap.js) 加载失败，请检查网络连接后重试。');
+        }
+      };
+
+      renderUi();
+      ensureAnimationRunning();
+    })();
+  </script>
+
+  <!--
+    Flutter web bootstrap script.
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <script src="flutter_bootstrap.js" async></script>
+  <script
+    src="flutter_bootstrap.js"
+    async
+    onload="window.__ffxivLoader && window.__ffxivLoader.onBootstrapLoad()"
+    onerror="window.__ffxivLoader && window.__ffxivLoader.onBootstrapError()"
+  ></script>
 </body>
 </html>
