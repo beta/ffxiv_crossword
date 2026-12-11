@@ -103,6 +103,7 @@ CrosswordPuzzle buildValidTestPuzzle({
     }
     entries.add(
       PlacedEntry(
+        id: 'test_$i',
         number: numbers[GridPoint(row, col)]!,
         direction: dir,
         row: row,
@@ -129,6 +130,22 @@ CrosswordPuzzle buildValidTestPuzzle({
     date: date ?? (mode.isDaily ? '2026-12-11' : null),
   );
 }
+
+/// Builds a [Lexicon] containing every [PlacedEntry] in [puzzle] keyed by its
+/// `id`, for testing `daily_puzzles.json` ID-reference resolution.
+Lexicon buildTestLexiconForPuzzle(CrosswordPuzzle puzzle) => Lexicon(
+  version: 1,
+  entries: [
+    for (final entry in puzzle.entries)
+      LexiconEntry(
+        id: entry.id!,
+        answer: entry.answer,
+        clue: entry.clue,
+        category: entry.category,
+        difficulty: entry.difficulty,
+      ),
+  ],
+);
 
 /// Builds a rich Simplified Chinese FFXIV-styled test [Lexicon] with plenty of
 /// Easy, Medium, and Hard entries sharing common Hanzi characters so the

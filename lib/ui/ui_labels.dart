@@ -58,4 +58,11 @@ String categoryLabel(LexiconCategory category) => switch (category) {
   LexiconCategory.seasonalEvents => '季节活动',
   LexiconCategory.currenciesItems => '货币与道具',
   LexiconCategory.statusesMechanics => '状态与机制',
+  LexiconCategory.housing => '房屋系统',
+  LexiconCategory.equipmentGlamour => '装备与幻化',
+  LexiconCategory.questsChronicles => '任务与编年史',
+  LexiconCategory.craftingGathering => '制作与采集',
+  LexiconCategory.socialCommunity => '社交与社区',
+  LexiconCategory.goldSaucer => '金碟游乐场',
+  LexiconCategory.behindTheScenes => '幕后与开发',
 };

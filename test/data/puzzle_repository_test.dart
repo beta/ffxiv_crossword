@@ -8,7 +8,7 @@ void main() {
 
   group('Bundled FFXIV assets', () {
     test(
-      'lexicon.json passes domain validation and covers all 14 categories',
+      'lexicon.json passes domain validation and covers all 21 categories',
       () async {
         const validator = PuzzleValidator();
         final repo = PuzzleRepository();
@@ -51,7 +51,9 @@ void main() {
         isTrue,
         reason: 'Daily bundle validation failed: ${result.issues}',
       );
-      expect(bundle.puzzles.length, greaterThanOrEqualTo(14));
+      expect(bundle.puzzles.length, 212);
+      expect(bundle.findByDate('2026-12-01'), isNotNull);
+      expect(bundle.findByDate('2027-06-30'), isNotNull);
     });
   });
 
@@ -85,7 +87,7 @@ void main() {
       final latestFallback = await repoFuture.loadPuzzle(
         GameMode.dailyRoulette,
       );
-      expect(latestFallback.date, '2026-12-31');
+      expect(latestFallback.date, '2027-06-30');
 
       final repoPast = PuzzleRepository(clock: () => DateTime(2025, 1, 1));
       final earliestFallback = await repoPast.loadPuzzle(

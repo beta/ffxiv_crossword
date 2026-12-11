@@ -73,11 +73,12 @@ void main() {
   });
 
   group('DailyPuzzleBundle JSON codec', () {
-    test('round-trips daily_puzzles.json with exact schema keys', () {
+    test('round-trips daily_puzzles.json using lexicon entry IDs', () {
       final puzzle = buildValidTestPuzzle(
         mode: GameMode.dailyRoulette,
         date: '2026-12-11',
       );
+      final lexicon = buildTestLexiconForPuzzle(puzzle);
       final bundle = DailyPuzzleBundle(version: 1, puzzles: [puzzle]);
 
       final encoded = encodeDailyPuzzlesJson(bundle, pretty: true);
@@ -93,19 +94,11 @@ void main() {
           (rawPuzzle['entries'] as List<dynamic>).first as Map<String, dynamic>;
       expect(
         rawEntry.keys,
-        unorderedEquals([
-          'number',
-          'direction',
-          'row',
-          'col',
-          'answer',
-          'clue',
-          'category',
-          'difficulty',
-        ]),
+        unorderedEquals(['number', 'direction', 'row', 'col', 'id']),
       );
+      expect(rawEntry['id'], puzzle.entries.first.id);
 
-      final decoded = decodeDailyPuzzlesJson(encoded);
+      final decoded = decodeDailyPuzzlesJson(encoded, lexicon: lexicon);
       expect(decoded.version, 1);
       expect(decoded.puzzles.length, 1);
       expect(decoded.findByDate('2026-12-11'), isNotNull);
@@ -120,25 +113,52 @@ void main() {
       expect(validator.validateDailyBundle(decoded).isValid, isTrue);
     });
 
-    test(
-      'rejects serializing daily puzzle without date and malformed JSON',
-      () {
-        final undated = buildValidTestPuzzle(mode: GameMode.raids);
-        expect(() => dailyPuzzleToJson(undated), throwsArgumentError);
+    test('rejects missing date, missing entry id, unknown lexicon id, and '
+        'malformed JSON', () {
+      final emptyLexicon = Lexicon(version: 1, entries: const []);
+      final undated = buildValidTestPuzzle(mode: GameMode.raids);
+      expect(() => dailyPuzzleToJson(undated), throwsArgumentError);
 
-        expect(() => decodeDailyPuzzlesJson('[]'), throwsFormatException);
-        expect(
-          () => decodeDailyPuzzlesJson('{"version": 99, "puzzles": []}'),
-          throwsFormatException,
-        );
-        expect(
-          () => decodeDailyPuzzlesJson(
-            '{"version": 1, "puzzles": [{"date": "2026-12-11", "width": "15", '
-            '"height": 15, "entries": []}]}',
-          ),
-          throwsFormatException,
-        );
-      },
-    );
+      final entryWithoutId = PlacedEntry(
+        number: 1,
+        direction: Direction.across,
+        row: 0,
+        col: 0,
+        answer: '骑士',
+        clue: '测试线索',
+        category: LexiconCategory.jobsClasses,
+        difficulty: Difficulty.easy,
+      );
+      expect(() => placedEntryToJson(entryWithoutId), throwsArgumentError);
+
+      expect(
+        () => decodeDailyPuzzlesJson('[]', lexicon: emptyLexicon),
+        throwsFormatException,
+      );
+      expect(
+        () => decodeDailyPuzzlesJson(
+          '{"version": 99, "puzzles": []}',
+          lexicon: emptyLexicon,
+        ),
+        throwsFormatException,
+      );
+      expect(
+        () => decodeDailyPuzzlesJson(
+          '{"version": 1, "puzzles": [{"date": "2026-12-11", "width": "15", '
+          '"height": 15, "entries": []}]}',
+          lexicon: emptyLexicon,
+        ),
+        throwsFormatException,
+      );
+      expect(
+        () => decodeDailyPuzzlesJson(
+          '{"version": 1, "puzzles": [{"date": "2026-12-11", "width": 15, '
+          '"height": 15, "entries": [{"number": 1, "direction": "across", '
+          '"row": 0, "col": 0, "id": "missing_id"}]}]}',
+          lexicon: emptyLexicon,
+        ),
+        throwsFormatException,
+      );
+    });
   });
 }

@@ -67,13 +67,17 @@ Map<String, dynamic> lexiconEntryToJson(LexiconEntry entry) =>
       'difficulty': entry.difficulty.key,
     };
 
-/// Parses a `daily_puzzles.json` string into a [DailyPuzzleBundle].
+/// Parses a `daily_puzzles.json` string into a [DailyPuzzleBundle], resolving
+/// each entry's `id` against [lexicon].
 ///
 /// Throws [FormatException] on malformed JSON, unsupported schema versions,
-/// missing fields, wrong types, or invalid enum keys.
-DailyPuzzleBundle decodeDailyPuzzlesJson(String source) {
+/// missing fields, wrong types, invalid enum keys, or unknown lexicon IDs.
+DailyPuzzleBundle decodeDailyPuzzlesJson(
+  String source, {
+  required Lexicon lexicon,
+}) {
   final decoded = _decodeObject(source, 'daily_puzzles');
-  return dailyPuzzleBundleFromJson(decoded);
+  return dailyPuzzleBundleFromJson(decoded, lexicon: lexicon);
 }
 
 /// Serializes [bundle] into a `daily_puzzles.json` string.
@@ -82,8 +86,12 @@ String encodeDailyPuzzlesJson(
   bool pretty = false,
 }) => _encodeObject(dailyPuzzleBundleToJson(bundle), pretty: pretty);
 
-/// Parses a decoded `daily_puzzles.json` object into a [DailyPuzzleBundle].
-DailyPuzzleBundle dailyPuzzleBundleFromJson(Map<String, dynamic> json) {
+/// Parses a decoded `daily_puzzles.json` object into a [DailyPuzzleBundle],
+/// resolving each placed entry's `id` against [lexicon].
+DailyPuzzleBundle dailyPuzzleBundleFromJson(
+  Map<String, dynamic> json, {
+  required Lexicon lexicon,
+}) {
   final version = _requireInt(json, 'version', 'daily_puzzles');
   if (version != PuzzleValidator.supportedSchemaVersion) {
     throw FormatException(
@@ -96,6 +104,7 @@ DailyPuzzleBundle dailyPuzzleBundleFromJson(Map<String, dynamic> json) {
     for (var i = 0; i < rawPuzzles.length; i++)
       dailyPuzzleFromJson(
         _requireMapElement(rawPuzzles[i], 'daily_puzzles.puzzles[$i]'),
+        lexicon: lexicon,
       ),
   ];
   return DailyPuzzleBundle(version: version, puzzles: puzzles);
@@ -108,8 +117,12 @@ Map<String, dynamic> dailyPuzzleBundleToJson(DailyPuzzleBundle bundle) =>
       'puzzles': bundle.puzzles.map(dailyPuzzleToJson).toList(growable: false),
     };
 
-/// Parses a single puzzle object from `daily_puzzles.json`.
-CrosswordPuzzle dailyPuzzleFromJson(Map<String, dynamic> json) {
+/// Parses a single puzzle object from `daily_puzzles.json`, resolving each
+/// entry's `id` against [lexicon].
+CrosswordPuzzle dailyPuzzleFromJson(
+  Map<String, dynamic> json, {
+  required Lexicon lexicon,
+}) {
   const ctx = 'daily puzzle';
   final date = _requireString(json, 'date', ctx);
   final width = _requireInt(json, 'width', ctx);
@@ -119,6 +132,7 @@ CrosswordPuzzle dailyPuzzleFromJson(Map<String, dynamic> json) {
     for (var i = 0; i < rawEntries.length; i++)
       placedEntryFromJson(
         _requireMapElement(rawEntries[i], '$ctx.entries[$i]'),
+        lexicon: lexicon,
       ),
   ];
 
@@ -133,7 +147,8 @@ CrosswordPuzzle dailyPuzzleFromJson(Map<String, dynamic> json) {
 
 /// Converts a Daily Roulette [puzzle] to a JSON-encodable map.
 ///
-/// Throws [ArgumentError] if [puzzle.date] is `null`.
+/// Throws [ArgumentError] if [puzzle.date] is `null` or any entry lacks a
+/// lexicon `id`.
 Map<String, dynamic> dailyPuzzleToJson(CrosswordPuzzle puzzle) {
   final date = puzzle.date;
   if (date == null) {
@@ -151,32 +166,52 @@ Map<String, dynamic> dailyPuzzleToJson(CrosswordPuzzle puzzle) {
   };
 }
 
-/// Parses a single placed entry object from `daily_puzzles.json`.
-PlacedEntry placedEntryFromJson(Map<String, dynamic> json) {
+/// Parses a single placed entry object from `daily_puzzles.json`, resolving
+/// `answer`, `clue`, `category`, and `difficulty` from [lexicon] by `id`.
+PlacedEntry placedEntryFromJson(
+  Map<String, dynamic> json, {
+  required Lexicon lexicon,
+}) {
   const ctx = 'placed entry';
+  final id = _requireString(json, 'id', ctx);
+  final lexiconEntry = lexicon.findById(id);
+  if (lexiconEntry == null) {
+    throw FormatException('Unknown lexicon entry ID "$id" in $ctx.');
+  }
   return PlacedEntry(
+    id: lexiconEntry.id,
     number: _requireInt(json, 'number', ctx),
     direction: Direction.fromKey(_requireString(json, 'direction', ctx)),
     row: _requireInt(json, 'row', ctx),
     col: _requireInt(json, 'col', ctx),
-    answer: _requireString(json, 'answer', ctx),
-    clue: _requireString(json, 'clue', ctx),
-    category: LexiconCategory.fromKey(_requireString(json, 'category', ctx)),
-    difficulty: Difficulty.fromKey(_requireString(json, 'difficulty', ctx)),
+    answer: lexiconEntry.answer,
+    clue: lexiconEntry.clue,
+    category: lexiconEntry.category,
+    difficulty: lexiconEntry.difficulty,
   );
 }
 
-/// Converts [entry] to a JSON-encodable map.
-Map<String, dynamic> placedEntryToJson(PlacedEntry entry) => <String, dynamic>{
-  'number': entry.number,
-  'direction': entry.direction.key,
-  'row': entry.row,
-  'col': entry.col,
-  'answer': entry.answer,
-  'clue': entry.clue,
-  'category': entry.category.key,
-  'difficulty': entry.difficulty.key,
-};
+/// Converts [entry] to a JSON-encodable map referencing its lexicon [id].
+///
+/// Throws [ArgumentError] if [entry.id] is `null` or empty.
+Map<String, dynamic> placedEntryToJson(PlacedEntry entry) {
+  final id = entry.id;
+  if (id == null || id.isEmpty) {
+    throw ArgumentError.value(
+      entry,
+      'entry',
+      'Cannot serialize a placed entry without a lexicon id to '
+          'daily_puzzles.json.',
+    );
+  }
+  return <String, dynamic>{
+    'number': entry.number,
+    'direction': entry.direction.key,
+    'row': entry.row,
+    'col': entry.col,
+    'id': id,
+  };
+}
 
 Map<String, dynamic> _decodeObject(String source, String context) {
   final dynamic decoded = jsonDecode(source);

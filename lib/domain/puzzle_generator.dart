@@ -504,6 +504,7 @@ class PuzzleGenerator {
       final number = clueNumbers[GridPoint(normRow, normCol)]!;
       final entry = p.indexed.entry;
       return PlacedEntry(
+        id: entry.id,
         number: number,
         direction: p.direction,
         row: normRow,

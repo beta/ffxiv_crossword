@@ -31,17 +31,16 @@ Bundled as Flutter assets under `assets/` (registered in `pubspec.yaml`):
 | `id` | `string` | Unique stable ASCII identifier. |
 | `answer` | `string` | Official Simplified Chinese name; 2–15 chars; punctuation & whitespace stripped (see `.agent/context/lexicon-spec.md`). |
 | `clue` | `string` | Non-empty Simplified Chinese clue. |
-| `category` | `string` | One of the 14 canonical category keys below. |
+| `category` | `string` | One of the 21 canonical category keys below. |
 | `difficulty` | `string` | `"easy"`, `"medium"`, or `"hard"`. |
 
-### Canonical Category Keys (14)
+### Canonical Category Keys (21)
 
-Mapped 1-to-1 with `.agent/context/lexicon-spec.md`:
-`regions_locations`, `npc_names`, `jobs_classes`, `actions_skills`, `duties_pvp`, `boss_names`, `gameplay_systems`, `factions_organizations`, `races_allied_societies`, `lore_the_twelve`, `mounts_minions`, `seasonal_events`, `currencies_items`, `statuses_mechanics`.
+`regions_locations`, `npc_names`, `jobs_classes`, `actions_skills`, `duties_pvp`, `boss_names`, `gameplay_systems`, `factions_organizations`, `races_allied_societies`, `lore_the_twelve`, `mounts_minions`, `seasonal_events`, `currencies_items`, `statuses_mechanics`, `housing`, `equipment_glamour`, `quests_chronicles`, `crafting_gathering`, `social_community`, `gold_saucer`, `behind_the_scenes`.
 
 ## Daily Puzzles Schema (`assets/daily_puzzles.json`)
 
-Pre-authored puzzles embed entry text directly so daily puzzles remain immutable if `lexicon.json` changes.
+Pre-authored puzzles reference lexicon entries by `id` and resolve `answer`, `clue`, `category`, and `difficulty` from `assets/lexicon.json` at decode time.
 
 ```json
 {
@@ -57,10 +56,7 @@ Pre-authored puzzles embed entry text directly so daily puzzles remain immutable
           "direction": "across",
           "row": 0,
           "col": 2,
-          "answer": "<normalized_zh_answer>",
-          "clue": "<zh_clue>",
-          "category": "regions_locations",
-          "difficulty": "easy"
+          "id": "loc_limsa_lominsa"
         }
       ]
     }
@@ -76,6 +72,7 @@ Pre-authored puzzles embed entry text directly so daily puzzles remain immutable
 | `entries[].number` | `int` | 1-based clue number assigned in row-major order by unique start `(row, col)`. |
 | `entries[].direction` | `string` | `"across"` or `"down"`. |
 | `entries[].row`, `col` | `int` | 0-based start coordinates within grid bounds. |
+| `entries[].id` | `string` | Lexicon entry ID referencing `assets/lexicon.json`. |
 
 ## Grid & Generator Invariants
 

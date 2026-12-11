@@ -41,7 +41,14 @@ enum LexiconCategory {
   mountsMinions('mounts_minions'),
   seasonalEvents('seasonal_events'),
   currenciesItems('currencies_items'),
-  statusesMechanics('statuses_mechanics');
+  statusesMechanics('statuses_mechanics'),
+  housing('housing'),
+  equipmentGlamour('equipment_glamour'),
+  questsChronicles('quests_chronicles'),
+  craftingGathering('crafting_gathering'),
+  socialCommunity('social_community'),
+  goldSaucer('gold_saucer'),
+  behindTheScenes('behind_the_scenes');
 
   const LexiconCategory(this.key);
 
@@ -239,6 +246,19 @@ class Lexicon {
   final int version;
   final List<LexiconEntry> entries;
 
+  late final Map<String, LexiconEntry> _entriesById = _buildEntriesById();
+
+  Map<String, LexiconEntry> _buildEntriesById() {
+    final map = <String, LexiconEntry>{};
+    for (final entry in entries) {
+      map.putIfAbsent(entry.id, () => entry);
+    }
+    return Map<String, LexiconEntry>.unmodifiable(map);
+  }
+
+  /// Returns the lexicon entry with [id], or `null` if not present.
+  LexiconEntry? findById(String id) => _entriesById[id];
+
   /// Returns entries matching [difficulty].
   List<LexiconEntry> byDifficulty(Difficulty difficulty) => entries
       .where((entry) => entry.difficulty == difficulty)
@@ -254,6 +274,7 @@ class Lexicon {
 /// [number].
 class PlacedEntry {
   PlacedEntry({
+    this.id,
     required this.number,
     required this.direction,
     required this.row,
@@ -264,6 +285,9 @@ class PlacedEntry {
     required this.difficulty,
   }) : characters = splitUnicodeChars(answer);
 
+  /// Optional stable lexicon entry ID (`assets/lexicon.json`), present on
+  /// entries resolved from `daily_puzzles.json` or generated from a [Lexicon].
+  final String? id;
   final int number;
   final Direction direction;
   final int row;
@@ -306,21 +330,24 @@ class PlacedEntry {
     }
   }
 
-  /// Creates a copy of this entry with an updated [number] or origin.
-  PlacedEntry copyWith({int? number, int? row, int? col}) => PlacedEntry(
-    number: number ?? this.number,
-    direction: direction,
-    row: row ?? this.row,
-    col: col ?? this.col,
-    answer: answer,
-    clue: clue,
-    category: category,
-    difficulty: difficulty,
-  );
+  /// Creates a copy of this entry with an updated [id], [number], or origin.
+  PlacedEntry copyWith({String? id, int? number, int? row, int? col}) =>
+      PlacedEntry(
+        id: id ?? this.id,
+        number: number ?? this.number,
+        direction: direction,
+        row: row ?? this.row,
+        col: col ?? this.col,
+        answer: answer,
+        clue: clue,
+        category: category,
+        difficulty: difficulty,
+      );
 
   @override
   bool operator ==(Object other) =>
       other is PlacedEntry &&
+      other.id == id &&
       other.number == number &&
       other.direction == direction &&
       other.row == row &&
@@ -332,6 +359,7 @@ class PlacedEntry {
 
   @override
   int get hashCode => Object.hash(
+    id,
     number,
     direction,
     row,

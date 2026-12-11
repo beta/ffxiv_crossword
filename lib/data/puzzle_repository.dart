@@ -68,8 +68,10 @@ class PuzzleRepository {
       _bundle.loadString(lexiconAssetPath),
       _bundle.loadString(dailyPuzzlesAssetPath),
     ]);
-    _lexicon = decodeLexiconJson(results[0]);
-    _dailyBundle = decodeDailyPuzzlesJson(results[1]);
+    final lexicon = decodeLexiconJson(results[0]);
+    final dailyBundle = decodeDailyPuzzlesJson(results[1], lexicon: lexicon);
+    _lexicon = lexicon;
+    _dailyBundle = dailyBundle;
   }
 
   /// Returns the cached [Lexicon], loading bundled assets if needed.

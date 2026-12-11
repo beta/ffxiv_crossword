@@ -12,8 +12,8 @@ void main() {
       expect(() => Difficulty.fromKey('extreme'), throwsFormatException);
     });
 
-    test('LexiconCategory has 14 canonical keys and rejects unknown keys', () {
-      expect(LexiconCategory.values.length, 14);
+    test('LexiconCategory has 21 canonical keys and rejects unknown keys', () {
+      expect(LexiconCategory.values.length, 21);
       for (final c in LexiconCategory.values) {
         expect(LexiconCategory.fromKey(c.key), c);
       }
