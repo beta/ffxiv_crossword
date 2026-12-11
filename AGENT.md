@@ -31,7 +31,9 @@
   - [`.agent/rules/principles.md`](.agent/rules/principles.md) — Language policy, Grice's Cooperative Principle, Occam's Razor.
   - [`.agent/rules/flutter-conventions.md`](.agent/rules/flutter-conventions.md) — Dart/Flutter coding, testing, and formatting rules.
 - **Context (Layer 2)**
-  - [`.agent/context/project-overview.md`](.agent/context/project-overview.md) — Project scope, FFXIV crossword domain notes, current repo state.
+  - [`.agent/context/project-overview.md`](.agent/context/project-overview.md) — Project scope, core gameplay, and current repo state.
+  - [`.agent/context/lexicon-spec.md`](.agent/context/lexicon-spec.md) — FFXIV word bank rules, difficulty tiers, and categories.
+  - [`.agent/context/puzzle-schema.md`](.agent/context/puzzle-schema.md) — JSON asset schemas, grid/generator invariants, and verification rules.
   - [`.agent/context/architecture.md`](.agent/context/architecture.md) — Repository layout, module boundaries, `.agent/` layer boundaries.
 - **Workflows (Layer 3)**
   - [`.agent/workflows/development.md`](.agent/workflows/development.md) — Build, format, analyze, test, and feature delivery checklist.
