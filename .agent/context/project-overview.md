@@ -14,10 +14,11 @@
 
 Verified against `pubspec.yaml` and `.metadata`:
 
-- **Status:** Pure-Dart crossword domain engine implemented under `lib/domain/` with unit tests under `test/domain/`. UI not implemented yet (`lib/main.dart` renders an empty window).
-- **Entry Point:** `lib/main.dart` (`FfxivCrosswordApp` rendering an empty `Scaffold`).
+- **Status:** Pure-Dart crossword domain engine (`lib/domain/`) and playable Flutter UI (`lib/ui/`) are implemented with unit and widget tests (`test/domain/`, `test/ui/`). Currently powered by an in-memory Phase 3 starter lexicon (`SamplePuzzleSource`) until bundled JSON assets are authored in Phase 4.
+- **Entry Point:** `lib/main.dart` (`FfxivCrosswordApp` hosting `CrosswordScreen`).
 - **Domain Engine:** `lib/domain/` (`models.dart`, `puzzle_validator.dart`, `puzzle_generator.dart`, `game_session.dart`, `json_codec.dart`).
-- **Tests:** `test/domain/` (domain unit tests) and `test/widget_test.dart` (empty-window smoke test).
+- **Playable UI:** `lib/ui/` (`crossword_controller.dart`, `crossword_grid.dart`, `clue_panel.dart`, `crossword_screen.dart`, `ui_labels.dart`, `sample_puzzle_source.dart`).
+- **Tests:** `test/domain/` (domain unit tests), `test/ui/` (controller and interactive widget tests), and `test/widget_test.dart` (app smoke test).
 - **Configured Platforms:** `windows`, `macos`, `web`.
 - **Runtime Dependencies:** `flutter`, `material_ui: ^1.1.0`, `cupertino_icons: ^1.0.8`.
 - **Dev Dependencies:** `flutter_test`, `flutter_lints: ^6.0.0`.

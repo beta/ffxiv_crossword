@@ -1,0 +1,22 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run FFXIV Crossword (Debug)",
+            "request": "launch",
+            "type": "dart"
+        },
+        {
+            "name": "Run FFXIV Crossword (Profile)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "profile"
+        },
+        {
+            "name": "Run FFXIV Crossword (Release)",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "release"
+        }
+    ]
+}
