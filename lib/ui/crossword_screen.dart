@@ -7,6 +7,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../data/daily_progress_repository.dart';
 import '../data/puzzle_repository.dart';
 import '../domain/game_session.dart';
 import '../domain/models.dart';
@@ -27,6 +28,7 @@ class CrosswordScreen extends StatefulWidget {
     this.initialPuzzle,
     this.initialMode = GameMode.dailyRoulette,
     this.repository,
+    this.dailyProgressRepository,
     this.puzzleLoader,
     this.themeMode = ThemeMode.light,
     this.onToggleTheme,
@@ -40,6 +42,9 @@ class CrosswordScreen extends StatefulWidget {
 
   /// Optional bundled asset repository. Defaults to a new [PuzzleRepository].
   final PuzzleRepository? repository;
+
+  /// Optional persistence store for Daily Roulette completion & streak history.
+  final DailyProgressRepository? dailyProgressRepository;
 
   /// Optional callback override for loading or generating puzzles when
   /// switching modes or requesting a new random puzzle.
@@ -57,6 +62,7 @@ class CrosswordScreen extends StatefulWidget {
 
 class _CrosswordScreenState extends State<CrosswordScreen> {
   late final PuzzleRepository _repository;
+  late final DailyProgressRepository _dailyProgress;
   CrosswordController? _controller;
   final FocusNode _inputFocusNode = FocusNode(debugLabel: 'CrosswordGridInput');
   final Stopwatch _elapsedStopwatch = Stopwatch();
@@ -65,23 +71,51 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
   bool _isLoading = false;
   int _loadRequestId = 0;
 
+  bool _shouldRestoreCompletedDaily(CrosswordPuzzle puzzle) =>
+      puzzle.mode.isDaily && _dailyProgress.isTodayCompleted;
+
   @override
   void initState() {
     super.initState();
     _repository = widget.repository ?? PuzzleRepository();
+    _dailyProgress =
+        widget.dailyProgressRepository ??
+        DailyProgressRepository(clock: _repository.now);
 
     final initial = widget.initialPuzzle;
     if (initial != null) {
-      _controller = CrosswordController(initial);
-      _elapsedStopwatch.start();
+      final restored = _shouldRestoreCompletedDaily(initial);
+      _controller = CrosswordController(initial, restoredSolved: restored);
+      if (!restored) {
+        _elapsedStopwatch.start();
+      }
     } else if (widget.puzzleLoader == null && _repository.isLoaded) {
-      _controller = CrosswordController(
-        _repository.loadPuzzleSync(widget.initialMode),
-      );
-      _elapsedStopwatch.start();
+      final puzzle = _repository.loadPuzzleSync(widget.initialMode);
+      final restored = _shouldRestoreCompletedDaily(puzzle);
+      _controller = CrosswordController(puzzle, restoredSolved: restored);
+      if (!restored) {
+        _elapsedStopwatch.start();
+      }
     } else {
       _loadModePuzzle(widget.initialMode);
     }
+
+    if (!_dailyProgress.isLoaded) {
+      _loadDailyProgress();
+    }
+  }
+
+  Future<void> _loadDailyProgress() async {
+    await _dailyProgress.ensureLoaded();
+    if (!mounted) return;
+    final controller = _controller;
+    if (controller != null &&
+        _shouldRestoreCompletedDaily(controller.puzzle) &&
+        !controller.isLocked) {
+      controller.restoreSolved();
+      _elapsedStopwatch.stop();
+    }
+    setState(() {});
   }
 
   @override
@@ -101,15 +135,17 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
   }
 
   void _applyLoadedPuzzle(CrosswordPuzzle puzzle) {
+    final restored = _shouldRestoreCompletedDaily(puzzle);
     final existing = _controller;
     if (existing == null) {
-      _controller = CrosswordController(puzzle);
+      _controller = CrosswordController(puzzle, restoredSolved: restored);
     } else {
-      existing.loadPuzzle(puzzle);
+      existing.loadPuzzle(puzzle, restoredSolved: restored);
     }
-    _elapsedStopwatch
-      ..reset()
-      ..start();
+    _elapsedStopwatch.reset();
+    if (!restored) {
+      _elapsedStopwatch.start();
+    }
     _loadError = null;
     _isLoading = false;
     setState(() {});
@@ -167,7 +203,9 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
     required String confirmLabel,
   }) async {
     final controller = _controller;
-    if (controller == null || controller.session.filledCellCount == 0) {
+    if (controller == null ||
+        controller.session.filledCellCount == 0 ||
+        controller.isLocked) {
       return true;
     }
 
@@ -240,7 +278,7 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
 
   Future<void> _confirmClearAll() async {
     final controller = _controller;
-    if (controller == null) return;
+    if (controller == null || controller.isLocked) return;
 
     if (controller.session.filledCellCount == 0 &&
         !controller.session.isSubmitted) {
@@ -275,14 +313,20 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
     _requestGridFocus();
   }
 
-  void _submitAnswers() {
+  Future<void> _submitAnswers() async {
     final controller = _controller;
-    if (controller == null) return;
+    if (controller == null || controller.isLocked) return;
 
     final result = controller.submit();
     if (result.isSolved) {
       _elapsedStopwatch.stop();
-      _showDutyCompleteDialog(controller.puzzle, result);
+      if (controller.puzzle.mode.isDaily) {
+        controller.lockInput();
+        await _dailyProgress.markTodayCompleted();
+        if (!mounted) return;
+        setState(() {});
+      }
+      await _showDutyCompleteDialog(controller.puzzle, result);
       return;
     }
     _requestGridFocus();
@@ -340,6 +384,13 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
             ),
             const SizedBox(height: 6),
             _StatRow(label: '本次用时', value: elapsedText),
+            if (puzzle.mode.isDaily) ...<Widget>[
+              const SizedBox(height: 6),
+              _StatRow(
+                label: '连续日随',
+                value: '${_dailyProgress.currentStreak} 天',
+              ),
+            ],
           ],
         ),
         actions: <Widget>[
@@ -442,6 +493,7 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
         final modeSplitControl = _ModeSplitControl(
           currentMode: puzzle.mode,
           dailyDate: puzzle.date,
+          isDailyCompletedToday: _dailyProgress.isTodayCompleted,
           isCompact: isCompactBar,
           colors: colors,
           onSelectDaily: () => _selectMode(GameMode.dailyRoulette),
@@ -458,7 +510,10 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
               )
             : null;
 
-        final secondaryActions = _buildSecondaryActions();
+        final secondaryActions = _buildSecondaryActions(
+          puzzle: puzzle,
+          isLocked: controller.isLocked,
+        );
 
         final progressBar = LinearProgressIndicator(
           value: _isLoading ? null : progress,
@@ -572,7 +627,10 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
                     },
                   ),
                   if (session.lastSubmission != null)
-                    _SubmissionBanner(result: session.lastSubmission!),
+                    _SubmissionBanner(
+                      result: session.lastSubmission!,
+                      isDaily: puzzle.mode.isDaily,
+                    ),
                   Expanded(
                     child: CrosswordGrid(
                       controller: controller,
@@ -627,12 +685,22 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
     );
   }
 
-  List<Widget> _buildSecondaryActions() {
+  List<Widget> _buildSecondaryActions({
+    required CrosswordPuzzle puzzle,
+    required bool isLocked,
+  }) {
     return <Widget>[
+      if (puzzle.mode.isDaily) ...<Widget>[
+        _DailyStreakBadge(
+          streak: _dailyProgress.currentStreak,
+          isCompletedToday: _dailyProgress.isTodayCompleted,
+        ),
+        const SizedBox(width: 6),
+      ],
       IconButton(
         key: const Key('clear_all_button'),
         tooltip: '清空',
-        onPressed: _confirmClearAll,
+        onPressed: isLocked ? null : _confirmClearAll,
         icon: const Icon(Icons.delete_outline, size: 20),
       ),
       if (widget.onToggleTheme != null)
@@ -659,8 +727,8 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
       const SizedBox(width: 4),
       IconButton.filled(
         key: const Key('submit_button'),
-        tooltip: '提交答案',
-        onPressed: _submitAnswers,
+        tooltip: isLocked ? '今日日随已完成' : '提交答案',
+        onPressed: isLocked ? null : _submitAnswers,
         icon: const Icon(Icons.check, size: 20),
       ),
     ];
@@ -742,10 +810,65 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
   }
 }
 
+class _DailyStreakBadge extends StatelessWidget {
+  const _DailyStreakBadge({
+    required this.streak,
+    required this.isCompletedToday,
+  });
+
+  final int streak;
+  final bool isCompletedToday;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final colors = FfxivCrosswordColors.of(context);
+    final hasStreak = streak > 0;
+    final accent = hasStreak ? colors.goldAccent : scheme.onSurfaceVariant;
+    final background = hasStreak
+        ? colors.goldAccent.withValues(alpha: 0.14)
+        : scheme.surfaceContainerLowest;
+    final borderColor = hasStreak
+        ? colors.goldAccent.withValues(alpha: 0.5)
+        : scheme.outlineVariant;
+    final tooltip = isCompletedToday
+        ? '连续完成日随 $streak 天（今日已完成）'
+        : '连续完成日随 $streak 天';
+
+    return Tooltip(
+      message: tooltip,
+      child: Container(
+        key: const Key('daily_streak_badge'),
+        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+        decoration: BoxDecoration(
+          color: background,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: borderColor),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Icon(Icons.local_fire_department_rounded, size: 16, color: accent),
+            const SizedBox(width: 4),
+            Text(
+              '连续 $streak 天',
+              style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: hasStreak ? scheme.onSurface : scheme.onSurfaceVariant,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _ModeSplitControl extends StatelessWidget {
   const _ModeSplitControl({
     required this.currentMode,
     required this.dailyDate,
+    required this.isDailyCompletedToday,
     required this.isCompact,
     required this.colors,
     required this.onSelectDaily,
@@ -754,6 +877,7 @@ class _ModeSplitControl extends StatelessWidget {
 
   final GameMode currentMode;
   final String? dailyDate;
+  final bool isDailyCompletedToday;
   final bool isCompact;
   final FfxivCrosswordColors colors;
   final VoidCallback onSelectDaily;
@@ -802,11 +926,19 @@ class _ModeSplitControl extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
-                    _ModeColorDot(
-                      color: isDaily
-                          ? colors.goldAccent
-                          : scheme.onSurfaceVariant.withValues(alpha: 0.45),
-                    ),
+                    if (isDailyCompletedToday)
+                      Icon(
+                        Icons.check_circle,
+                        key: const Key('daily_completed_icon'),
+                        size: 14,
+                        color: colors.difficultyEasy,
+                      )
+                    else
+                      _ModeColorDot(
+                        color: isDaily
+                            ? colors.goldAccent
+                            : scheme.onSurfaceVariant.withValues(alpha: 0.45),
+                      ),
                     const SizedBox(width: 6),
                     Text(
                       dailyLabel,
@@ -1105,9 +1237,10 @@ class _MetaPill extends StatelessWidget {
 }
 
 class _SubmissionBanner extends StatelessWidget {
-  const _SubmissionBanner({required this.result});
+  const _SubmissionBanner({required this.result, required this.isDaily});
 
   final SubmissionResult result;
+  final bool isDaily;
 
   @override
   Widget build(BuildContext context) {
@@ -1123,7 +1256,9 @@ class _SubmissionBanner extends StatelessWidget {
         : scheme.onSecondaryContainer;
 
     final message = solved
-        ? '挑战成功！全部 ${result.totalEntryCount} 个词条（共 ${result.totalCellCount} 格）完全正确。'
+        ? isDaily
+              ? '今日日随已完成！全部 ${result.totalEntryCount} 个词条（共 ${result.totalCellCount} 格）完全正确。'
+              : '挑战成功！全部 ${result.totalEntryCount} 个词条（共 ${result.totalCellCount} 格）完全正确。'
         : '已提交：词条正确 ${result.correctEntryCount} / ${result.totalEntryCount}，'
               '格子正确 ${result.correctCellCount} / ${result.totalCellCount}。'
               '修改任意格子即可继续作答。';

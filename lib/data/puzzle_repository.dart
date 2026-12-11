@@ -9,6 +9,7 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 
+import '../domain/daily_progress.dart';
 import '../domain/json_codec.dart';
 import '../domain/models.dart';
 import '../domain/puzzle_generator.dart';
@@ -45,6 +46,9 @@ class PuzzleRepository {
 
   /// Whether both bundled assets have been decoded and cached.
   bool get isLoaded => _lexicon != null && _dailyBundle != null;
+
+  /// Current local timestamp from this repository's clock.
+  DateTime now() => _clock();
 
   /// Ensures both `assets/lexicon.json` and `assets/daily_puzzles.json` are
   /// loaded and decoded. Concurrent callers share a single in-flight load.
@@ -137,10 +141,6 @@ class PuzzleRepository {
   }
 
   /// Formats [date] as an ISO calendar date string (`YYYY-MM-DD`).
-  static String formatIsoDate(DateTime date) {
-    final y = date.year.toString().padLeft(4, '0');
-    final m = date.month.toString().padLeft(2, '0');
-    final d = date.day.toString().padLeft(2, '0');
-    return '$y-$m-$d';
-  }
+  static String formatIsoDate(DateTime date) =>
+      DailyProgress.formatIsoDate(date);
 }

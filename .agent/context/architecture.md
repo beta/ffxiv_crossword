@@ -22,9 +22,11 @@ ffxiv_crossword/
 │   │   ├── puzzle_validator.dart     # Schema and grid invariant verification
 │   │   ├── puzzle_generator.dart     # Deterministic seedable runtime crossword generator
 │   │   ├── game_session.dart         # Cell input state and submit-only answer evaluation
+│   │   ├── daily_progress.dart       # Daily Roulette completion history and consecutive streak rules
 │   │   └── json_codec.dart           # JSON codecs for lexicon.json and daily_puzzles.json
-│   ├── data/                         # Bundled JSON asset loading and puzzle access
-│   │   └── puzzle_repository.dart    # AssetBundle loader, in-memory cache, daily date lookup, random generation
+│   ├── data/                         # Bundled JSON asset loading and persistent local progress
+│   │   ├── puzzle_repository.dart    # AssetBundle loader, in-memory cache, daily date lookup, random generation
+│   │   └── daily_progress_repository.dart # SharedPreferences persistence for Daily Roulette completions
 │   └── ui/                           # Playable Flutter UI, FFXIV theming, and keyboard/IME handlers
 │       ├── ffxiv_theme.dart          # Light/dark ThemeData and FfxivCrosswordColors extension
 │       ├── crossword_controller.dart # ChangeNotifier bridging GameSession and selection/input state
@@ -46,8 +48,8 @@ ffxiv_crossword/
 
 Do not pre-create empty directories. Introduce boundaries under `lib/` only as corresponding code is written (per Occam's Razor):
 
-- `lib/domain/` *(Implemented)* — Pure Dart models and rules (grid, entry, puzzle validation, deterministic generator, submit-only game session, JSON codecs). Zero Flutter UI imports.
-- `lib/data/` *(Implemented)* — Asset loading, in-memory caching, and bundled FFXIV puzzle/lexicon access (`PuzzleRepository`).
+- `lib/domain/` *(Implemented)* — Pure Dart models and rules (grid, entry, puzzle validation, deterministic generator, submit-only game session, daily completion/streak logic, JSON codecs). Zero Flutter UI imports.
+- `lib/data/` *(Implemented)* — Asset loading, in-memory caching, bundled FFXIV puzzle/lexicon access (`PuzzleRepository`), and `shared_preferences` persistence for Daily Roulette completions (`DailyProgressRepository`).
 - `lib/ui/` *(Implemented)* — Flutter screens, FFXIV light/dark themes, widgets, `ChangeNotifier` controller, and desktop/web keyboard & Chinese IME handlers.
 
 ## `.agent/` Four-Layer Separation of Responsibilities

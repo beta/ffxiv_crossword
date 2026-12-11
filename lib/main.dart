@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'data/daily_progress_repository.dart';
 import 'data/puzzle_repository.dart';
 import 'domain/models.dart';
 import 'ui/crossword_screen.dart';
@@ -25,6 +26,7 @@ class FfxivCrosswordApp extends StatefulWidget {
     this.initialPuzzle,
     this.initialMode = GameMode.dailyRoulette,
     this.repository,
+    this.dailyProgressRepository,
     this.puzzleLoader,
     this.initialThemeMode = ThemeMode.light,
   });
@@ -32,6 +34,7 @@ class FfxivCrosswordApp extends StatefulWidget {
   final CrosswordPuzzle? initialPuzzle;
   final GameMode initialMode;
   final PuzzleRepository? repository;
+  final DailyProgressRepository? dailyProgressRepository;
   final PuzzleLoader? puzzleLoader;
   final ThemeMode initialThemeMode;
 
@@ -71,6 +74,7 @@ class _FfxivCrosswordAppState extends State<FfxivCrosswordApp> {
         initialPuzzle: widget.initialPuzzle,
         initialMode: widget.initialMode,
         repository: widget.repository,
+        dailyProgressRepository: widget.dailyProgressRepository,
         puzzleLoader: widget.puzzleLoader,
         themeMode: _themeMode,
         onToggleTheme: _toggleThemeMode,

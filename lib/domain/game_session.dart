@@ -151,6 +151,16 @@ class GameSession {
     }
   }
 
+  /// Populates every playable cell with [puzzle]'s solution and records a
+  /// solved [SubmissionResult], used when restoring a previously completed
+  /// Daily Roulette puzzle.
+  SubmissionResult restoreSolved() {
+    _inputs
+      ..clear()
+      ..addAll(puzzle.solutionCells);
+    return submit();
+  }
+
   /// Evaluates all playable cells and entries against [puzzle]'s solution.
   SubmissionResult submit() {
     final cellResults = <GridPoint, CellEvaluation>{};

@@ -188,5 +188,36 @@ void main() {
       expect(controller.session.isSubmitted, isFalse);
       expect(controller.evaluationForEntry(puzzle.acrossEntries.first), isNull);
     });
+
+    test('restoredSolved locks edits while keeping navigation enabled', () {
+      final puzzle = buildValidTestPuzzle(
+        mode: GameMode.dailyRoulette,
+        date: '2026-12-11',
+      );
+      final controller = CrosswordController(puzzle, restoredSolved: true);
+
+      expect(controller.isLocked, isTrue);
+      expect(controller.session.isSolved, isTrue);
+
+      final firstCell = puzzle.acrossEntries.first.start;
+      final expectedChar = puzzle.solutionCells[firstCell]!;
+
+      // Mutating inputs are ignored while locked.
+      controller.inputText('错');
+      controller.handleBackspace();
+      controller.handleDelete();
+      controller.clearAll();
+      controller.setComposingText('cuo');
+      expect(controller.session.inputAt(firstCell), expectedChar);
+      expect(controller.session.isSolved, isTrue);
+      expect(controller.composingText, isEmpty);
+
+      // Selection and navigation continue working for inspecting clues.
+      final secondEntry = puzzle.acrossEntries[1];
+      controller.selectEntry(secondEntry);
+      expect(controller.activeEntry, secondEntry);
+      controller.moveToNextEntry();
+      expect(controller.activeEntry, puzzle.acrossEntries[2]);
+    });
   });
 }

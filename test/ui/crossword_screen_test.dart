@@ -1,3 +1,4 @@
+import 'package:ffxiv_crossword/data/daily_progress_repository.dart';
 import 'package:ffxiv_crossword/data/puzzle_repository.dart';
 import 'package:ffxiv_crossword/domain/models.dart';
 import 'package:ffxiv_crossword/main.dart';
@@ -7,6 +8,7 @@ import 'package:ffxiv_crossword/ui/ui_labels.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../domain/test_fixtures.dart';
 
@@ -14,6 +16,7 @@ void main() {
   Future<void> pumpDesktopApp(
     WidgetTester tester, {
     required CrosswordPuzzle puzzle,
+    DailyProgressRepository? dailyProgressRepository,
     CrosswordPuzzle Function(GameMode mode, {int? seed})? puzzleLoader,
     Size surfaceSize = const Size(1280, 800),
   }) async {
@@ -25,9 +28,57 @@ void main() {
     });
 
     await tester.pumpWidget(
-      FfxivCrosswordApp(initialPuzzle: puzzle, puzzleLoader: puzzleLoader),
+      FfxivCrosswordApp(
+        initialPuzzle: puzzle,
+        dailyProgressRepository: dailyProgressRepository,
+        puzzleLoader: puzzleLoader,
+      ),
     );
     await tester.pumpAndSettle();
+  }
+
+  Future<void> fillAllAnswers(
+    WidgetTester tester,
+    CrosswordPuzzle puzzle,
+  ) async {
+    for (final entry in puzzle.acrossEntries) {
+      await tester.tap(find.byKey(crosswordCellKey(entry.row, entry.col)));
+      await tester.pump();
+      final bannerText = find.descendant(
+        of: find.byKey(const Key('active_clue_banner')),
+        matching: find.text('${entry.number} 横向'),
+      );
+      if (bannerText.evaluate().isEmpty) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.space);
+        await tester.pump();
+      }
+      tester.testTextInput.updateEditingValue(
+        TextEditingValue(
+          text: entry.answer,
+          selection: TextSelection.collapsed(offset: entry.answer.length),
+        ),
+      );
+      await tester.pump();
+    }
+    for (final entry in puzzle.downEntries) {
+      await tester.tap(find.byKey(crosswordCellKey(entry.row, entry.col)));
+      await tester.pump();
+      final bannerText = find.descendant(
+        of: find.byKey(const Key('active_clue_banner')),
+        matching: find.text('${entry.number} 纵向'),
+      );
+      if (bannerText.evaluate().isEmpty) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.space);
+        await tester.pump();
+      }
+      tester.testTextInput.updateEditingValue(
+        TextEditingValue(
+          text: entry.answer,
+          selection: TextSelection.collapsed(offset: entry.answer.length),
+        ),
+      );
+      await tester.pump();
+    }
   }
 
   testWidgets(
@@ -868,6 +919,188 @@ void main() {
       await tester.pumpAndSettle();
       expect(loadCount, 3);
       expect(find.text('日随 · 2026-12-11'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'shows daily streak badge leftmost of right-side actions in daily mode only',
+    (tester) async {
+      SharedPreferences.setMockInitialValues(<String, Object>{
+        dailyCompletedDatesPrefsKey: <String>['2026-12-09', '2026-12-10'],
+      });
+      final dailyPuzzle = buildValidTestPuzzle(
+        mode: GameMode.dailyRoulette,
+        date: '2026-12-11',
+      );
+      final progressRepo = DailyProgressRepository(
+        clock: () => DateTime(2026, 12, 11),
+      );
+
+      await pumpDesktopApp(
+        tester,
+        puzzle: dailyPuzzle,
+        dailyProgressRepository: progressRepo,
+        puzzleLoader: (mode, {int? seed}) => buildValidTestPuzzle(
+          mode: mode,
+          date: mode.isDaily ? '2026-12-11' : null,
+        ),
+      );
+
+      final streakFinder = find.byKey(const Key('daily_streak_badge'));
+      expect(streakFinder, findsOneWidget);
+      expect(
+        find.descendant(of: streakFinder, matching: find.text('连续 2 天')),
+        findsOneWidget,
+      );
+
+      // Streak badge sits to the left of all right-side AppBar buttons.
+      final streakRect = tester.getRect(streakFinder);
+      final clearRect = tester.getRect(
+        find.byKey(const Key('clear_all_button')),
+      );
+      final themeRect = tester.getRect(
+        find.byKey(const Key('theme_toggle_button')),
+      );
+      final helpRect = tester.getRect(find.byKey(const Key('help_button')));
+      final submitRect = tester.getRect(find.byKey(const Key('submit_button')));
+
+      expect(streakRect.right, lessThanOrEqualTo(clearRect.left));
+      expect(clearRect.left, lessThan(themeRect.left));
+      expect(themeRect.left, lessThan(helpRect.left));
+      expect(helpRect.left, lessThan(submitRect.left));
+      expect((streakRect.center.dy - clearRect.center.dy).abs(), lessThan(8));
+
+      // Switching to a random mode hides the daily streak badge.
+      await tester.tap(find.byKey(const Key('random_mode_selector_button')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('零式'));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('daily_streak_badge')), findsNothing);
+
+      // Switching back to Daily Roulette shows it again.
+      await tester.tap(find.byKey(const Key('daily_mode_button')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('daily_streak_badge')), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'persists daily completion on full solve and restores state on switch and relaunch',
+    (tester) async {
+      SharedPreferences.setMockInitialValues(<String, Object>{
+        dailyCompletedDatesPrefsKey: <String>['2026-12-09', '2026-12-10'],
+      });
+      final dailyPuzzle = buildValidTestPuzzle(
+        mode: GameMode.dailyRoulette,
+        date: '2026-12-11',
+      );
+      final progressRepo = DailyProgressRepository(
+        clock: () => DateTime(2026, 12, 11),
+      );
+
+      await pumpDesktopApp(
+        tester,
+        puzzle: dailyPuzzle,
+        dailyProgressRepository: progressRepo,
+        puzzleLoader: (mode, {int? seed}) => buildValidTestPuzzle(
+          mode: mode,
+          date: mode.isDaily ? '2026-12-11' : null,
+        ),
+      );
+
+      expect(find.text('连续 2 天'), findsOneWidget);
+      expect(find.byKey(const Key('daily_completed_icon')), findsNothing);
+
+      // Incomplete submission does NOT mark today completed or change streak.
+      await tester.tap(find.byKey(const Key('submit_button')));
+      await tester.pumpAndSettle();
+      expect(find.text('连续 2 天'), findsOneWidget);
+      expect(progressRepo.isTodayCompleted, isFalse);
+
+      // Fill every cell correctly and submit Daily Roulette.
+      await fillAllAnswers(tester, dailyPuzzle);
+      await tester.tap(find.byKey(const Key('submit_button')));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('duty_complete_dialog')), findsOneWidget);
+      expect(find.text('3 天'), findsOneWidget);
+      expect(find.text('连续 3 天'), findsOneWidget);
+      expect(find.byKey(const Key('daily_completed_icon')), findsOneWidget);
+      expect(progressRepo.isTodayCompleted, isTrue);
+
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getStringList(dailyCompletedDatesPrefsKey), <String>[
+        '2026-12-09',
+        '2026-12-10',
+        '2026-12-11',
+      ]);
+
+      await tester.tap(find.text('查看盘面'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('duty_complete_dialog')), findsNothing);
+      expect(find.textContaining('今日日随已完成'), findsOneWidget);
+
+      // Completed daily board is locked against editing.
+      final firstChar = dailyPuzzle.solutionCells[const GridPoint(0, 0)]!;
+      await tester.sendKeyEvent(LogicalKeyboardKey.backspace);
+      await tester.pump();
+      expect(
+        find.descendant(
+          of: find.byKey(crosswordCellKey(0, 0)),
+          matching: find.text(firstChar),
+        ),
+        findsOneWidget,
+      );
+
+      // Switching away from completed daily does not prompt to discard progress.
+      await tester.tap(find.byKey(const Key('random_mode_selector_button')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('大型任务'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('discard_progress_dialog')), findsNothing);
+      expect(find.text('随机盘面 · 大型任务'), findsOneWidget);
+      expect(find.byKey(const Key('daily_completed_icon')), findsOneWidget);
+
+      // Switching back to Daily Roulette restores completed state without popup.
+      await tester.tap(find.byKey(const Key('daily_mode_button')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('duty_complete_dialog')), findsNothing);
+      expect(find.textContaining('今日日随已完成'), findsOneWidget);
+      expect(find.text('连续 3 天'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(crosswordCellKey(0, 0)),
+          matching: find.text(firstChar),
+        ),
+        findsOneWidget,
+      );
+
+      // Relaunching the app on the same day restores completion & streak from
+      // SharedPreferences.
+      final relaunchedRepo = DailyProgressRepository(
+        clock: () => DateTime(2026, 12, 11),
+      );
+      await tester.pumpWidget(
+        FfxivCrosswordApp(
+          key: const Key('relaunched_app'),
+          initialPuzzle: dailyPuzzle,
+          dailyProgressRepository: relaunchedRepo,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('duty_complete_dialog')), findsNothing);
+      expect(find.textContaining('今日日随已完成'), findsOneWidget);
+      expect(find.text('连续 3 天'), findsOneWidget);
+      expect(find.byKey(const Key('daily_completed_icon')), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(crosswordCellKey(0, 0)),
+          matching: find.text(firstChar),
+        ),
+        findsOneWidget,
+      );
     },
   );
 }

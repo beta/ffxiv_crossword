@@ -169,5 +169,24 @@ void main() {
       expect(session.filledCellCount, 0);
       expect(session.isSubmitted, isFalse);
     });
+
+    test('restoreSolved fills all solution cells and marks session solved', () {
+      final puzzle = buildValidTestPuzzle(
+        mode: GameMode.dailyRoulette,
+        date: '2026-12-11',
+      );
+      final session = GameSession(puzzle);
+
+      final result = session.restoreSolved();
+      expect(result.isSolved, isTrue);
+      expect(session.isSubmitted, isTrue);
+      expect(session.isSolved, isTrue);
+      expect(session.isComplete, isTrue);
+      expect(result.correctEntryCount, puzzle.entries.length);
+      expect(result.correctCellCount, puzzle.playableCellCount);
+      for (final cell in puzzle.solutionCells.entries) {
+        expect(session.inputAt(cell.key), cell.value);
+      }
+    });
   });
 }

@@ -226,6 +226,7 @@ class _CrosswordGridState extends State<CrosswordGrid> {
                           controller: _textController,
                           focusNode: widget.inputFocusNode,
                           autofocus: true,
+                          readOnly: widget.controller.isLocked,
                           autocorrect: false,
                           enableSuggestions: false,
                           enableInteractiveSelection: false,

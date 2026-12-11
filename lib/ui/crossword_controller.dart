@@ -10,15 +10,21 @@ import '../domain/models.dart';
 /// Bridges a pure-Dart [GameSession] with interactive Flutter grid and clue
 /// panel state.
 class CrosswordController extends ChangeNotifier {
-  CrosswordController(CrosswordPuzzle puzzle)
+  CrosswordController(CrosswordPuzzle puzzle, {bool restoredSolved = false})
     : _session = GameSession(puzzle),
       _selectedCell = _initialCell(puzzle),
-      _activeDirection = _initialDirection(puzzle);
+      _activeDirection = _initialDirection(puzzle),
+      _isLocked = restoredSolved {
+    if (restoredSolved) {
+      _session.restoreSolved();
+    }
+  }
 
   GameSession _session;
   GridPoint _selectedCell;
   Direction _activeDirection;
   String _composingText = '';
+  bool _isLocked;
   int _selectionVersion = 0;
 
   /// Active puzzle being played.
@@ -35,6 +41,10 @@ class CrosswordController extends ChangeNotifier {
 
   /// Transient IME pre-edit text displayed on the selected cell while composing.
   String get composingText => _composingText;
+
+  /// Whether cell editing is locked (e.g. a completed Daily Roulette board).
+  /// Selection and navigation remain enabled so players can inspect clues.
+  bool get isLocked => _isLocked;
 
   /// Monotonically increasing counter incremented on explicit selection or
   /// navigation actions so UI panels can scroll the matching clue(s) into view.
@@ -54,17 +64,40 @@ class CrosswordController extends ChangeNotifier {
   ];
 
   /// Replaces the current puzzle and resets selection, inputs, and submission.
-  void loadPuzzle(CrosswordPuzzle newPuzzle) {
+  ///
+  /// When [restoredSolved] is true, populates the solved grid and locks editing.
+  void loadPuzzle(CrosswordPuzzle newPuzzle, {bool restoredSolved = false}) {
     _session = GameSession(newPuzzle);
     _selectedCell = _initialCell(newPuzzle);
     _activeDirection = _initialDirection(newPuzzle);
     _composingText = '';
+    _isLocked = restoredSolved;
+    if (restoredSolved) {
+      _session.restoreSolved();
+    }
     _selectionVersion++;
+    notifyListeners();
+  }
+
+  /// Restores the current puzzle to a locked, fully solved state.
+  void restoreSolved() {
+    _composingText = '';
+    _isLocked = true;
+    _session.restoreSolved();
+    notifyListeners();
+  }
+
+  /// Locks cell editing while preserving selection and navigation.
+  void lockInput() {
+    if (_isLocked) return;
+    _composingText = '';
+    _isLocked = true;
     notifyListeners();
   }
 
   /// Updates the live IME composing preview without modifying [GameSession].
   void setComposingText(String text) {
+    if (_isLocked) return;
     if (_composingText == text) return;
     _composingText = text;
     notifyListeners();
@@ -138,6 +171,7 @@ class CrosswordController extends ChangeNotifier {
   /// Whitespace and punctuation are stripped via [normalizeAnswer]. ASCII
   /// letters are uppercased for display consistency while Hanzi are preserved.
   void inputText(String rawText) {
+    if (_isLocked) return;
     _composingText = '';
     final normalized = normalizeAnswer(rawText);
     if (normalized.isEmpty) {
@@ -178,6 +212,7 @@ class CrosswordController extends ChangeNotifier {
   /// Handles Backspace: clears [selectedCell] if filled; otherwise steps back
   /// one cell within [activeEntry] and clears that previous cell.
   void handleBackspace() {
+    if (_isLocked) return;
     _composingText = '';
     final currentInput = _session.inputAt(_selectedCell);
     if (currentInput != null && currentInput.isNotEmpty) {
@@ -200,6 +235,7 @@ class CrosswordController extends ChangeNotifier {
 
   /// Clears [selectedCell] without moving the cursor.
   void handleDelete() {
+    if (_isLocked) return;
     _composingText = '';
     if (_session.inputAt(_selectedCell) != null) {
       _session.clearCell(_selectedCell);
@@ -274,6 +310,7 @@ class CrosswordController extends ChangeNotifier {
 
   /// Clears every cell input and resets submission feedback.
   void clearAll() {
+    if (_isLocked) return;
     _composingText = '';
     _session.clearAll();
     notifyListeners();
