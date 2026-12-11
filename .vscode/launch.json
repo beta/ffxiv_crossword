@@ -1,22 +1,35 @@
 {
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "name": "Run FFXIV Crossword (Debug)",
-            "request": "launch",
-            "type": "dart"
-        },
-        {
-            "name": "Run FFXIV Crossword (Profile)",
-            "request": "launch",
-            "type": "dart",
-            "flutterMode": "profile"
-        },
-        {
-            "name": "Run FFXIV Crossword (Release)",
-            "request": "launch",
-            "type": "dart",
-            "flutterMode": "release"
-        }
-    ]
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run FFXIV Crossword (Debug)",
+      "request": "launch",
+      "type": "dart"
+    },
+    {
+      "name": "Run FFXIV Crossword (Profile)",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "profile"
+    },
+    {
+      "name": "Run FFXIV Crossword (Release)",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "release"
+    },
+    {
+      "name": "Run Lexicon Editor (Debug)",
+      "request": "launch",
+      "type": "dart",
+      "cwd": "tool/lexicon_editor"
+    },
+    {
+      "name": "Run Lexicon Editor (Release)",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "release",
+      "cwd": "tool/lexicon_editor"
+    }
+  ]
 }
