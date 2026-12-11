@@ -12,24 +12,30 @@ ffxiv_crossword/
 │   ├── context/              # Layer 2: Descriptive project and architecture docs
 │   ├── workflows/            # Layer 3: Procedural engineering runbooks
 │   └── state/                # Layer 4: Operational roadmap and decision log
+├── assets/                   # Bundled Simplified Chinese FFXIV game data (registered in pubspec.yaml)
+│   ├── lexicon.json          # Master FFXIV word bank (595 entries across all 14 categories)
+│   └── daily_puzzles.json    # Pre-authored date-keyed Daily Roulette puzzles
 ├── lib/
-│   ├── main.dart                     # App entry point (FfxivCrosswordApp -> CrosswordScreen)
+│   ├── main.dart                     # App entry point (FfxivCrosswordApp, theme toggle -> CrosswordScreen)
 │   ├── domain/                       # Pure-Dart crossword domain engine (zero Flutter imports)
 │   │   ├── models.dart               # Core enums, grid/puzzle models, normalization, clue numbering
 │   │   ├── puzzle_validator.dart     # Schema and grid invariant verification
 │   │   ├── puzzle_generator.dart     # Deterministic seedable runtime crossword generator
 │   │   ├── game_session.dart         # Cell input state and submit-only answer evaluation
 │   │   └── json_codec.dart           # JSON codecs for lexicon.json and daily_puzzles.json
-│   └── ui/                           # Playable Flutter UI and desktop/web keyboard/IME handlers
+│   ├── data/                         # Bundled JSON asset loading and puzzle access
+│   │   └── puzzle_repository.dart    # AssetBundle loader, in-memory cache, daily date lookup, random generation
+│   └── ui/                           # Playable Flutter UI, FFXIV theming, and keyboard/IME handlers
+│       ├── ffxiv_theme.dart          # Light/dark ThemeData and FfxivCrosswordColors extension
 │       ├── crossword_controller.dart # ChangeNotifier bridging GameSession and selection/input state
 │       ├── crossword_grid.dart       # Interactive 2D grid with cell-anchored IME input & key handling
-│       ├── clue_panel.dart           # Split/tabbed Across & Down clue lists with auto-scroll
-│       ├── crossword_screen.dart     # Main screen: mode switching, clue banner, submit-only feedback
-│       ├── ui_labels.dart            # Simplified Chinese user-facing enum and mode labels
-│       └── sample_puzzle_source.dart # Temporary starter lexicon/daily source prior to Phase 4 assets
+│       ├── clue_panel.dart           # Split/tabbed Across & Down clue lists with difficulty tags & auto-scroll
+│       ├── crossword_screen.dart     # Main screen: responsive top bar, mode switcher, clue banner, submit & victory UI
+│       └── ui_labels.dart            # Simplified Chinese user-facing enum and mode labels
 ├── test/
-│   ├── widget_test.dart              # Playable app smoke test
+│   ├── widget_test.dart              # Playable app smoke test (loads bundled assets)
 │   ├── domain/                       # Unit tests and fixtures for lib/domain/
+│   ├── data/                         # Bundled asset invariant and PuzzleRepository tests
 │   └── ui/                           # Controller unit tests and interactive widget tests for lib/ui/
 ├── macos/ web/ windows/              # Target platform runners
 ├── analysis_options.yaml             # Dart analyzer configuration
@@ -41,8 +47,8 @@ ffxiv_crossword/
 Do not pre-create empty directories. Introduce boundaries under `lib/` only as corresponding code is written (per Occam's Razor):
 
 - `lib/domain/` *(Implemented)* — Pure Dart models and rules (grid, entry, puzzle validation, deterministic generator, submit-only game session, JSON codecs). Zero Flutter UI imports.
-- `lib/data/` *(Planned)* — Asset loading and bundled FFXIV puzzle/lexicon data access.
-- `lib/ui/` *(Implemented)* — Flutter screens, widgets, `ChangeNotifier` controller, and desktop/web keyboard & Chinese IME handlers (FFXIV visual theming and asset integration planned in Phase 4).
+- `lib/data/` *(Implemented)* — Asset loading, in-memory caching, and bundled FFXIV puzzle/lexicon access (`PuzzleRepository`).
+- `lib/ui/` *(Implemented)* — Flutter screens, FFXIV light/dark themes, widgets, `ChangeNotifier` controller, and desktop/web keyboard & Chinese IME handlers.
 
 ## `.agent/` Four-Layer Separation of Responsibilities
 

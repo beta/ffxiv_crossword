@@ -16,6 +16,10 @@ void main() {
     });
 
     await tester.pumpWidget(const FfxivCrosswordApp());
+    // Allow rootBundle disk I/O to complete outside FakeAsync before settling.
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 100)),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text(appTitleZh), findsOneWidget);

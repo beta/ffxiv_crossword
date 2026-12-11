@@ -1,7 +1,5 @@
 import 'package:ffxiv_crossword/domain/models.dart';
-import 'package:ffxiv_crossword/domain/puzzle_validator.dart';
 import 'package:ffxiv_crossword/ui/crossword_controller.dart';
-import 'package:ffxiv_crossword/ui/sample_puzzle_source.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../domain/test_fixtures.dart';
@@ -189,27 +187,6 @@ void main() {
       controller.handleDelete();
       expect(controller.session.isSubmitted, isFalse);
       expect(controller.evaluationForEntry(puzzle.acrossEntries.first), isNull);
-    });
-  });
-
-  group('SamplePuzzleSource', () {
-    test('loads validator-passing puzzles for all six game modes', () {
-      const validator = PuzzleValidator();
-      final source = SamplePuzzleSource(clock: () => DateTime(2026, 12, 11));
-
-      for (final mode in GameMode.values) {
-        final puzzle = source.load(mode, seed: 42);
-        final validation = validator.validatePuzzle(puzzle);
-        expect(
-          validation.isValid,
-          isTrue,
-          reason:
-              'Expected valid ${mode.name} puzzle, got: ${validation.issues}',
-        );
-        if (mode.isDaily) {
-          expect(puzzle.date, '2026-12-11');
-        }
-      }
     });
   });
 }

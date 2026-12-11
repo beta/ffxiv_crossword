@@ -14,11 +14,12 @@
 
 Verified against `pubspec.yaml` and `.metadata`:
 
-- **Status:** Pure-Dart crossword domain engine (`lib/domain/`) and playable Flutter UI (`lib/ui/`) are implemented with unit and widget tests (`test/domain/`, `test/ui/`). Currently powered by an in-memory Phase 3 starter lexicon (`SamplePuzzleSource`) until bundled JSON assets are authored in Phase 4.
-- **Entry Point:** `lib/main.dart` (`FfxivCrosswordApp` hosting `CrosswordScreen`).
+- **Status:** Full playable FFXIV crossword game across `lib/domain/`, `lib/data/`, and `lib/ui/`, backed by bundled JSON assets (`assets/lexicon.json` with 595 entries across all 14 categories and `assets/daily_puzzles.json` with 31 pre-authored daily puzzles) and verified by unit, asset, and widget tests (`test/domain/`, `test/data/`, `test/ui/`).
+- **Entry Point:** `lib/main.dart` (`FfxivCrosswordApp` managing light/dark FFXIV themes and hosting `CrosswordScreen`).
 - **Domain Engine:** `lib/domain/` (`models.dart`, `puzzle_validator.dart`, `puzzle_generator.dart`, `game_session.dart`, `json_codec.dart`).
-- **Playable UI:** `lib/ui/` (`crossword_controller.dart`, `crossword_grid.dart`, `clue_panel.dart`, `crossword_screen.dart`, `ui_labels.dart`, `sample_puzzle_source.dart`).
-- **Tests:** `test/domain/` (domain unit tests), `test/ui/` (controller and interactive widget tests), and `test/widget_test.dart` (app smoke test).
+- **Data Layer:** `lib/data/` (`puzzle_repository.dart`) loading `assets/lexicon.json` and `assets/daily_puzzles.json`.
+- **Playable UI:** `lib/ui/` (`ffxiv_theme.dart`, `crossword_controller.dart`, `crossword_grid.dart`, `clue_panel.dart`, `crossword_screen.dart`, `ui_labels.dart`).
+- **Tests:** `test/domain/` (domain unit tests), `test/data/` (bundled asset validation and repository tests), `test/ui/` (controller and interactive widget tests), and `test/widget_test.dart` (app smoke test).
 - **Configured Platforms:** `windows`, `macos`, `web`.
 - **Runtime Dependencies:** `flutter`, `material_ui: ^1.1.0`, `cupertino_icons: ^1.0.8`.
 - **Dev Dependencies:** `flutter_test`, `flutter_lints: ^6.0.0`.

@@ -1,10 +1,10 @@
 # Puzzle & Lexicon Data Schema
 
-> **Layer 2 (Context — Descriptive).** Planned JSON asset formats, domain invariants, and verification rules for `ffxiv_crossword`.
+> **Layer 2 (Context — Descriptive).** JSON asset formats, domain invariants, and verification rules for `ffxiv_crossword`.
 
-## Asset Layout (Planned)
+## Asset Layout
 
-Bundled as Flutter assets under `assets/` (registered in `pubspec.yaml` when data files are added):
+Bundled as Flutter assets under `assets/` (registered in `pubspec.yaml`):
 
 - `assets/lexicon.json` — Master Simplified Chinese (`zh`) FFXIV word bank used by the runtime puzzle generator.
 - `assets/daily_puzzles.json` — Pre-authored date-keyed puzzles for Daily Roulette (`日随`).

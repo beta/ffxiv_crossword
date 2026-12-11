@@ -1,7 +1,9 @@
+import 'package:ffxiv_crossword/data/puzzle_repository.dart';
 import 'package:ffxiv_crossword/domain/models.dart';
 import 'package:ffxiv_crossword/main.dart';
 import 'package:ffxiv_crossword/ui/clue_panel.dart';
 import 'package:ffxiv_crossword/ui/crossword_grid.dart';
+import 'package:ffxiv_crossword/ui/ui_labels.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -67,7 +69,7 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(find.textContaining('已填 3 /'), findsOneWidget);
+      expect(find.textContaining('已填 '), findsNothing);
 
       // Tapping a different intersection cell selects it; tapping it again
       // toggles to Down direction.
@@ -336,11 +338,17 @@ void main() {
     // Editing cleared the previous submission banner.
     expect(find.byKey(const Key('submission_banner')), findsNothing);
 
-    // Explicit submission now reports solved!
+    // Explicit submission now reports solved and opens Duty Complete dialog!
     await tester.tap(find.byKey(const Key('submit_button')));
-    await tester.pump();
+    await tester.pumpAndSettle();
     expect(find.byKey(const Key('submission_banner')), findsOneWidget);
     expect(find.textContaining('挑战成功'), findsOneWidget);
+    expect(find.byKey(const Key('duty_complete_dialog')), findsOneWidget);
+    expect(find.text('任务完成！'), findsOneWidget);
+
+    await tester.tap(find.text('查看盘面'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('duty_complete_dialog')), findsNothing);
   });
 
   testWidgets('switches game modes and clears board after confirmation', (
@@ -357,21 +365,32 @@ void main() {
       puzzle: dailyPuzzle,
       puzzleLoader: (mode, {int? seed}) {
         generatedCount++;
-        return buildValidTestPuzzle(mode: mode);
+        return buildValidTestPuzzle(
+          mode: mode,
+          date: mode.isDaily ? '2026-12-11' : null,
+        );
       },
     );
 
     // Daily Roulette hides the "换一题" random regeneration button.
     expect(find.byKey(const Key('new_puzzle_button')), findsNothing);
     expect(find.text('日随 · 2026-12-11'), findsOneWidget);
+    expect(find.text('随机盘面'), findsOneWidget);
+
+    // Open random mode dropdown: lists all 5 random difficulties.
+    await tester.tap(find.byKey(const Key('random_mode_selector_button')));
+    await tester.pumpAndSettle();
+    for (final mode in GameMode.randomModes) {
+      expect(find.text(gameModeLabel(mode)), findsOneWidget);
+    }
+    expect(find.text('日随'), findsNothing);
 
     // Switch mode to Savage (零式).
-    await tester.tap(find.byKey(const Key('mode_selector_button')));
-    await tester.pumpAndSettle();
     await tester.tap(find.text('零式'));
     await tester.pumpAndSettle();
 
-    expect(find.text('零式'), findsOneWidget);
+    expect(find.text('随机盘面 · 零式'), findsOneWidget);
+    expect(find.text('日随'), findsOneWidget);
     expect(find.byKey(const Key('new_puzzle_button')), findsOneWidget);
     expect(generatedCount, 1);
 
@@ -388,28 +407,467 @@ void main() {
       ),
     );
     await tester.pump();
-    expect(find.textContaining('已填 1 /'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(crosswordCellKey(0, 0)),
+        matching: find.text('光'),
+      ),
+      findsOneWidget,
+    );
 
     await tester.tap(find.byKey(const Key('clear_all_button')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('确认清空'));
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('已填 0 /'), findsOneWidget);
-  });
-
-  testWidgets('renders compact tabbed layout cleanly on narrow viewports', (
-    tester,
-  ) async {
-    final puzzle = buildValidTestPuzzle(mode: GameMode.trials);
-    await pumpDesktopApp(
-      tester,
-      puzzle: puzzle,
-      surfaceSize: const Size(700, 720),
+    expect(
+      find.descendant(
+        of: find.byKey(crosswordCellKey(0, 0)),
+        matching: find.text('光'),
+      ),
+      findsNothing,
     );
 
-    expect(find.byType(TabBar), findsOneWidget);
-    expect(find.text('横向 (10)'), findsOneWidget);
-    expect(find.text('纵向 (10)'), findsOneWidget);
+    // Click Daily tab to return to today's Daily Roulette.
+    await tester.tap(find.byKey(const Key('daily_mode_button')));
+    await tester.pumpAndSettle();
+    expect(find.text('日随 · 2026-12-11'), findsOneWidget);
+    expect(find.byKey(const Key('new_puzzle_button')), findsNothing);
+    expect(generatedCount, 3);
   });
+
+  testWidgets(
+    'keeps mode controls and refresh on row 1, puts remaining icon actions on row 2 in narrow viewports',
+    (tester) async {
+      final puzzle = buildValidTestPuzzle(mode: GameMode.trials);
+      await pumpDesktopApp(
+        tester,
+        puzzle: puzzle,
+        surfaceSize: const Size(700, 720),
+      );
+
+      expect(find.byType(TabBar), findsOneWidget);
+      expect(find.text('横向 (10)'), findsOneWidget);
+      expect(find.text('纵向 (10)'), findsOneWidget);
+      expect(find.textContaining('已填 '), findsNothing);
+
+      // Compact width abbreviates "随机盘面" to "随机" and scales down the
+      // AppBar title text and icon.
+      expect(find.text('随机 · 讨伐歼灭战'), findsOneWidget);
+      expect(find.textContaining('随机盘面'), findsNothing);
+      final compactTitleIcon = tester.widget<Icon>(
+        find.byKey(const Key('app_title_icon')),
+      );
+      expect(compactTitleIcon.size, 16.0);
+      final compactTitleText = tester.widget<Text>(
+        find.byKey(const Key('app_title_text')),
+      );
+      expect(compactTitleText.style?.fontSize, 16.0);
+
+      // Compact width hides the keyboard shortcuts footer below the board.
+      expect(find.byKey(const Key('shortcut_hints_bar')), findsNothing);
+
+      // Compact clue banner uses smaller clue and badge font sizes.
+      final compactRichText = tester.widget<Text>(
+        find.byKey(const Key('active_clue_rich_text')),
+      );
+      expect(compactRichText.textSpan?.style?.fontSize, 13.5);
+      final compactBadgeText = tester.widget<Text>(
+        find.descendant(
+          of: find.byKey(const Key('active_clue_number_badge')),
+          matching: find.byType(Text),
+        ),
+      );
+      expect(compactBadgeText.style?.fontSize, 11.5);
+
+      // Prev/next buttons stay pinned to the top of the clue banner.
+      final bannerRect = tester.getRect(
+        find.byKey(const Key('active_clue_banner')),
+      );
+      final prevRect = tester.getRect(
+        find.byKey(const Key('previous_clue_button')),
+      );
+      final nextRect = tester.getRect(
+        find.byKey(const Key('next_clue_button')),
+      );
+      expect(prevRect.top - bannerRect.top, closeTo(8.0, 2.0));
+      expect(nextRect.top - bannerRect.top, closeTo(8.0, 2.0));
+
+      // Refresh, clear, and submit are icon-only buttons without text labels.
+      expect(find.text('换一题'), findsNothing);
+      expect(find.text('清空'), findsNothing);
+      expect(find.text('提交答案'), findsNothing);
+      expect(find.byTooltip('换一题'), findsOneWidget);
+      expect(find.byTooltip('清空'), findsOneWidget);
+      expect(find.byTooltip('提交答案'), findsOneWidget);
+
+      // Refresh button appears directly to the right of the random mode button.
+      final randomRect = tester.getRect(
+        find.byKey(const Key('random_mode_selector_button')),
+      );
+      final refreshRect = tester.getRect(
+        find.byKey(const Key('new_puzzle_button')),
+      );
+      expect(refreshRect.left, greaterThanOrEqualTo(randomRect.right));
+      expect((refreshRect.center.dy - randomRect.center.dy).abs(), lessThan(8));
+
+      // Row 2 holds remaining actions, NOT daily/random/refresh.
+      final compactBar = find.byKey(const Key('compact_actions_bar'));
+      expect(compactBar, findsOneWidget);
+      expect(
+        find.descendant(
+          of: compactBar,
+          matching: find.byKey(const Key('daily_mode_button')),
+        ),
+        findsNothing,
+      );
+      expect(
+        find.descendant(
+          of: compactBar,
+          matching: find.byKey(const Key('random_mode_selector_button')),
+        ),
+        findsNothing,
+      );
+      expect(
+        find.descendant(
+          of: compactBar,
+          matching: find.byKey(const Key('new_puzzle_button')),
+        ),
+        findsNothing,
+      );
+      expect(
+        find.descendant(
+          of: compactBar,
+          matching: find.byKey(const Key('clear_all_button')),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: compactBar,
+          matching: find.byKey(const Key('submit_button')),
+        ),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets(
+    'tapping a grid cell scrolls corresponding across and down clues into view',
+    (tester) async {
+      final puzzle = buildValidTestPuzzle(mode: GameMode.raids);
+      // Short height forces both 10-item clue lists to overflow and scroll.
+      await pumpDesktopApp(
+        tester,
+        puzzle: puzzle,
+        surfaceSize: const Size(1280, 520),
+      );
+
+      final lastAcross = puzzle.acrossEntries.last;
+      final lastDown = puzzle.downEntries.last;
+      final firstAcross = puzzle.acrossEntries.first;
+
+      // Scroll down to the last Across clue by tapping its cell on the board.
+      await tester.tap(
+        find.byKey(crosswordCellKey(lastAcross.row, lastAcross.col)),
+      );
+      await tester.pumpAndSettle();
+
+      final panelRect = tester.getRect(find.byType(CluePanel));
+      final lastAcrossRect = tester.getRect(
+        find.byKey(clueItemKey(lastAcross)),
+      );
+      expect(lastAcrossRect.top, greaterThanOrEqualTo(panelRect.top));
+      expect(lastAcrossRect.bottom, lessThanOrEqualTo(panelRect.bottom));
+
+      // Tap a cell in the last Down entry and confirm it scrolls into view too.
+      await tester.tap(
+        find.byKey(crosswordCellKey(lastDown.row, lastDown.col)),
+      );
+      await tester.pumpAndSettle();
+
+      final lastDownRect = tester.getRect(find.byKey(clueItemKey(lastDown)));
+      expect(lastDownRect.top, greaterThanOrEqualTo(panelRect.top));
+      expect(lastDownRect.bottom, lessThanOrEqualTo(panelRect.bottom));
+
+      // Tap back on the first Across entry to confirm upward scrolling works.
+      await tester.tap(
+        find.byKey(crosswordCellKey(firstAcross.row, firstAcross.col)),
+      );
+      await tester.pumpAndSettle();
+
+      final firstAcrossRect = tester.getRect(
+        find.byKey(clueItemKey(firstAcross)),
+      );
+      expect(firstAcrossRect.top, greaterThanOrEqualTo(panelRect.top));
+      expect(firstAcrossRect.bottom, lessThanOrEqualTo(panelRect.bottom));
+    },
+  );
+
+  testWidgets(
+    'shows difficulty in clue list, hides category in banner, and toggles light/dark themes',
+    (tester) async {
+      final puzzle = buildValidTestPuzzle(mode: GameMode.raids);
+      await pumpDesktopApp(tester, puzzle: puzzle);
+
+      // Wide layout keeps a single-row AppBar without the compact second row
+      // and renders the full-size title icon, heading, and shortcuts footer.
+      expect(find.byKey(const Key('compact_actions_bar')), findsNothing);
+      expect(find.byKey(const Key('shortcut_hints_bar')), findsOneWidget);
+      final wideTitleIcon = tester.widget<Icon>(
+        find.byKey(const Key('app_title_icon')),
+      );
+      expect(wideTitleIcon.size, 20.0);
+      final wideTitleText = tester.widget<Text>(
+        find.byKey(const Key('app_title_text')),
+      );
+      expect(wideTitleText.style?.fontSize, isNull);
+
+      // Active clue banner shows difficulty but omits the category tag.
+      final firstEntry = puzzle.acrossEntries.first;
+      final bannerFinder = find.byKey(const Key('active_clue_banner'));
+      expect(
+        find.descendant(
+          of: bannerFinder,
+          matching: find.text(difficultyLabel(firstEntry.difficulty)),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: bannerFinder,
+          matching: find.text(categoryLabel(firstEntry.category)),
+        ),
+        findsNothing,
+      );
+
+      // Clue list items display their difficulty badge.
+      expect(
+        find.descendant(
+          of: find.byKey(clueItemKey(firstEntry)),
+          matching: find.text(difficultyLabel(firstEntry.difficulty)),
+        ),
+        findsOneWidget,
+      );
+
+      final initialTheme = Theme.of(tester.element(find.byType(CrosswordGrid)));
+      expect(initialTheme.brightness, Brightness.light);
+      expect(find.byTooltip('切换深色模式'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('theme_toggle_button')));
+      await tester.pumpAndSettle();
+
+      final toggledTheme = Theme.of(tester.element(find.byType(CrosswordGrid)));
+      expect(toggledTheme.brightness, Brightness.dark);
+      expect(find.byTooltip('切换浅色模式'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('help_button')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('help_dialog')), findsOneWidget);
+
+      await tester.tap(find.text('明白了'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('help_dialog')), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'loads today daily puzzle from PuzzleRepository without date switcher',
+    (tester) async {
+      tester.view.physicalSize = const Size(1280, 800);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      final repo = PuzzleRepository(clock: () => DateTime(2026, 12, 11));
+      await tester.runAsync(repo.ensureLoaded);
+      await tester.pumpWidget(FfxivCrosswordApp(repository: repo));
+      await tester.pumpAndSettle();
+
+      expect(find.text('日随 · 2026-12-11'), findsOneWidget);
+      expect(find.byKey(const Key('daily_date_selector_button')), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'layers clue number and direction indicator above centered cell text',
+    (tester) async {
+      final puzzle = buildValidTestPuzzle(mode: GameMode.raids);
+      await pumpDesktopApp(tester, puzzle: puzzle);
+
+      // Cell (0, 0) carries clue number 1; type a character and re-select it
+      // so the cell renders text, clue number, and direction indicator at once.
+      tester.testTextInput.updateEditingValue(
+        const TextEditingValue(
+          text: '光',
+          selection: TextSelection.collapsed(offset: 1),
+        ),
+      );
+      await tester.pump();
+      await tester.tap(find.byKey(crosswordCellKey(0, 0)));
+      await tester.pump();
+
+      final cellFinder = find.byKey(crosswordCellKey(0, 0));
+      final stackWidget = tester.widget<Stack>(
+        find.descendant(of: cellFinder, matching: find.byType(Stack)),
+      );
+      // Bottom layer is Center(Text), followed by clue number and direction
+      // indicator overlays on upper layers.
+      expect(stackWidget.children.length, 3);
+      expect(stackWidget.children.first, isA<Center>());
+      expect(stackWidget.children[1], isA<Positioned>());
+      expect(stackWidget.children[2], isA<Positioned>());
+
+      final cellCenter = tester.getCenter(cellFinder);
+      final charCenter = tester.getCenter(
+        find.descendant(of: cellFinder, matching: find.text('光')),
+      );
+      expect(charCenter.dx, closeTo(cellCenter.dx, 1.0));
+      expect(charCenter.dy, closeTo(cellCenter.dy, 1.0));
+
+      // Across direction indicator sits vertically centered on the right edge.
+      final acrossIndicatorCenter = tester.getCenter(
+        find.byKey(const Key('cell_direction_indicator')),
+      );
+      expect(acrossIndicatorCenter.dy, closeTo(cellCenter.dy, 1.0));
+      expect(acrossIndicatorCenter.dx, greaterThan(cellCenter.dx));
+
+      // Toggle to Down: indicator sits horizontally centered on the bottom edge.
+      await tester.sendKeyEvent(LogicalKeyboardKey.space);
+      await tester.pump();
+      final downIndicatorCenter = tester.getCenter(
+        find.byKey(const Key('cell_direction_indicator')),
+      );
+      expect(downIndicatorCenter.dx, closeTo(cellCenter.dx, 1.0));
+      expect(downIndicatorCenter.dy, greaterThan(cellCenter.dy));
+    },
+  );
+
+  testWidgets(
+    'prompts for confirmation before switching modes or refreshing when board has input',
+    (tester) async {
+      final dailyPuzzle = buildValidTestPuzzle(
+        mode: GameMode.dailyRoulette,
+        date: '2026-12-11',
+      );
+      var loadCount = 0;
+
+      await pumpDesktopApp(
+        tester,
+        puzzle: dailyPuzzle,
+        puzzleLoader: (mode, {int? seed}) {
+          loadCount++;
+          return buildValidTestPuzzle(
+            mode: mode,
+            date: mode.isDaily ? '2026-12-11' : null,
+          );
+        },
+      );
+
+      // Type a character into Daily puzzle.
+      tester.testTextInput.updateEditingValue(
+        const TextEditingValue(
+          text: '光',
+          selection: TextSelection.collapsed(offset: 1),
+        ),
+      );
+      await tester.pump();
+
+      // Attempt switching Daily -> Savage, then cancel.
+      await tester.tap(find.byKey(const Key('random_mode_selector_button')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('零式'));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('discard_progress_dialog')), findsOneWidget);
+      await tester.tap(find.text('取消'));
+      await tester.pumpAndSettle();
+
+      expect(loadCount, 0);
+      expect(find.text('日随 · 2026-12-11'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(crosswordCellKey(0, 0)),
+          matching: find.text('光'),
+        ),
+        findsOneWidget,
+      );
+
+      // Switch Daily -> Savage and confirm.
+      await tester.tap(find.byKey(const Key('random_mode_selector_button')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('零式'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('确认切换'));
+      await tester.pumpAndSettle();
+
+      expect(loadCount, 1);
+      expect(find.text('随机盘面 · 零式'), findsOneWidget);
+
+      // Type into Savage puzzle and click "换一题", then cancel.
+      tester.testTextInput.updateEditingValue(
+        const TextEditingValue(
+          text: '晓',
+          selection: TextSelection.collapsed(offset: 1),
+        ),
+      );
+      await tester.pump();
+
+      await tester.tap(find.byKey(const Key('new_puzzle_button')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('discard_progress_dialog')), findsOneWidget);
+      await tester.tap(find.text('取消'));
+      await tester.pumpAndSettle();
+
+      expect(loadCount, 1);
+      expect(
+        find.descendant(
+          of: find.byKey(crosswordCellKey(0, 0)),
+          matching: find.text('晓'),
+        ),
+        findsOneWidget,
+      );
+
+      // Click "换一题" and confirm.
+      await tester.tap(find.byKey(const Key('new_puzzle_button')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('确认换题'));
+      await tester.pumpAndSettle();
+
+      expect(loadCount, 2);
+      expect(
+        find.descendant(
+          of: find.byKey(crosswordCellKey(0, 0)),
+          matching: find.text('晓'),
+        ),
+        findsNothing,
+      );
+
+      // Type again and switch Savage -> Daily, then cancel and confirm.
+      tester.testTextInput.updateEditingValue(
+        const TextEditingValue(
+          text: '红',
+          selection: TextSelection.collapsed(offset: 1),
+        ),
+      );
+      await tester.pump();
+
+      await tester.tap(find.byKey(const Key('daily_mode_button')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('discard_progress_dialog')), findsOneWidget);
+      await tester.tap(find.text('取消'));
+      await tester.pumpAndSettle();
+      expect(loadCount, 2);
+      expect(find.text('随机盘面 · 零式'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('daily_mode_button')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('确认切换'));
+      await tester.pumpAndSettle();
+      expect(loadCount, 3);
+      expect(find.text('日随 · 2026-12-11'), findsOneWidget);
+    },
+  );
 }

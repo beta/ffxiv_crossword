@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import '../domain/game_session.dart';
 import '../domain/models.dart';
 import 'crossword_controller.dart';
+import 'ffxiv_theme.dart';
 
 /// Key for the hidden IME-capable [TextField] used by tests and focus wiring.
 const Key crosswordTextInputKey = Key('crossword_text_input');
@@ -188,16 +189,25 @@ class _CrosswordGridState extends State<CrosswordGrid> {
             final gridWidth = cellSize * puzzle.width;
             final gridHeight = cellSize * puzzle.height;
 
+            final colors = FfxivCrosswordColors.of(context);
+
             final board = Container(
               width: gridWidth + borderWidth * 2,
               height: gridHeight + borderWidth * 2,
               decoration: BoxDecoration(
-                color: const Color(0xFF1F2430),
+                color: colors.boardBackdrop,
                 border: Border.all(
-                  color: Theme.of(context).colorScheme.outline,
+                  color: colors.boardBorder,
                   width: borderWidth,
                 ),
-                borderRadius: BorderRadius.circular(4),
+                borderRadius: BorderRadius.circular(6),
+                boxShadow: <BoxShadow>[
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.18),
+                    blurRadius: 14,
+                    offset: const Offset(0, 6),
+                  ),
+                ],
               ),
               child: Stack(
                 children: <Widget>[
@@ -265,6 +275,7 @@ class _CrosswordGridState extends State<CrosswordGrid> {
                             composingText: composing,
                             isSelected: isSelected,
                             isHighlighted: isHighlighted,
+                            activeDirection: widget.controller.activeDirection,
                             evaluation: evaluation,
                             onTap: () => _onCellTapped(point),
                           );
@@ -314,6 +325,7 @@ class _CrosswordCellTile extends StatelessWidget {
     required this.composingText,
     required this.isSelected,
     required this.isHighlighted,
+    required this.activeDirection,
     required this.evaluation,
     required this.onTap,
   });
@@ -324,13 +336,14 @@ class _CrosswordCellTile extends StatelessWidget {
   final String composingText;
   final bool isSelected;
   final bool isHighlighted;
+  final Direction activeDirection;
   final CellEvaluation? evaluation;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final colors = FfxivCrosswordColors.of(context);
 
     Color background;
     Color textColor = scheme.onSurface;
@@ -338,32 +351,27 @@ class _CrosswordCellTile extends StatelessWidget {
     if (evaluation != null) {
       switch (evaluation!) {
         case CellEvaluation.correct:
-          background = isDark
-              ? const Color(0xFF1F4B2C)
-              : const Color(0xFFDDF5E2);
-          textColor = isDark
-              ? const Color(0xFFC8F7D1)
-              : const Color(0xFF14532D);
+          background = colors.cellCorrectBg;
+          textColor = colors.cellCorrectFg;
         case CellEvaluation.incorrect:
-          background = scheme.errorContainer;
-          textColor = scheme.onErrorContainer;
+          background = colors.cellIncorrectBg;
+          textColor = colors.cellIncorrectFg;
         case CellEvaluation.empty:
-          background = isDark
-              ? const Color(0xFF4A3B16)
-              : const Color(0xFFFFF4CC);
+          background = colors.cellEmptyBg;
+          textColor = colors.cellEmptyFg;
       }
     } else if (isSelected) {
-      background = scheme.primaryContainer;
-      textColor = scheme.onPrimaryContainer;
+      background = colors.cellSelected;
+      textColor = colors.cellSelectedText;
     } else if (isHighlighted) {
-      background = scheme.primaryContainer.withValues(alpha: 0.42);
+      background = colors.cellHighlighted;
     } else {
-      background = scheme.surface;
+      background = colors.cellBackground;
     }
 
     final border = isSelected
-        ? Border.all(color: scheme.primary, width: 2.0)
-        : Border.all(color: scheme.outlineVariant, width: 0.75);
+        ? Border.all(color: colors.cellSelectedBorder, width: 2.2)
+        : Border.all(color: colors.cellBorder, width: 0.75);
 
     final showComposing = composingText.isNotEmpty;
     final displayText = showComposing ? composingText : (value ?? '');
@@ -382,40 +390,65 @@ class _CrosswordCellTile extends StatelessWidget {
           height: size,
           decoration: BoxDecoration(color: background, border: border),
           child: Stack(
+            fit: StackFit.expand,
             children: <Widget>[
+              Center(
+                child: Text(
+                  displayText,
+                  maxLines: 1,
+                  overflow: TextOverflow.clip,
+                  style: TextStyle(
+                    fontSize: charFontSize,
+                    height: 1.05,
+                    fontWeight: FontWeight.w600,
+                    color: textColor,
+                    decoration: showComposing
+                        ? TextDecoration.underline
+                        : TextDecoration.none,
+                  ),
+                ),
+              ),
               if (clueNumber != null)
                 Positioned(
                   left: 2,
                   top: 1,
-                  child: Text(
-                    '$clueNumber',
-                    style: TextStyle(
-                      fontSize: numberFontSize,
-                      height: 1.0,
-                      fontWeight: FontWeight.w600,
-                      color: scheme.onSurfaceVariant,
+                  child: IgnorePointer(
+                    child: Text(
+                      '$clueNumber',
+                      style: TextStyle(
+                        fontSize: numberFontSize,
+                        height: 1.0,
+                        fontWeight: FontWeight.w600,
+                        color: isSelected
+                            ? colors.cellSelectedText.withValues(alpha: 0.85)
+                            : scheme.onSurfaceVariant,
+                      ),
                     ),
                   ),
                 ),
-              Center(
-                child: Padding(
-                  padding: EdgeInsets.only(top: clueNumber != null ? 4.0 : 0.0),
-                  child: Text(
-                    displayText,
-                    maxLines: 1,
-                    overflow: TextOverflow.clip,
-                    style: TextStyle(
-                      fontSize: charFontSize,
-                      height: 1.05,
-                      fontWeight: FontWeight.w600,
-                      color: textColor,
-                      decoration: showComposing
-                          ? TextDecoration.underline
-                          : TextDecoration.none,
+              if (isSelected)
+                Positioned(
+                  right: activeDirection == Direction.across ? 1 : 0,
+                  bottom: activeDirection == Direction.down ? 1 : 0,
+                  top: activeDirection == Direction.across ? 0 : null,
+                  left: activeDirection == Direction.down ? 0 : null,
+                  child: IgnorePointer(
+                    child: Align(
+                      alignment: activeDirection == Direction.across
+                          ? Alignment.centerRight
+                          : Alignment.bottomCenter,
+                      child: Container(
+                        key: const Key('cell_direction_indicator'),
+                        width: activeDirection == Direction.across ? 2.5 : 8,
+                        height: activeDirection == Direction.across ? 8 : 2.5,
+                        decoration: BoxDecoration(
+                          color: colors.goldAccent,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
                     ),
                   ),
                 ),
-              ),
             ],
           ),
         ),

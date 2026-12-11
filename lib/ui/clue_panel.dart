@@ -2,11 +2,13 @@
 /// submit-only status indicators.
 library;
 
+import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/game_session.dart';
 import '../domain/models.dart';
 import 'crossword_controller.dart';
+import 'ffxiv_theme.dart';
 import 'ui_labels.dart';
 
 /// Returns the deterministic widget key for a clue list tile.
@@ -37,14 +39,21 @@ class CluePanel extends StatefulWidget {
 class _CluePanelState extends State<CluePanel>
     with SingleTickerProviderStateMixin {
   late final TabController _tabController;
+  final ScrollController _acrossScrollController = ScrollController();
+  final ScrollController _downScrollController = ScrollController();
   final Map<PlacedEntry, GlobalKey> _itemKeys = <PlacedEntry, GlobalKey>{};
-  PlacedEntry? _lastScrolledEntry;
+
+  CrosswordPuzzle? _lastPuzzle;
+  int _lastSelectionVersion = -1;
+  PlacedEntry? _pendingTabScrollEntry;
 
   @override
   void initState() {
     super.initState();
     _tabController = TabController(length: 2, vsync: this);
+    _tabController.addListener(_onTabChanged);
     widget.controller.addListener(_onControllerChanged);
+    _lastPuzzle = widget.controller.puzzle;
   }
 
   @override
@@ -54,40 +63,100 @@ class _CluePanelState extends State<CluePanel>
       oldWidget.controller.removeListener(_onControllerChanged);
       widget.controller.addListener(_onControllerChanged);
       _itemKeys.clear();
-      _lastScrolledEntry = null;
+      _lastPuzzle = widget.controller.puzzle;
+      _lastSelectionVersion = -1;
+      _pendingTabScrollEntry = null;
     }
   }
 
   @override
   void dispose() {
     widget.controller.removeListener(_onControllerChanged);
+    _tabController.removeListener(_onTabChanged);
     _tabController.dispose();
+    _acrossScrollController.dispose();
+    _downScrollController.dispose();
     super.dispose();
   }
 
+  void _onTabChanged() {
+    if (_tabController.indexIsChanging) return;
+    final pending = _pendingTabScrollEntry;
+    if (pending == null) return;
+    _pendingTabScrollEntry = null;
+    _scheduleScrollToEntries(<PlacedEntry>[pending]);
+  }
+
   void _onControllerChanged() {
-    final active = widget.controller.activeEntry;
-    if (active == null || active == _lastScrolledEntry) return;
-    _lastScrolledEntry = active;
+    final puzzle = widget.controller.puzzle;
+    if (puzzle != _lastPuzzle) {
+      _lastPuzzle = puzzle;
+      _itemKeys.clear();
+      _pendingTabScrollEntry = null;
+    }
+
+    final selectionVersion = widget.controller.selectionVersion;
+    if (selectionVersion == _lastSelectionVersion) return;
+    _lastSelectionVersion = selectionVersion;
+
+    final selected = widget.controller.selectedCell;
+    final acrossEntry = puzzle.entryAt(selected, Direction.across);
+    final downEntry = puzzle.entryAt(selected, Direction.down);
+    final activeEntry = widget.controller.activeEntry;
 
     if (widget.useTabs) {
-      final targetTab = active.direction == Direction.across ? 0 : 1;
+      if (activeEntry == null) return;
+      final targetTab = activeEntry.direction == Direction.across ? 0 : 1;
       if (_tabController.index != targetTab) {
+        _pendingTabScrollEntry = activeEntry;
         _tabController.animateTo(targetTab);
+      } else {
+        _scheduleScrollToEntries(<PlacedEntry>[activeEntry]);
+      }
+      return;
+    }
+
+    // In split view both Across and Down lists are visible simultaneously, so
+    // scroll each list whose entry covers the selected cell.
+    final targets = <PlacedEntry>[?acrossEntry, ?downEntry];
+    if (targets.isNotEmpty) {
+      _scheduleScrollToEntries(targets);
+    }
+  }
+
+  void _scheduleScrollToEntries(List<PlacedEntry> entries) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      for (final entry in entries) {
+        _ensureEntryVisible(entry);
+      }
+    });
+  }
+
+  void _ensureEntryVisible(PlacedEntry entry) {
+    final itemContext = _itemKeys[entry]?.currentContext;
+    if (itemContext == null) return;
+
+    final renderObject = itemContext.findRenderObject();
+    final scrollable = Scrollable.maybeOf(itemContext);
+    if (renderObject == null || scrollable == null) return;
+
+    final viewport = RenderAbstractViewport.maybeOf(renderObject);
+    if (viewport != null && scrollable.position.hasPixels) {
+      final currentOffset = scrollable.position.pixels;
+      final revealTop = viewport.getOffsetToReveal(renderObject, 0.0).offset;
+      final revealBottom = viewport.getOffsetToReveal(renderObject, 1.0).offset;
+      if (currentOffset >= revealBottom && currentOffset <= revealTop) {
+        return;
       }
     }
 
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      final itemContext = _itemKeys[active]?.currentContext;
-      if (itemContext != null) {
-        Scrollable.ensureVisible(
-          itemContext,
-          duration: const Duration(milliseconds: 160),
-          alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
-        );
-      }
-    });
+    Scrollable.ensureVisible(
+      itemContext,
+      alignment: 0.3,
+      duration: const Duration(milliseconds: 180),
+      curve: Curves.easeOut,
+    );
   }
 
   GlobalKey _keyFor(PlacedEntry entry) =>
@@ -121,8 +190,16 @@ class _CluePanelState extends State<CluePanel>
                 child: TabBarView(
                   controller: _tabController,
                   children: <Widget>[
-                    _buildClueList(puzzle.acrossEntries, activeEntry),
-                    _buildClueList(puzzle.downEntries, activeEntry),
+                    _buildClueList(
+                      puzzle.acrossEntries,
+                      activeEntry,
+                      _acrossScrollController,
+                    ),
+                    _buildClueList(
+                      puzzle.downEntries,
+                      activeEntry,
+                      _downScrollController,
+                    ),
                   ],
                 ),
               ),
@@ -136,7 +213,11 @@ class _CluePanelState extends State<CluePanel>
               child: _ClueSection(
                 title:
                     '${directionLabel(Direction.across)} (${puzzle.acrossEntries.length})',
-                child: _buildClueList(puzzle.acrossEntries, activeEntry),
+                child: _buildClueList(
+                  puzzle.acrossEntries,
+                  activeEntry,
+                  _acrossScrollController,
+                ),
               ),
             ),
             const Divider(height: 1),
@@ -144,7 +225,11 @@ class _CluePanelState extends State<CluePanel>
               child: _ClueSection(
                 title:
                     '${directionLabel(Direction.down)} (${puzzle.downEntries.length})',
-                child: _buildClueList(puzzle.downEntries, activeEntry),
+                child: _buildClueList(
+                  puzzle.downEntries,
+                  activeEntry,
+                  _downScrollController,
+                ),
               ),
             ),
           ],
@@ -153,28 +238,38 @@ class _CluePanelState extends State<CluePanel>
     );
   }
 
-  Widget _buildClueList(List<PlacedEntry> entries, PlacedEntry? activeEntry) {
-    return ListView.builder(
+  // Eagerly builds all 10 entries in a Column inside SingleChildScrollView so
+  // off-screen clues always retain a mounted RenderObject for ensureVisible.
+  Widget _buildClueList(
+    List<PlacedEntry> entries,
+    PlacedEntry? activeEntry,
+    ScrollController scrollController,
+  ) {
+    return SingleChildScrollView(
+      controller: scrollController,
       padding: const EdgeInsets.symmetric(vertical: 4),
-      itemCount: entries.length,
-      itemBuilder: (context, index) {
-        final entry = entries[index];
-        final isActive = entry == activeEntry;
-        final isFilled = widget.controller.session
-            .entryInputs(entry)
-            .every((ch) => ch != null && ch.isNotEmpty);
-        final evaluation = widget.controller.evaluationForEntry(entry);
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: entries
+            .map((entry) {
+              final isActive = entry == activeEntry;
+              final isFilled = widget.controller.session
+                  .entryInputs(entry)
+                  .every((ch) => ch != null && ch.isNotEmpty);
+              final evaluation = widget.controller.evaluationForEntry(entry);
 
-        return _ClueRow(
-          key: _keyFor(entry),
-          tileKey: clueItemKey(entry),
-          entry: entry,
-          isActive: isActive,
-          isFilled: isFilled,
-          evaluation: evaluation,
-          onTap: () => widget.onSelectEntry(entry),
-        );
-      },
+              return _ClueRow(
+                key: _keyFor(entry),
+                tileKey: clueItemKey(entry),
+                entry: entry,
+                isActive: isActive,
+                isFilled: isFilled,
+                evaluation: evaluation,
+                onTap: () => widget.onSelectEntry(entry),
+              );
+            })
+            .toList(growable: false),
+      ),
     );
   }
 }
@@ -188,16 +283,23 @@ class _ClueSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final colors = FfxivCrosswordColors.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
           color: scheme.surfaceContainerLow,
-          child: Text(
-            title,
-            style: Theme.of(context).textTheme.titleSmall
-                ?.copyWith(fontWeight: FontWeight.w700),
+          child: Row(
+            children: <Widget>[
+              Icon(Icons.diamond_outlined, size: 14, color: colors.goldAccent),
+              const SizedBox(width: 6),
+              Text(
+                title,
+                style: Theme.of(context).textTheme.titleSmall
+                    ?.copyWith(fontWeight: FontWeight.w700),
+              ),
+            ],
           ),
         ),
         const Divider(height: 1),
@@ -228,6 +330,7 @@ class _ClueRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final colors = FfxivCrosswordColors.of(context);
 
     Widget? trailing;
     if (evaluation != null) {
@@ -236,13 +339,15 @@ class _ClueRow extends StatelessWidget {
             ? Icons.check_circle_outline
             : Icons.cancel_outlined,
         size: 18,
-        color: evaluation!.isCorrect ? const Color(0xFF1B873F) : scheme.error,
+        color: evaluation!.isCorrect
+            ? colors.difficultyEasy
+            : colors.cellIncorrectFg,
       );
     } else if (isFilled) {
       trailing = Icon(
         Icons.done,
         size: 16,
-        color: scheme.onSurfaceVariant.withValues(alpha: 0.7),
+        color: colors.goldAccent.withValues(alpha: 0.85),
       );
     }
 
@@ -253,11 +358,11 @@ class _ClueRow extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
         decoration: BoxDecoration(
           color: isActive
-              ? scheme.primaryContainer.withValues(alpha: 0.55)
+              ? colors.cellHighlighted.withValues(alpha: 0.72)
               : null,
           border: Border(
             left: BorderSide(
-              color: isActive ? scheme.primary : Colors.transparent,
+              color: isActive ? colors.goldAccent : Colors.transparent,
               width: 3,
             ),
           ),
@@ -271,7 +376,9 @@ class _ClueRow extends StatelessWidget {
                 '${entry.number}.',
                 style: TextStyle(
                   fontWeight: FontWeight.w700,
-                  color: isActive ? scheme.primary : scheme.onSurfaceVariant,
+                  color: isActive
+                      ? colors.aetheryteAccent
+                      : scheme.onSurfaceVariant,
                 ),
               ),
             ),
@@ -298,11 +405,45 @@ class _ClueRow extends StatelessWidget {
                 ),
               ),
             ),
+            const SizedBox(width: 8),
+            _ClueDifficultyTag(
+              label: difficultyLabel(entry.difficulty),
+              color: colors.colorForDifficulty(entry.difficulty),
+            ),
             if (trailing != null) ...<Widget>[
-              const SizedBox(width: 8),
+              const SizedBox(width: 6),
               trailing,
             ],
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ClueDifficultyTag extends StatelessWidget {
+  const _ClueDifficultyTag({required this.label, required this.color});
+
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(top: 1),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(4),
+        border: Border.all(color: color.withValues(alpha: 0.35)),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          fontSize: 11,
+          height: 1.15,
+          fontWeight: FontWeight.w600,
+          color: color,
         ),
       ),
     );

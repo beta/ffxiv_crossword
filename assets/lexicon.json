@@ -1,0 +1,4170 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "loc_limsa_lominsa",
+      "answer": "利姆萨罗敏萨",
+      "clue": "位于拉诺西亚的海洋都市，黑涡团总部所在地",
+      "category": "regions_locations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "loc_gridania",
+      "answer": "格里达尼亚",
+      "clue": "坐落于黑衣森林的森之都，双蛇党总部驻地",
+      "category": "regions_locations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "loc_uldah",
+      "answer": "乌尔达哈",
+      "clue": "萨纳兰沙漠中的商业城邦，恒辉队总部所在地",
+      "category": "regions_locations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "loc_ishgard",
+      "answer": "伊修加德",
+      "clue": "库尔札斯高地的宗教骑士国度，曾经历千年龙诗战争",
+      "category": "regions_locations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "loc_idyllshire",
+      "answer": "田园郡",
+      "clue": "德拉瓦尼亚低地中由寻宝猎人与哥布林共建的自由城镇",
+      "category": "regions_locations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "loc_old_sharlayan",
+      "answer": "旧萨雷安",
+      "clue": "北洋诸岛的学术之都，众多贤人求学与研究之地",
+      "category": "regions_locations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "loc_kugane",
+      "answer": "黄金港",
+      "clue": "兴国唯一对外开放通商的远东港口都市",
+      "category": "regions_locations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "loc_crystarium",
+      "answer": "水晶都",
+      "clue": "第一世界雷克兰德围绕水晶塔建立的庇护城邦",
+      "category": "regions_locations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "loc_radz_at_han",
+      "answer": "拉札罕",
+      "clue": "萨维奈岛上以炼金术和色彩建筑闻名的近东城邦",
+      "category": "regions_locations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "loc_tuliyollal",
+      "answer": "图莱尤拉",
+      "clue": "图拉尔大陆的联合王国首都，由各部族共同生活",
+      "category": "regions_locations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "loc_mor_dhona",
+      "answer": "摩杜纳",
+      "clue": "因银泪湖空战而以太剧变的艾欧泽亚中部地区",
+      "category": "regions_locations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "loc_la_noscea",
+      "answer": "拉诺西亚",
+      "clue": "海之都所在的威尔布兰德岛大区，牧场与海港星罗棋布",
+      "category": "regions_locations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "loc_thanalan",
+      "answer": "萨纳兰",
+      "clue": "艾欧泽亚南部广袤的荒漠大区，沙之都坐落于此",
+      "category": "regions_locations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "loc_black_shroud",
+      "answer": "黑衣森林",
+      "clue": "由元素精灵守护的郁郁葱葱大林区，森之都所在",
+      "category": "regions_locations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "loc_coerthas",
+      "answer": "库尔札斯",
+      "clue": "第七灵灾后终年被冰雪覆盖的艾欧泽亚北部高地",
+      "category": "regions_locations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "loc_gyr_abania",
+      "answer": "基拉巴尼亚",
+      "clue": "位于艾欧泽亚东部的山岳地区，阿拉米格的故土",
+      "category": "regions_locations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "loc_yanxia",
+      "answer": "延夏",
+      "clue": "多玛古国所在的奥萨德东部江河丰饶地区",
+      "category": "regions_locations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "loc_ruby_sea",
+      "answer": "红玉海",
+      "clue": "分隔兴国与奥萨德大陆的远东内海区域",
+      "category": "regions_locations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "loc_azim_steppe",
+      "answer": "太阳神草原",
+      "clue": "敖龙族晨曦之民游牧驰骋的辽阔草原地区",
+      "category": "regions_locations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "loc_lakeland",
+      "answer": "雷克兰德",
+      "clue": "第一世界中以紫色林木和水晶塔著称的地区",
+      "category": "regions_locations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "loc_il_mheg",
+      "answer": "伊尔美格",
+      "clue": "第一世界中由仙子族统治、遍布花海的梦幻之地",
+      "category": "regions_locations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "loc_kholusia",
+      "answer": "珂露西亚岛",
+      "clue": "第一世界西南方、坐落着游末邦的岛屿地区",
+      "category": "regions_locations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "loc_labyrinthos",
+      "answer": "迷津",
+      "clue": "旧萨雷安地底人工建造的巨大生态研究穹顶",
+      "category": "regions_locations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "loc_elpis",
+      "answer": "厄尔庇斯",
+      "clue": "古代人用于观察和审查创造生物的浮空研究设施",
+      "category": "regions_locations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "loc_mare_lamentorum",
+      "answer": "叹息海",
+      "clue": "月球表面兔兔族建造基地与栖息的广袤月海",
+      "category": "regions_locations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "loc_churning_mists",
+      "answer": "翻云雾海",
+      "clue": "白龙赫拉斯瓦尔格与莫古力栖息的苍穹浮岛区域",
+      "category": "regions_locations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "loc_costa_del_sol",
+      "answer": "太阳海岸",
+      "clue": "东拉诺西亚著名的白沙度假海滩，常举办夏季盛会",
+      "category": "regions_locations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "loc_doma",
+      "answer": "多玛",
+      "clue": "由飞燕率领民众光复的奥萨德东方古国",
+      "category": "regions_locations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "loc_ala_mhigo",
+      "answer": "阿拉米格",
+      "clue": "位于基拉巴尼亚、曾被帝国统治二十年的尚武城邦",
+      "category": "regions_locations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "loc_eulmore",
+      "answer": "游末邦",
+      "clue": "第一世界珂露西亚岛上曾经极尽奢靡的阶梯城市",
+      "category": "regions_locations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "loc_eorzea",
+      "answer": "艾欧泽亚",
+      "clue": "阿尔迪纳德次大陆与周边岛屿的统称，冒险启程之地",
+      "category": "regions_locations",
+      "difficulty": "medium"
+    },
+    {
+      "id": "loc_aldenard",
+      "answer": "阿尔迪纳德",
+      "clue": "构成艾欧泽亚本土主体的西方次大陆",
+      "category": "regions_locations",
+      "difficulty": "medium"
+    },
+    {
+      "id": "loc_othard",
+      "answer": "奥萨德",
+      "clue": "包含多玛、延夏与太阳神草原的东方次大陆",
+      "category": "regions_locations",
+      "difficulty": "medium"
+    },
+    {
+      "id": "loc_ilsabard",
+      "answer": "伊尔萨巴德",
+      "clue": "加雷马帝国本土所在的三大州北方次大陆",
+      "category": "regions_locations",
+      "difficulty": "medium"
+    },
+    {
+      "id": "loc_thavnair",
+      "answer": "萨维奈岛",
+      "clue": "位于三大州南部近东海域、盛产香料与炼金术的岛屿",
+      "category": "regions_locations",
+      "difficulty": "medium"
+    },
+    {
+      "id": "loc_tural",
+      "answer": "图拉尔",
+      "clue": "越过靛蓝洋抵达的新大陆，7.0资料片主线舞台",
+      "category": "regions_locations",
+      "difficulty": "medium"
+    },
+    {
+      "id": "loc_meracydia",
+      "answer": "梅拉西迪亚",
+      "clue": "曾遭亚拉戈帝国入侵、龙族栖息的南方神秘大陆",
+      "category": "regions_locations",
+      "difficulty": "medium"
+    },
+    {
+      "id": "loc_hingashi",
+      "answer": "兴国",
+      "clue": "红玉海以东实行锁国政策、仅开放黄金港的远东岛国",
+      "category": "regions_locations",
+      "difficulty": "medium"
+    },
+    {
+      "id": "loc_norvrandt",
+      "answer": "诺弗兰特",
+      "clue": "第一世界历经光之泛滥后唯一残存的大陆地域",
+      "category": "regions_locations",
+      "difficulty": "medium"
+    },
+    {
+      "id": "loc_vylbrand",
+      "answer": "威尔布兰德岛",
+      "clue": "拉诺西亚与海之都所在的艾欧泽亚西南大岛",
+      "category": "regions_locations",
+      "difficulty": "medium"
+    },
+    {
+      "id": "loc_northern_empty",
+      "answer": "北洋诸岛",
+      "clue": "旧萨雷安城邦所在的极北群岛海域",
+      "category": "regions_locations",
+      "difficulty": "medium"
+    },
+    {
+      "id": "loc_dalmasca",
+      "answer": "达尔马斯卡",
+      "clue": "位于三大州南部、饱经帝国战火的王国地区",
+      "category": "regions_locations",
+      "difficulty": "medium"
+    },
+    {
+      "id": "loc_bozja",
+      "answer": "博兹雅",
+      "clue": "伊尔萨巴德南部曾因蒸发现象化为焦土的地区",
+      "category": "regions_locations",
+      "difficulty": "medium"
+    },
+    {
+      "id": "loc_garlemald",
+      "answer": "加雷马",
+      "clue": "伊尔萨巴德严寒高原上的帝国首都与故土地区",
+      "category": "regions_locations",
+      "difficulty": "medium"
+    },
+    {
+      "id": "loc_zephyr_drift",
+      "answer": "微风海岸",
+      "clue": "中拉诺西亚西侧吹拂海风的沿海地带",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_summerford",
+      "answer": "盛夏农庄",
+      "clue": "中拉诺西亚知名的葡萄种植与农耕据点",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_three_malm_bend",
+      "answer": "三里弯",
+      "clue": "中拉诺西亚通往低地的重要山路弯道地标",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_seasong_grotto",
+      "answer": "海歌洞窟",
+      "clue": "中拉诺西亚沿海因潮汐回声得名的海蚀洞穴",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_zephyr_gate",
+      "answer": "微风门",
+      "clue": "连接利姆萨罗敏萨与中拉诺西亚的城门关口",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_octant",
+      "answer": "八分仪广场",
+      "clue": "利姆萨罗敏萨下层甲板的中心圆形广场",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_hawkers_alley",
+      "answer": "商贩大街",
+      "clue": "利姆萨罗敏萨下层甲板最热闹的商业集市街区",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_coral_tower",
+      "answer": "珊瑚塔",
+      "clue": "海之都中斧术师行会与黄衫队驻扎的高塔建筑",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_drowning_wench",
+      "answer": "溺水海豚亭",
+      "clue": "海之都上层甲板由巴德龙经营的冒险者旅馆酒馆",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_waking_sands",
+      "answer": "砂之家",
+      "clue": "西萨纳兰黄昏湾中拂晓血盟最初的秘密据点",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_rising_stones",
+      "answer": "石之家",
+      "clue": "摩杜纳丧灵钟中拂晓血盟后来迁入的总部建筑",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_fortemps_manor",
+      "answer": "福尔唐伯爵府",
+      "clue": "伊修加德上层收留流亡贤人们的伯爵宅邸",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_camp_bluefog",
+      "answer": "蓝雾营地",
+      "clue": "北萨纳兰临近青磷矿脉的恒辉队前哨据点",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_ceruleum_processing",
+      "answer": "青磷精炼厂",
+      "clue": "北萨纳兰用于提炼青磷燃料的工业设施据点",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_forgotten_springs",
+      "answer": "遗忘绿洲",
+      "clue": "南萨纳兰沙漠深处猫魅族逐日之民栖息的水源聚落",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_silvertear_lake",
+      "answer": "银泪湖",
+      "clue": "摩杜纳中心曾爆发幻龙与帝国旗舰大战的巨湖",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_saint_coinach",
+      "answer": "圣寇伊纳克财团调查地",
+      "clue": "摩杜纳东北方考古学家研究水晶塔遗迹的营地",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_wineport",
+      "answer": "葡萄酒港",
+      "clue": "东拉诺西亚以盛产美酒闻名的内陆港口村镇",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_wolves_den",
+      "answer": "狼狱停船场",
+      "clue": "黑涡团管辖下专为冒险者开设的对战竞技场港湾",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_little_ala_mhigo",
+      "answer": "小阿拉米格",
+      "clue": "南萨纳兰由阿拉米格难民在岩洞中建立的聚居地",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_camp_dragonhead",
+      "answer": "巨龙首营地",
+      "clue": "库尔札斯中央高地奥尔什方驻守的要塞据点",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_falcon_nest",
+      "answer": "隼巢",
+      "clue": "库尔札斯西部高地重建的伊修加德前哨聚落",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_firmament",
+      "answer": "天穹街",
+      "clue": "伊修加德在战后通过生产采集重建的新兴城区",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_forgotten_knight",
+      "answer": "忘忧骑士亭",
+      "clue": "伊修加德基础层供冒险者歇脚的知名酒馆旅店",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_camp_drybone",
+      "answer": "枯骨营地",
+      "clue": "东萨纳兰曾经繁华如今荒凉的商路驿站据点",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_yellow_serpent_gate",
+      "answer": "黄蛇门",
+      "clue": "格里达尼亚通往黑衣森林东部的重要城门",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_baldesion_annex",
+      "answer": "巴尔德西昂分馆",
+      "clue": "旧萨雷安中可露儿主持研究的学术设施",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_ultima_thule",
+      "answer": "天外天垓",
+      "clue": "宇宙尽头由想念构筑而成、终结之讴栖身的星域",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_middle_la_noscea",
+      "answer": "中拉诺西亚",
+      "clue": "紧邻海之都北门、分布着风车与农庄的野外地图",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_eastern_la_noscea",
+      "answer": "东拉诺西亚",
+      "clue": "横跨海岸度假地与热带丛林的拉诺西亚野外地图",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_central_shroud",
+      "answer": "黑衣森林中央林区",
+      "clue": "紧邻森之都外围、分布着大树与水车的林区地图",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_northern_thanalan",
+      "answer": "北萨纳兰",
+      "clue": "以青磷矿脉与帝国堡垒遗址闻名的萨纳兰野外地图",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "loc_southern_thanalan",
+      "answer": "南萨纳兰",
+      "clue": "沙丘连绵、包含绿洲与难民聚落的萨纳兰野外地图",
+      "category": "regions_locations",
+      "difficulty": "hard"
+    },
+    {
+      "id": "npc_yshtola",
+      "answer": "雅修特拉",
+      "clue": "拂晓血盟的猫魅族魔女，精通以太学与古代典籍",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_graha_tia",
+      "answer": "古拉哈提亚",
+      "clue": "曾化名水晶公、对光之战士怀有深厚憧憬的猫魅族贤人",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_krile",
+      "answer": "可露儿",
+      "clue": "巴尔德西昂委员会成员，拥有罕见的聆听型超越之力",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_estinien",
+      "answer": "埃斯蒂尼安",
+      "clue": "伊修加德传奇英雄，享有苍天之龙骑士的称号",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_alphinaud",
+      "answer": "阿尔菲诺",
+      "clue": "拂晓血盟的精灵族少年贤人，阿莉塞的孪生哥哥",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_alisaie",
+      "answer": "阿莉塞",
+      "clue": "性格直率果敢的赤魔法师少女，拂晓血盟核心成员",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_thancred",
+      "answer": "桑克瑞德",
+      "clue": "擅长潜行谍报的拂晓贤人，在第一世界转职绝枪战士",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_urianger",
+      "answer": "于里昂热",
+      "clue": "言语古雅、通晓预言与星辰魔法的占星术士贤人",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_tataru",
+      "answer": "塔塔露",
+      "clue": "掌管拂晓血盟财务与后勤、精明能干的拉拉菲尔族成员",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_minfilia",
+      "answer": "敏菲利亚",
+      "clue": "拂晓血盟首任盟主，后来成为光之巫女的使者",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_papalymo",
+      "answer": "帕帕力莫",
+      "clue": "与伊达搭档、出身萨雷安的拉拉菲尔族咒术贤人",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_lyse",
+      "answer": "莉瑟",
+      "clue": "曾借用姐姐之名行动、最终率领同胞光复阿拉米格的斗士",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_cid",
+      "answer": "希德",
+      "clue": "加隆德炼铁厂创始人，流亡艾欧泽亚的天才帝国工程师",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_nero",
+      "answer": "尼禄",
+      "clue": "曾任帝国军团幕僚、视希德为宿敌的天才魔导技师",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_kan_e_senna",
+      "answer": "嘉恩艾神纳",
+      "clue": "格里达尼亚的幻术皇与白魔道士，双蛇党最高领袖",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_merlwyb",
+      "answer": "梅尔维布",
+      "clue": "曾任海盗船长的利姆萨罗敏萨提督，黑涡团最高领袖",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_raubahn",
+      "answer": "劳班",
+      "clue": "被称为阿拉米格之猛牛的恒辉队前任总帅",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_nanamo",
+      "answer": "娜娜莫",
+      "clue": "乌尔达哈的拉拉菲尔族年轻女王，深受民众爱戴",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_aymeric",
+      "answer": "艾默里克",
+      "clue": "推动伊修加德走向共和与和平的神殿骑士团总长",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_haurchefant",
+      "answer": "奥尔什方",
+      "clue": "驻守巨龙首营地、为保护盟友献出生命的挚友骑士",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_ysayle",
+      "answer": "伊塞勒",
+      "clue": "曾率领异端者并以身降神冰之蛮神的伊修加德女子",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_hien",
+      "answer": "飞燕",
+      "clue": "带领民众重振多玛的东方少主，豪爽果断的武士",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_yugiri",
+      "answer": "夕雾",
+      "clue": "效忠多玛主君、将忍术带到艾欧泽亚的敖龙族忍者",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_gosetsu",
+      "answer": "豪雪",
+      "clue": "忠心耿耿护卫多玛少主的豪迈老武士",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_emet_selch",
+      "answer": "爱梅特塞尔克",
+      "clue": "掌管冥界、建立加雷马帝国的古代原生无影",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_lahabrea",
+      "answer": "拉哈布雷亚",
+      "clue": "在重生之境幕后操纵帝国与究极神兵的原生无影",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_elidibus",
+      "answer": "艾里迪布斯",
+      "clue": "身披白袍、以调停者自居的最后一位原生无影",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_zenos",
+      "answer": "芝诺斯",
+      "clue": "加雷马皇太子，一生痴迷于与光之战士生死决斗",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_gaius",
+      "answer": "盖乌斯",
+      "clue": "曾率领第十四军团进军艾欧泽亚的黑狼帝国军团长",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_venat",
+      "answer": "维涅斯",
+      "clue": "曾任阿谢姆之座的古代人，最终化身母水晶守护世界",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_hermes",
+      "answer": "赫尔墨斯",
+      "clue": "在厄尔庇斯研究生命意义并创造梅蒂恩的古代学者",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_meteion",
+      "answer": "梅蒂恩",
+      "clue": "被派往宇宙探寻生命意义的蓝羽想念体少女",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_hythlodaeus",
+      "answer": "希斯拉德",
+      "clue": "古代魂魄管理局局长，爱梅特塞尔克与阿谢姆的挚友",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_wuk_lamat",
+      "answer": "乌克拉玛特",
+      "clue": "图莱尤拉王位继承候补，开朗重情的硌狮族战士",
+      "category": "npc_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "npc_noraxia",
+      "answer": "诺拉夏",
+      "clue": "曾在砂之家协助拂晓血盟的善良妖精族成员",
+      "category": "npc_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "npc_arenvald",
+      "answer": "阿伦瓦尔德",
+      "clue": "拥有超越之力的阿拉米格青年，拂晓血盟的可靠盟友",
+      "category": "npc_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "npc_emmanellain",
+      "answer": "埃马内兰",
+      "clue": "福尔唐家次子，性格风趣洒脱的伊修加德贵族",
+      "category": "npc_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "npc_artoirel",
+      "answer": "阿尔托阿莱",
+      "clue": "福尔唐家长子，沉稳负责的伊修加德骑士",
+      "category": "npc_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "npc_lyna",
+      "answer": "莱楠",
+      "clue": "水晶都卫兵团长，深受水晶公信赖的维埃拉族战士",
+      "category": "npc_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "npc_moenbryda",
+      "answer": "莫恩布瑞达",
+      "clue": "研究白圣石以太理论的鲁加族贤人，于里昂热的青梅竹马",
+      "category": "npc_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "npc_louisoix",
+      "answer": "路易索瓦",
+      "clue": "在第七灵灾中召唤十二神封印龙神的传奇老贤人",
+      "category": "npc_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "npc_edmont",
+      "answer": "埃德蒙",
+      "clue": "撰写出苍穹之禁城回忆录的福尔唐家族老伯爵",
+      "category": "npc_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "npc_feoul",
+      "answer": "菲奥乌尔",
+      "clue": "与冒险者结下契约并成为仙子王的伊尔美格仙子",
+      "category": "npc_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "npc_vauthry",
+      "answer": "沃斯里",
+      "clue": "曾经统治游末邦并沉溺于虚幻安乐的胖大城主",
+      "category": "npc_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "npc_gaia",
+      "answer": "盖娅",
+      "clue": "手持战锤、在伊甸希望乐园剧情中觉醒暗之力的少女",
+      "category": "npc_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "npc_yotsuyu",
+      "answer": "夜露",
+      "clue": "曾任帝国多玛代理总督、身世凄惨的远东女子",
+      "category": "npc_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "npc_asahi",
+      "answer": "朝日",
+      "clue": "表面温和实则狂热崇拜芝诺斯的帝国使节",
+      "category": "npc_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "npc_hrasvelgr",
+      "answer": "赫拉斯瓦尔格",
+      "clue": "栖息于翻云雾海、与人类女子相恋的圣龙",
+      "category": "npc_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "npc_midgardsormr",
+      "answer": "尘世幻龙",
+      "clue": "统领天龙七子、曾与帝国旗舰同归于尽的始祖巨龙",
+      "category": "npc_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "npc_tiamat",
+      "answer": "提亚马特",
+      "clue": "长期被拘禁在魔大陆、最终重获自由的暗龙",
+      "category": "npc_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "npc_hilda",
+      "answer": "希尔达",
+      "clue": "出身云雾街、率领平民武装守护街区的混血女枪手",
+      "category": "npc_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "npc_fordola",
+      "answer": "福尔朵拉",
+      "clue": "接受人工超越之力改造、后为赎罪而战的阿拉米格战士",
+      "category": "npc_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "npc_magnai",
+      "answer": "马格奈",
+      "clue": "太阳神草原奥罗尼部族首领，自称太阳余晖并寻找月亮",
+      "category": "npc_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "npc_sadu",
+      "answer": "萨杜",
+      "clue": "太阳神草原多塔尔部族的好战首领，信奉灵魂转世",
+      "category": "npc_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "npc_matoya",
+      "answer": "玛托雅",
+      "clue": "隐居德拉瓦尼亚洞窟、养育众多扫帚魔像的雅修特拉恩师",
+      "category": "npc_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "npc_ardbert",
+      "answer": "阿尔博特",
+      "clue": "第一世界的光之战士领袖，化作灵魂陪伴冒险者前行",
+      "category": "npc_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "npc_lucia",
+      "answer": "露琪亚",
+      "clue": "担任艾默里克副官的伊修加德神殿骑士团干将",
+      "category": "npc_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "npc_biggs",
+      "answer": "毕格斯",
+      "clue": "加隆德炼铁厂资深技师，总与搭档魏吉形影不离",
+      "category": "npc_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "npc_wedge",
+      "answer": "魏吉",
+      "clue": "加隆德炼铁厂的拉拉菲尔族技师，对塔塔露心怀好感",
+      "category": "npc_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "npc_musosai",
+      "answer": "武藏斋",
+      "clue": "武士特职任务中传授剑道的远东隐世老剑客",
+      "category": "npc_names",
+      "difficulty": "hard"
+    },
+    {
+      "id": "npc_makoto",
+      "answer": "真琴",
+      "clue": "武士特职任务中在黄金港维护治安的赤诚组女剑士",
+      "category": "npc_names",
+      "difficulty": "hard"
+    },
+    {
+      "id": "npc_vkebbe",
+      "answer": "维凯贝",
+      "clue": "海之都双剑师行会中热爱美食的猫魅族成员",
+      "category": "npc_names",
+      "difficulty": "hard"
+    },
+    {
+      "id": "npc_joye",
+      "answer": "乔伊",
+      "clue": "乌尔达哈裁衣匠相关剧情中活跃的配角裁缝",
+      "category": "npc_names",
+      "difficulty": "hard"
+    },
+    {
+      "id": "npc_hildibrand",
+      "answer": "希尔迪布兰德",
+      "clue": "自诩绅士的事件屋侦探，支线喜剧系列的灵魂人物",
+      "category": "npc_names",
+      "difficulty": "hard"
+    },
+    {
+      "id": "npc_nashu",
+      "answer": "娜修",
+      "clue": "随身携带大量炸弹、忠诚追随事件屋侦探的猫魅族助手",
+      "category": "npc_names",
+      "difficulty": "hard"
+    },
+    {
+      "id": "npc_godbert",
+      "answer": "戈德伯特",
+      "clue": "金碟游乐场缔造者与传奇雕金匠，事件屋侦探的父亲",
+      "category": "npc_names",
+      "difficulty": "hard"
+    },
+    {
+      "id": "npc_fray",
+      "answer": "弗雷",
+      "clue": "暗黑骑士特职任务中与主角心灵对话的神秘黑甲同伴",
+      "category": "npc_names",
+      "difficulty": "hard"
+    },
+    {
+      "id": "npc_sidurgu",
+      "answer": "希杜尔古",
+      "clue": "伊修加德的敖龙族暗黑骑士，悉心守护孤女莉爱尔",
+      "category": "npc_names",
+      "difficulty": "hard"
+    },
+    {
+      "id": "npc_rielle",
+      "answer": "莉爱尔",
+      "clue": "被希杜尔古保护的伊修加德少女，暗黑骑士剧情重要角色",
+      "category": "npc_names",
+      "difficulty": "hard"
+    },
+    {
+      "id": "npc_jenlyns",
+      "answer": "杰安特尔",
+      "clue": "乌尔达哈银胄团骑士长，骑士特职任务的引导者",
+      "category": "npc_names",
+      "difficulty": "hard"
+    },
+    {
+      "id": "npc_ymitra",
+      "answer": "雅米特拉",
+      "clue": "格里达尼亚研究古代亚拉戈召唤术的雅修特拉妹妹",
+      "category": "npc_names",
+      "difficulty": "hard"
+    },
+    {
+      "id": "npc_jacke",
+      "answer": "杰克",
+      "clue": "海之都双剑师行会会长，以行会暗规维持海都秩序",
+      "category": "npc_names",
+      "difficulty": "hard"
+    },
+    {
+      "id": "npc_rowena",
+      "answer": "罗威娜",
+      "clue": "遍布世界各大据点、掌管神典石与票据交易的传奇女商人",
+      "category": "npc_names",
+      "difficulty": "hard"
+    },
+    {
+      "id": "npc_khloe",
+      "answer": "库洛",
+      "clue": "在田园郡给冒险者发放天书奇谈的猫魅族小女孩",
+      "category": "npc_names",
+      "difficulty": "hard"
+    },
+    {
+      "id": "npc_zhloe",
+      "answer": "希洛",
+      "clue": "在田园郡经营孤儿院、最早开放的老主顾交易NPC",
+      "category": "npc_names",
+      "difficulty": "hard"
+    },
+    {
+      "id": "npc_gerolt",
+      "answer": "盖罗尔特",
+      "clue": "嗜酒欠债却手艺冠绝艾欧泽亚的传奇铁匠，专锻古武",
+      "category": "npc_names",
+      "difficulty": "hard"
+    },
+    {
+      "id": "npc_alpha",
+      "answer": "阿尔法",
+      "clue": "在时空狭缝中诞生的金色陆行鸟，冒险结束后游历世界",
+      "category": "npc_names",
+      "difficulty": "hard"
+    },
+    {
+      "id": "npc_xrhun_tia",
+      "answer": "希伦提亚",
+      "clue": "走遍艾欧泽亚传播赤魔法技艺的猫魅族赤魔法师导师",
+      "category": "npc_names",
+      "difficulty": "hard"
+    },
+    {
+      "id": "npc_alberic",
+      "answer": "阿尔贝里克",
+      "clue": "曾任苍天之龙骑士的伊修加德老将，龙骑士特职导师",
+      "category": "npc_names",
+      "difficulty": "hard"
+    },
+    {
+      "id": "npc_stephanivien",
+      "answer": "斯特凡尼维安",
+      "clue": "天钢机工房负责人，在伊修加德推广机工术的贵族工程师",
+      "category": "npc_names",
+      "difficulty": "hard"
+    },
+    {
+      "id": "npc_julius",
+      "answer": "朱利乌斯",
+      "clue": "加雷马帝国第一军团青年军官，战败后陪伴民众重建家园",
+      "category": "npc_names",
+      "difficulty": "hard"
+    },
+    {
+      "id": "npc_baderon",
+      "answer": "巴德龙",
+      "clue": "利姆萨罗敏萨冒险者行会负责人兼溺水海豚亭老板",
+      "category": "npc_names",
+      "difficulty": "hard"
+    },
+    {
+      "id": "npc_momodi",
+      "answer": "莫莫蒂",
+      "clue": "乌尔达哈流沙屋老板娘兼冒险者行会引导员",
+      "category": "npc_names",
+      "difficulty": "hard"
+    },
+    {
+      "id": "job_paladin",
+      "answer": "骑士",
+      "clue": "手持剑与盾守护队友、擅长圣光魔法的防护特职",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_warrior",
+      "answer": "战士",
+      "clue": "挥舞双手战斧、驾驭原初之魂猛攻的防护特职",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_dark_knight",
+      "answer": "暗黑骑士",
+      "clue": "使用双手大剑、以暗黑之力守护他人的防护特职",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_gunbreaker",
+      "answer": "绝枪战士",
+      "clue": "源自博兹雅、使用枪刃与晶壤战斗的防护特职",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_white_mage",
+      "answer": "白魔法师",
+      "clue": "继承自然纯白之力、擅长直接治疗的纯治疗特职",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_scholar",
+      "answer": "学者",
+      "clue": "携带小仙女与魔导书、运筹帷幄的屏障治疗特职",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_astrologian",
+      "answer": "占星术士",
+      "clue": "以天球仪观星并抽取奥秘卡支援小队的治疗特职",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_sage",
+      "answer": "贤者",
+      "clue": "操控四枚浮游贤具提供护盾与精准治疗的萨雷安特职",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_monk",
+      "answer": "武僧",
+      "clue": "以格斗拳套配合身法与脉轮近身连击的近战特职",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_dragoon",
+      "answer": "龙骑士",
+      "clue": "精通凌空跳跃战技、手持长枪弑龙的近战特职",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_ninja",
+      "answer": "忍者",
+      "clue": "结出天地人手印施展忍术、灵巧迅捷的近战特职",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_samurai",
+      "answer": "武士",
+      "clue": "源自兴国、凝聚雪月花三闪施展居合术的近战特职",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_reaper",
+      "answer": "钐镰客",
+      "clue": "挥舞双手大镰并与妖异缔结契约战斗的近战特职",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_viper",
+      "answer": "蝰蛇剑士",
+      "clue": "源自图拉尔、可拆分合并双剑发动疾风连斩的近战特职",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_bard",
+      "answer": "吟游诗人",
+      "clue": "用弓箭射击并以战歌激励队友的远程物理特职",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_machinist",
+      "answer": "机工士",
+      "clue": "使用火枪与魔导炮塔协同输出的远程物理特职",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_dancer",
+      "answer": "舞者",
+      "clue": "挥舞圆轮武器并以舞步鼓舞舞伴的远程物理特职",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_black_mage",
+      "answer": "黑魔法师",
+      "clue": "掌控星极火与灵极冰循环的远程高爆发魔法特职",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_summoner",
+      "answer": "召唤师",
+      "clue": "借用巴哈姆特、凤凰及三蛮神以太之力战斗的魔法特职",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_red_mage",
+      "answer": "赤魔法师",
+      "clue": "兼修黑白魔法并手持细剑发动魔连击的魔法特职",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_pictomancer",
+      "answer": "绘灵法师",
+      "clue": "挥动画笔将色彩与想象化为现实攻击的远程魔法特职",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_blue_mage",
+      "answer": "青魔法师",
+      "clue": "通过观摩并学习怪物绝技来战斗的特殊设限特职",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "cls_gladiator",
+      "answer": "剑术师",
+      "clue": "乌尔达哈出身、骑士的前置基础剑盾职业",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "cls_marauder",
+      "answer": "斧术师",
+      "clue": "利姆萨罗敏萨出身、战士的前置基础双手斧职业",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "cls_conjurer",
+      "answer": "幻术师",
+      "clue": "格里达尼亚出身、白魔法师的前置基础自然魔法职业",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "cls_pugilist",
+      "answer": "格斗家",
+      "clue": "乌尔达哈出身、武僧的前置基础拳脚职业",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "cls_lancer",
+      "answer": "枪术师",
+      "clue": "格里达尼亚出身、龙骑士的前置基础长枪职业",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "cls_rogue",
+      "answer": "双剑师",
+      "clue": "利姆萨罗敏萨出身、忍者的前置基础匕首职业",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "cls_archer",
+      "answer": "弓箭手",
+      "clue": "格里达尼亚出身、吟游诗人的前置基础远程职业",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "cls_thaumaturge",
+      "answer": "咒术师",
+      "clue": "乌尔达哈出身、黑魔法师的前置基础法系职业",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "cls_arcanist",
+      "answer": "秘术师",
+      "clue": "海之都出身、可同时转职召唤师与学者的基础职业",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_carpenter",
+      "answer": "刻木匠",
+      "clue": "以木材为原料打造弓箭、长枪与家具的能工巧匠",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_blacksmith",
+      "answer": "锻铁匠",
+      "clue": "锤炼金属锻造各类刀剑与生产主工具的能工巧匠",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_armorer",
+      "answer": "铸甲匠",
+      "clue": "打造板甲防具、盾牌与煎锅等金属制品的能工巧匠",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_goldsmith",
+      "answer": "雕金匠",
+      "clue": "雕琢宝石首饰、眼镜与法杖的能工巧匠",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_leatherworker",
+      "answer": "制革匠",
+      "clue": "鞣制兽皮制作皮甲、靴子与手套的能工巧匠",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_weaver",
+      "answer": "裁衣匠",
+      "clue": "纺织布料缝制法袍与各式时装外观的能工巧匠",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_alchemist",
+      "answer": "炼金术士",
+      "clue": "调配爆发药、魔导书与炼金材料的能工巧匠",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_culinarian",
+      "answer": "烹调师",
+      "clue": "烹饪各类提供属性加成的美食佳肴的能工巧匠",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_miner",
+      "answer": "采矿工",
+      "clue": "挥舞鹤嘴锄开采矿石、岩石与碎晶的大地使者",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_botanist",
+      "answer": "园艺工",
+      "clue": "使用手斧与镰刀采集原木、草药与食材的大地使者",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "job_fisher",
+      "answer": "捕鱼人",
+      "clue": "手持钓竿在各地水域垂钓鱼类与鱼王的大地使者",
+      "category": "jobs_classes",
+      "difficulty": "easy"
+    },
+    {
+      "id": "act_hallowed_ground",
+      "answer": "神圣领域",
+      "clue": "骑士著名的十秒完全无敌减伤技能",
+      "category": "actions_skills",
+      "difficulty": "easy"
+    },
+    {
+      "id": "act_iron_will",
+      "answer": "钢铁意志",
+      "clue": "骑士开启后大幅提升仇恨获取的防护姿态",
+      "category": "actions_skills",
+      "difficulty": "easy"
+    },
+    {
+      "id": "act_cover",
+      "answer": "保护",
+      "clue": "骑士替一名小队成员承担所有所受伤害的守护技能",
+      "category": "actions_skills",
+      "difficulty": "easy"
+    },
+    {
+      "id": "act_passage_of_arms",
+      "answer": "武装戍卫",
+      "clue": "骑士举盾在身后展开光翼为队友减伤的标志性技能",
+      "category": "actions_skills",
+      "difficulty": "easy"
+    },
+    {
+      "id": "act_clemency",
+      "answer": "深厚仁慈",
+      "clue": "骑士消耗魔力咏唱的单体高额治疗魔法",
+      "category": "actions_skills",
+      "difficulty": "easy"
+    },
+    {
+      "id": "act_holmgang",
+      "answer": "死斗",
+      "clue": "战士锁住目标并使自身体力不低于一点的无敌技能",
+      "category": "actions_skills",
+      "difficulty": "easy"
+    },
+    {
+      "id": "act_living_dead",
+      "answer": "行尸走肉",
+      "clue": "暗黑骑士承受致命伤时触发活死人状态的无敌技能",
+      "category": "actions_skills",
+      "difficulty": "easy"
+    },
+    {
+      "id": "act_blackest_night",
+      "answer": "至黑之夜",
+      "clue": "暗黑骑士消耗魔力生成厚盾、破碎后返还暗技的招牌技能",
+      "category": "actions_skills",
+      "difficulty": "easy"
+    },
+    {
+      "id": "act_superbolide",
+      "answer": "超火流星",
+      "clue": "绝枪战士削减自身体力换取短暂无敌的防卫技能",
+      "category": "actions_skills",
+      "difficulty": "easy"
+    },
+    {
+      "id": "act_benediction",
+      "answer": "天赐祝福",
+      "clue": "白魔法师瞬间将目标体力完全回满的强力救急能力技",
+      "category": "actions_skills",
+      "difficulty": "easy"
+    },
+    {
+      "id": "act_holy",
+      "answer": "神圣",
+      "clue": "白魔法师以自身为中心释放闪光并附加眩晕的范围魔法",
+      "category": "actions_skills",
+      "difficulty": "easy"
+    },
+    {
+      "id": "act_raise",
+      "answer": "复活",
+      "clue": "白魔法师在战斗中令无法战斗的队友重新站起的魔法",
+      "category": "actions_skills",
+      "difficulty": "easy"
+    },
+    {
+      "id": "act_regen",
+      "answer": "再生",
+      "clue": "白魔法师对单个队友施加持续恢复体力的经典魔法",
+      "category": "actions_skills",
+      "difficulty": "easy"
+    },
+    {
+      "id": "act_lucid_dreaming",
+      "answer": "醒梦",
+      "clue": "法系与治疗通用、持续恢复自身魔力的职能技能",
+      "category": "actions_skills",
+      "difficulty": "easy"
+    },
+    {
+      "id": "act_surecast",
+      "answer": "沉稳咏唱",
+      "clue": "法系与治疗通用、免疫大部分击退与吸引效果的职能技能",
+      "category": "actions_skills",
+      "difficulty": "easy"
+    },
+    {
+      "id": "act_sprint",
+      "answer": "疾跑",
+      "clue": "全职业通用、短时间内大幅提高移动速度的基础技能",
+      "category": "actions_skills",
+      "difficulty": "easy"
+    },
+    {
+      "id": "act_provoke",
+      "answer": "挑衅",
+      "clue": "防护职业通用、立刻将自身仇恨提至最高位置的职能技能",
+      "category": "actions_skills",
+      "difficulty": "easy"
+    },
+    {
+      "id": "act_shirk",
+      "answer": "退避",
+      "clue": "防护职业通用、将自身部分仇恨转移给队友的换仇技能",
+      "category": "actions_skills",
+      "difficulty": "easy"
+    },
+    {
+      "id": "act_reprisal",
+      "answer": "雪仇",
+      "clue": "防护职业通用、降低周围敌人造成伤害的团队减伤技能",
+      "category": "actions_skills",
+      "difficulty": "easy"
+    },
+    {
+      "id": "act_rampart",
+      "answer": "铁壁",
+      "clue": "防护职业通用、在二十秒内减少自身所受伤害的基础减伤",
+      "category": "actions_skills",
+      "difficulty": "easy"
+    },
+    {
+      "id": "act_arms_length",
+      "answer": "亲疏自行",
+      "clue": "物理职业通用、免疫大部分击退吸引并附带减速反制的技能",
+      "category": "actions_skills",
+      "difficulty": "easy"
+    },
+    {
+      "id": "act_feint",
+      "answer": "牵制",
+      "clue": "近战职业通用、降低目标物理与魔法伤害的团队减伤",
+      "category": "actions_skills",
+      "difficulty": "easy"
+    },
+    {
+      "id": "act_addle",
+      "answer": "昏乱",
+      "clue": "法系职业通用、降低目标魔法与物理伤害的团队减伤",
+      "category": "actions_skills",
+      "difficulty": "easy"
+    },
+    {
+      "id": "act_swiftcast",
+      "answer": "即刻咏唱",
+      "clue": "法系与治疗通用、使下一次魔法无需读条瞬间施放的技能",
+      "category": "actions_skills",
+      "difficulty": "easy"
+    },
+    {
+      "id": "act_ley_lines",
+      "answer": "黑魔纹",
+      "clue": "黑魔法师在脚下绘出加快咏唱与复唱速度的标志性法阵",
+      "category": "actions_skills",
+      "difficulty": "easy"
+    },
+    {
+      "id": "act_divine_veil",
+      "answer": "圣光幕帘",
+      "clue": "骑士为周围小队成员提供护盾与少量治疗的团队防御技能",
+      "category": "actions_skills",
+      "difficulty": "easy"
+    },
+    {
+      "id": "act_limit_break",
+      "answer": "极限技",
+      "clue": "消耗小队共享能量槽发动的强力扭转战局终结技",
+      "category": "actions_skills",
+      "difficulty": "easy"
+    },
+    {
+      "id": "act_fight_or_flight",
+      "answer": "战逃反应",
+      "clue": "骑士短时间内大幅提高自身全部伤害输出的爆发增益",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_shield_bash",
+      "answer": "盾牌猛击",
+      "clue": "骑士挥动盾牌令目标陷入眩晕的公共冷却战技",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_shield_lob",
+      "answer": "投盾",
+      "clue": "骑士向远处敌人掷出盾牌建立初始仇恨的远程战技",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_rage_of_halone",
+      "answer": "战女神之怒",
+      "clue": "骑士在习得王权剑之前使用的三段基础连击终结战技",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_circle_of_scorn",
+      "answer": "厄运流转",
+      "clue": "骑士对周围敌人发动攻击并附加持续伤害的范围能力技",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_royal_authority",
+      "answer": "王权剑",
+      "clue": "骑士单体基础连击的强力终结剑技",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_inner_release",
+      "answer": "原初的解放",
+      "clue": "战士开启后连发必定暴击直击裂石飞环的核心爆发技",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_blood_weapon",
+      "answer": "嗜血",
+      "clue": "暗黑骑士攻击命中时额外回复魔力与暗血的经典能力",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_delirium",
+      "answer": "血乱",
+      "clue": "暗黑骑士进入爆发连击窗口、强化血溅系输出的能力技",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_heart_of_corundum",
+      "answer": "刚玉之心",
+      "clue": "绝枪战士赋予自身或队友短时减伤与延迟回血的能力技",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_temperance",
+      "answer": "节制",
+      "clue": "白魔法师展开光翼提升治疗魔法威力并为全队减伤的能力",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_asylum",
+      "answer": "庇护所",
+      "clue": "白魔法师在指定地面生成持续治疗结界的能力技",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_tetragrammaton",
+      "answer": "神名",
+      "clue": "白魔法师无需咏唱的单体高额瞬发治疗能力技",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_divine_benison",
+      "answer": "神祝祷",
+      "clue": "白魔法师为单个小队成员施加吸收伤害护盾的能力技",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_deployment_tactics",
+      "answer": "展开战术",
+      "clue": "学者将一名队友身上的鼓舞护盾扩散至周围全队的能力",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_sacred_soil",
+      "answer": "野战治疗阵",
+      "clue": "学者消耗以太超流在地面布置减伤与持续回血结界的能力",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_earthly_star",
+      "answer": "地星",
+      "clue": "占星术士预先埋下、蓄力后引爆造成大范围治疗与伤害的技能",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_divination",
+      "answer": "占卜",
+      "clue": "占星术士在团辅爆发期提高全队伤害的核心团队增益",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_lightspeed",
+      "answer": "光速",
+      "clue": "占星术士大幅缩短魔法咏唱时间便于走位施法的能力技",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_panhaima",
+      "answer": "泛输血",
+      "clue": "贤者为全队附加多层自动补充吸收护盾的团队防御能力",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_dragonfire_dive",
+      "answer": "龙炎冲",
+      "clue": "龙骑士化作火焰流星突进目标并造成范围伤害的跳跃技",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_life_surge",
+      "answer": "龙剑",
+      "clue": "龙骑士使下一次战技必定暴击并附带吸血效果的强化能力",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_meikyo_shisui",
+      "answer": "明镜止水",
+      "clue": "武士跳过前置连击直接打出终结段以快速积攒闪的能力",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_midare_setsugekka",
+      "answer": "纷乱雪月花",
+      "clue": "武士集齐雪月花三闪后施展的高威力单体居合术",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_higanbana",
+      "answer": "彼岸花",
+      "clue": "武士消耗一闪对目标施加长达一分钟持续伤害的居合术",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_fire_iv",
+      "answer": "爆炎",
+      "clue": "黑魔法师在星极火状态下循环倾泻的核心高伤单体火魔法",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_blizzard_iv",
+      "answer": "冰澈",
+      "clue": "黑魔法师在灵极冰阶段施放并补充灵极心的冰系魔法",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_triplecast",
+      "answer": "三连咏唱",
+      "clue": "黑魔法师让接下来三次魔法瞬发以便移动输出的机动能力",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_ten_chi_jin",
+      "answer": "天地人",
+      "clue": "忍者原地连续结出三种忍术、爆发极高的高阶能力技",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_technical_step",
+      "answer": "技巧舞步",
+      "clue": "舞者完成四步舞姿后爆发并提升全队伤害的核心团辅技",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_embolden",
+      "answer": "鼓励",
+      "clue": "赤魔法师在爆发期提高自身与周围队友伤害的团队增益",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_byregots_blessing",
+      "answer": "比尔格的祝福",
+      "clue": "能工巧匠消耗全部内静层数大幅提升品质的收尾核心技",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_innovation",
+      "answer": "改革",
+      "clue": "能工巧匠在四回合内大幅提高加工系技能效率的增益技",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_great_strides",
+      "answer": "阔步",
+      "clue": "能工巧匠使下一次加工系技能效率翻倍的经典蓄力技",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_groundwork",
+      "answer": "坯料制作",
+      "clue": "能工巧匠以较高耐久消耗换取巨额作业进展的制作技能",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_masters_mend",
+      "answer": "精修",
+      "clue": "能工巧匠消耗制作力恢复配方三十点耐久度的维护技能",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_waste_not",
+      "answer": "俭约",
+      "clue": "能工巧匠在四回合内将制作耐久消耗减半的省耐久增益",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_hook",
+      "answer": "提钩",
+      "clue": "捕鱼人察觉鱼咬钩时拉起渔获的基础垂钓动作",
+      "category": "actions_skills",
+      "difficulty": "medium"
+    },
+    {
+      "id": "act_intervention",
+      "answer": "干预",
+      "clue": "骑士消耗五十点忠义值赋予一名队友短时减伤的辅助能力",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_prominence",
+      "answer": "日珥斩",
+      "clue": "骑士范围二段连击的终结战技，同时回复自身魔力",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_blade_of_truth",
+      "answer": "真理之剑",
+      "clue": "骑士圣剑连击中紧接信念之剑发动的强力魔法剑技",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_blade_of_valor",
+      "answer": "英勇之剑",
+      "clue": "骑士圣剑连击终结技，召唤巨剑从天而降贯穿目标",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_confiteor",
+      "answer": "忏悔剑",
+      "clue": "骑士消耗安魂祈祷层数施展的大范围圣剑魔法技",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_atonement",
+      "answer": "赎罪剑",
+      "clue": "骑士在王权剑连击后触发的强力单体追击战技",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_holy_spirit",
+      "answer": "圣灵",
+      "clue": "骑士消耗魔力释放的单体远程圣属性攻击魔法",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_holy_circle",
+      "answer": "圣环",
+      "clue": "骑士以自身为中心释放的范围圣属性攻击魔法",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_requiescat",
+      "answer": "安魂祈祷",
+      "clue": "骑士开启神圣魔法爆发窗口的经典能力技",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_blade_of_faith",
+      "answer": "信念之剑",
+      "clue": "骑士在忏悔剑之后接续施展的第一段圣剑连击",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_sheltron",
+      "answer": "圣盾阵",
+      "clue": "骑士消耗忠义值令自身短时间内必定格挡攻击的防御技",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_edge_of_shadow",
+      "answer": "暗影锋",
+      "clue": "暗黑骑士消耗三千魔力释放的单体暗属性攻击能力",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_bloodspiller",
+      "answer": "血溅",
+      "clue": "暗黑骑士消耗五十点暗血挥出的高威力单体大剑战技",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_salted_earth",
+      "answer": "腐秽大地",
+      "clue": "暗黑骑士在脚下制造持续灼伤周围敌人的暗黑领域",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_living_shadow",
+      "answer": "掠影示现",
+      "clue": "暗黑骑士召唤英雄的阴影并肩作战的招牌高阶能力技",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_bloodfest",
+      "answer": "血壤",
+      "clue": "绝枪战士瞬间补满全部晶壤槽用于爆发循环的能力技",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_burst_strike",
+      "answer": "爆发击",
+      "clue": "绝枪战士消耗一枚晶壤对单体目标发动的强力枪刃战技",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_aurora",
+      "answer": "极光",
+      "clue": "绝枪战士赋予自己或队友持续恢复体力效果的能力技",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_aquaveil",
+      "answer": "水流幕",
+      "clue": "白魔法师为单个小队成员提供直接减伤保护的能力技",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_liturgy_of_the_bell",
+      "answer": "礼仪之铃",
+      "clue": "白魔法师放置花铃、受击时自动绽放治疗全队的九十级技能",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_afflatus_misery",
+      "answer": "苦难之心",
+      "clue": "白魔法师绽放红百合后释放的超高威力范围魔法",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_recitation",
+      "answer": "秘策",
+      "clue": "学者使下一次指定治疗技不消耗资源且必定暴击的能力",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_chain_stratagem",
+      "answer": "连环计",
+      "clue": "学者令目标受到暴击概率提高的招牌团队增益能力",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_macrocosmos",
+      "answer": "大宇宙",
+      "clue": "占星术士记录队友受击伤害并在触发时按比例大额回血的技能",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_neutral_sect",
+      "answer": "中间学派",
+      "clue": "占星术士令治疗魔法同时附带护盾效果的强力强化能力",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_collective_unconscious",
+      "answer": "命运之轮",
+      "clue": "占星术士展开穹顶为队友提供减伤与持续恢复的能力技",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_holos",
+      "answer": "整体论",
+      "clue": "贤者同时提供范围治疗、护盾与减伤的全能团队能力技",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_pneuma",
+      "answer": "魂灵风息",
+      "clue": "贤者发射直线激光攻击敌人同时为全队大额治疗的技能",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_wyrmwind_thrust",
+      "answer": "天龙点睛",
+      "clue": "龙骑士积攒两层天龙眼后释放的直线贯穿高阶能力技",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_lance_charge",
+      "answer": "猛枪",
+      "clue": "龙骑士在二十秒内直接提高自身攻击伤害的爆发能力技",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_phantom_rush",
+      "answer": "梦幻斗舞",
+      "clue": "武僧在阴阳斗气圆满后发动的终极必杀技",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_shoha",
+      "answer": "照破",
+      "clue": "武士消耗三层剑压释放的高威力单体能力技",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_tsubame_gaeshi",
+      "answer": "燕回返",
+      "clue": "武士能够紧接居合术再次施展回返剑招的核心机制技",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_hyosho_ranryu",
+      "answer": "冰晶乱流之术",
+      "clue": "忍者在生杀予夺强化下结印施放的超高威力单体冰忍术",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_kassatsu",
+      "answer": "生杀予夺",
+      "clue": "忍者重置忍术冷却并大幅强化下一次忍术威力的能力",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_despair",
+      "answer": "绝望",
+      "clue": "黑魔法师消耗剩余全部魔力发动的高威力火系收尾魔法",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_paradox",
+      "answer": "悖论",
+      "clue": "黑魔法师消耗冰火交汇刻印释放的特殊无属性强力魔法",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_xenoglossy",
+      "answer": "异言",
+      "clue": "黑魔法师消耗通晓层数发动的瞬发高威力单体魔法",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_aetherial_manipulation",
+      "answer": "以太步",
+      "clue": "黑魔法师瞬间滑翔至指定小队成员身旁的位移能力技",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_scorch",
+      "answer": "焦热",
+      "clue": "赤魔法师在赤核爆或赤神圣之后接续释放的强力追击魔法",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_resolution",
+      "answer": "决断",
+      "clue": "赤魔法师在焦热之后发动的直线范围魔法连击终结技",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_shadow_of_death",
+      "answer": "死亡之影",
+      "clue": "钐镰客为目标附加死亡烙印增伤效果的单体战技",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_communio",
+      "answer": "团契",
+      "clue": "钐镰客在夜游魂附体末尾释放的高威力咏唱终结魔法",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_veneration",
+      "answer": "崇敬",
+      "clue": "能工巧匠在四回合内大幅提升作业系进展效率的增益技",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_final_appraisal",
+      "answer": "最终确认",
+      "clue": "能工巧匠防止作业提前完工、将进展保留在差一点的控进度技",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_manipulation",
+      "answer": "掌握",
+      "clue": "能工巧匠在八回合内每回合自动恢复五点耐久度的强力增益",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_surface_slap",
+      "answer": "拍击水面",
+      "clue": "捕鱼人拍打水面防止下一次再次钓上同种鱼类的筛鱼技",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_identical_cast",
+      "answer": "专一垂钓",
+      "clue": "捕鱼人保证下一杆必定咬钩相同鱼类的定向垂钓技能",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "act_blessing_of_the_twelve",
+      "answer": "十二神的加护",
+      "clue": "采矿工与园艺工大幅增加碎晶与水晶采集数量的技能",
+      "category": "actions_skills",
+      "difficulty": "hard"
+    },
+    {
+      "id": "duty_sastasha",
+      "answer": "天然要害沙斯塔夏溶洞",
+      "clue": "新人冒险者在主线中挑战的第一个四人迷宫副本",
+      "category": "duties_pvp",
+      "difficulty": "easy"
+    },
+    {
+      "id": "duty_tam_tara",
+      "answer": "地下灵殿塔姆塔拉墓园",
+      "clue": "黑衣森林中充满邪教信徒的早期四人主线迷宫",
+      "category": "duties_pvp",
+      "difficulty": "easy"
+    },
+    {
+      "id": "duty_copperbell",
+      "answer": "封锁坑道铜铃铜山",
+      "clue": "西萨纳兰巨人暴乱的早期四人主线矿山迷宫",
+      "category": "duties_pvp",
+      "difficulty": "easy"
+    },
+    {
+      "id": "duty_haukke",
+      "answer": "名门府邸静语庄园",
+      "clue": "黑衣森林中盘踞妖异的古宅四人主线迷宫",
+      "category": "duties_pvp",
+      "difficulty": "easy"
+    },
+    {
+      "id": "duty_stone_vigil",
+      "answer": "巨龙首石卫塔",
+      "clue": "库尔札斯被龙族攻占的著名四人主线要塞迷宫",
+      "category": "duties_pvp",
+      "difficulty": "easy"
+    },
+    {
+      "id": "duty_praetorium",
+      "answer": "最终决战魔导城普雷托利姆",
+      "clue": "重生之境主线终章迎战盖乌斯与魔导兵器的经典副本",
+      "category": "duties_pvp",
+      "difficulty": "easy"
+    },
+    {
+      "id": "duty_the_vault",
+      "answer": "圣教中枢伊修加德教皇厅",
+      "clue": "苍穹之禁城中令人难以忘怀的圣殿骑士四人主线副本",
+      "category": "duties_pvp",
+      "difficulty": "easy"
+    },
+    {
+      "id": "duty_aetherochemical",
+      "answer": "魔科学研究所",
+      "clue": "魔大陆上亚拉戈帝国遗留的苍穹之禁城终章四人迷宫",
+      "category": "duties_pvp",
+      "difficulty": "easy"
+    },
+    {
+      "id": "duty_sirensong_sea",
+      "answer": "漂流海域妖歌海",
+      "clue": "红莲之狂潮启航前往远东途中遭遇的幽灵船迷宫",
+      "category": "duties_pvp",
+      "difficulty": "easy"
+    },
+    {
+      "id": "duty_shisui",
+      "answer": "海底宫殿紫水宫",
+      "clue": "红玉海海底由红玉公主居住的东方风情四人迷宫",
+      "category": "duties_pvp",
+      "difficulty": "easy"
+    },
+    {
+      "id": "duty_doma_castle",
+      "answer": "解放决战多玛城",
+      "clue": "与飞燕并肩作战光复东方古国的四人主线决战副本",
+      "category": "duties_pvp",
+      "difficulty": "easy"
+    },
+    {
+      "id": "duty_sohm_al",
+      "answer": "龙堡参拜索姆阿尔灵峰",
+      "clue": "穿越翻云雾海前攀登圣龙圣山的四人主线迷宫",
+      "category": "duties_pvp",
+      "difficulty": "easy"
+    },
+    {
+      "id": "duty_labyrinth_ancients",
+      "answer": "水晶塔古代人迷宫",
+      "clue": "水晶塔二十四人大型任务三部曲的第一章副本",
+      "category": "duties_pvp",
+      "difficulty": "medium"
+    },
+    {
+      "id": "duty_syrcus_tower",
+      "answer": "水晶塔希尔科斯塔",
+      "clue": "水晶塔二十四人大型任务三部曲的第二章高塔副本",
+      "category": "duties_pvp",
+      "difficulty": "medium"
+    },
+    {
+      "id": "duty_world_of_darkness",
+      "answer": "水晶塔暗之世界",
+      "clue": "水晶塔二十四人大型任务三部曲迎战暗黑之云的终章",
+      "category": "duties_pvp",
+      "difficulty": "medium"
+    },
+    {
+      "id": "duty_binding_coil",
+      "answer": "巴哈姆特大迷宫",
+      "clue": "重生之境版本揭露第七灵灾真相的八人大型任务系列",
+      "category": "duties_pvp",
+      "difficulty": "medium"
+    },
+    {
+      "id": "duty_alexander_raid",
+      "answer": "亚历山大机工城",
+      "clue": "苍穹之禁城版本围绕时间机械神展开的八人大型任务",
+      "category": "duties_pvp",
+      "difficulty": "medium"
+    },
+    {
+      "id": "duty_omega_raid",
+      "answer": "欧米茄时空狭缝",
+      "clue": "红莲之狂潮版本跨越次元试炼的八人大型任务系列",
+      "category": "duties_pvp",
+      "difficulty": "medium"
+    },
+    {
+      "id": "duty_eden_raid",
+      "answer": "伊甸希望乐园",
+      "clue": "暗影之逆焰版本复兴第一世界无光大地的八人大型任务",
+      "category": "duties_pvp",
+      "difficulty": "medium"
+    },
+    {
+      "id": "duty_pandaemonium",
+      "answer": "万魔殿边境之狱",
+      "clue": "晓月之终途版本探访古代地底监狱的八人大型任务首篇",
+      "category": "duties_pvp",
+      "difficulty": "medium"
+    },
+    {
+      "id": "duty_ucob",
+      "answer": "巴哈姆特绝境战",
+      "clue": "游戏历史上首个最高难度八人绝境战，再现双龙之战",
+      "category": "duties_pvp",
+      "difficulty": "medium"
+    },
+    {
+      "id": "duty_uwu",
+      "answer": "究极神兵绝境战",
+      "clue": "以三蛮神与究极神兵觉醒为主题的七十级绝境战",
+      "category": "duties_pvp",
+      "difficulty": "medium"
+    },
+    {
+      "id": "duty_tea",
+      "answer": "亚历山大绝境战",
+      "clue": "融合活水、残暴正义号与完美机械神的八十级绝境战",
+      "category": "duties_pvp",
+      "difficulty": "medium"
+    },
+    {
+      "id": "duty_dsr",
+      "answer": "幻想龙诗绝境战",
+      "clue": "重演苍穹之禁城假想历史分支的九十级绝境战",
+      "category": "duties_pvp",
+      "difficulty": "medium"
+    },
+    {
+      "id": "duty_top",
+      "answer": "欧米茄绝境验证战",
+      "clue": "在时空狭缝中迎战阿尔法欧米茄演化的九十级绝境战",
+      "category": "duties_pvp",
+      "difficulty": "medium"
+    },
+    {
+      "id": "duty_aglaia",
+      "answer": "灿烂神域阿格莱亚",
+      "clue": "艾欧泽亚神话二十四人团队任务迎战四位十二神的首章",
+      "category": "duties_pvp",
+      "difficulty": "medium"
+    },
+    {
+      "id": "duty_palace_of_dead",
+      "answer": "死者宫殿",
+      "clue": "黑衣森林南部林区地下二百层的经典深层迷宫挑战",
+      "category": "duties_pvp",
+      "difficulty": "medium"
+    },
+    {
+      "id": "duty_heaven_on_high",
+      "answer": "天之御柱",
+      "clue": "红玉海中央耸立百层的远东深层迷宫挑战",
+      "category": "duties_pvp",
+      "difficulty": "medium"
+    },
+    {
+      "id": "duty_eureka",
+      "answer": "禁地优雷卡",
+      "clue": "探索失落之岛并锻造元素古武的特殊野外大型探索区域",
+      "category": "duties_pvp",
+      "difficulty": "medium"
+    },
+    {
+      "id": "duty_bozja_front",
+      "answer": "南方博兹雅战线",
+      "clue": "支援义军对抗帝国第四军团并锻造义军武器的战场区域",
+      "category": "duties_pvp",
+      "difficulty": "medium"
+    },
+    {
+      "id": "duty_crystalline_conflict",
+      "answer": "水晶冲突",
+      "clue": "五对五护送战术水晶抵达终点的快节奏对战模式",
+      "category": "duties_pvp",
+      "difficulty": "medium"
+    },
+    {
+      "id": "duty_frontline",
+      "answer": "纷争前线",
+      "clue": "三大国防联军七十二人同场混战的大型战场模式",
+      "category": "duties_pvp",
+      "difficulty": "medium"
+    },
+    {
+      "id": "duty_rival_wings",
+      "answer": "烈羽争锋",
+      "clue": "操纵魔导机甲攻破敌方核心塔楼的四十八人对战模式",
+      "category": "duties_pvp",
+      "difficulty": "medium"
+    },
+    {
+      "id": "pvp_palaistra",
+      "answer": "角力学校",
+      "clue": "水晶冲突中结构对称、设有加速跑道的经典对战地图",
+      "category": "duties_pvp",
+      "difficulty": "medium"
+    },
+    {
+      "id": "pvp_volcanic_heart",
+      "answer": "火山之心",
+      "clue": "水晶冲突中会爆发熔岩地裂并掉落爆弹球增益的地图",
+      "category": "duties_pvp",
+      "difficulty": "medium"
+    },
+    {
+      "id": "pvp_cloud_nine",
+      "answer": "九霄云上",
+      "clue": "水晶冲突中会刮起强风将玩家吹飞上空的浮岛地图",
+      "category": "duties_pvp",
+      "difficulty": "medium"
+    },
+    {
+      "id": "pvp_seal_rock",
+      "answer": "尘封秘岩",
+      "clue": "纷争前线中围绕亚拉戈信息石展开争夺的战场地图",
+      "category": "duties_pvp",
+      "difficulty": "medium"
+    },
+    {
+      "id": "pvp_onsal_hakair",
+      "answer": "昂萨哈凯尔",
+      "clue": "纷争前线中位于太阳神草原争夺无垢土地的战场地图",
+      "category": "duties_pvp",
+      "difficulty": "medium"
+    },
+    {
+      "id": "pvp_fields_of_glory",
+      "answer": "荣誉野",
+      "clue": "纷争前线中位于库尔札斯雪原击碎冰晶的战场地图",
+      "category": "duties_pvp",
+      "difficulty": "medium"
+    },
+    {
+      "id": "pvp_hidden_gorge",
+      "answer": "隐塞",
+      "clue": "烈羽争锋中双方争夺中央车站补给与青磷水的战场地图",
+      "category": "duties_pvp",
+      "difficulty": "medium"
+    },
+    {
+      "id": "boss_bahamut",
+      "answer": "巴哈姆特",
+      "clue": "引发第七灵灾并曾被封印在卫月中的龙神蛮神",
+      "category": "boss_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "boss_alexander",
+      "answer": "亚历山大",
+      "clue": "矗立于德拉瓦尼亚河中、能够操纵时间的巨大机械城蛮神",
+      "category": "boss_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "boss_ifrit",
+      "answer": "伊弗利特",
+      "clue": "由蜥蜴人族召唤、掌控烈焰与楔子的炎神",
+      "category": "boss_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "boss_titan",
+      "answer": "泰坦",
+      "clue": "由地灵族召唤、擅长掀翻地面与流沙的土神",
+      "category": "boss_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "boss_garuda",
+      "answer": "迦楼罗",
+      "clue": "由鸟人族召唤、操控龙卷风暴的狂傲岚神",
+      "category": "boss_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "boss_shiva",
+      "answer": "希瓦",
+      "clue": "伊塞勒以自身为媒介召唤降临的冰之蛮神",
+      "category": "boss_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "boss_leviathan",
+      "answer": "利维亚桑",
+      "clue": "由鱼人族召唤、在双船甲板上兴风作浪的水神",
+      "category": "boss_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "boss_ramuh",
+      "answer": "拉姆",
+      "clue": "由妖精族召唤、手持雷杖考验冒险者觉悟的雷神",
+      "category": "boss_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "boss_thordan",
+      "answer": "骑神托尔丹",
+      "clue": "伊修加德老教皇借助龙眼之力化身的蛮神首领",
+      "category": "boss_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "boss_nidhogg",
+      "answer": "邪龙尼德霍格",
+      "clue": "怀抱千年仇恨掀起龙诗战争的暗黑天龙",
+      "category": "boss_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "boss_sephirot",
+      "answer": "魔神萨菲洛特",
+      "clue": "亚拉戈三斗神之一，能够令身躯化为巨人的生命之树蛮神",
+      "category": "boss_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "boss_sophia",
+      "answer": "女神索菲亚",
+      "clue": "亚拉戈三斗神之一，以天平倾覆考验平衡的智慧女神",
+      "category": "boss_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "boss_zurvan",
+      "answer": "鬼神祖尔宛",
+      "clue": "亚拉戈三斗神之一，代表永恒胜利与冰火烙印的战神",
+      "category": "boss_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "boss_susano",
+      "answer": "须佐之男",
+      "clue": "红玉海甲人族宝物唤醒、挥舞巨剑的豪神",
+      "category": "boss_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "boss_lakshmi",
+      "answer": "吉祥天女",
+      "clue": "基拉巴尼亚阿难陀族召唤的美神蛮神",
+      "category": "boss_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "boss_shinryu",
+      "answer": "神龙",
+      "clue": "由伊尔伯德以邪龙双目召唤、后被芝诺斯融合的巨龙蛮神",
+      "category": "boss_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "boss_tsukuyomi",
+      "answer": "月读",
+      "clue": "夜露在绝望与怨恨中化身的东方月神蛮神",
+      "category": "boss_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "boss_byakko",
+      "answer": "白虎",
+      "clue": "远东四圣兽之一，在白帝伴随下考验光之战士的西之圣兽",
+      "category": "boss_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "boss_suzaku",
+      "answer": "朱雀",
+      "clue": "远东四圣兽之一，在烈焰与旋律中起舞的南之圣兽",
+      "category": "boss_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "boss_seiryu",
+      "answer": "青龙",
+      "clue": "远东四圣兽之一，执掌荒魂与符咒的东之圣兽",
+      "category": "boss_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "boss_titania",
+      "answer": "缇坦妮雅",
+      "clue": "伊尔美格因光之力量失控而被封印的妖灵王",
+      "category": "boss_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "boss_innocence",
+      "answer": "无瑕灵君",
+      "clue": "游末邦前元首沃斯里化身的强大全能大罪噬者",
+      "category": "boss_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "boss_hades",
+      "answer": "哈迪斯",
+      "clue": "爱梅特塞尔克在亚马乌罗提终战中展现的真身形态",
+      "category": "boss_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "boss_ultima_weapon",
+      "answer": "究极神兵",
+      "clue": "亚拉戈古代对蛮神兵器，能吞噬并运用三蛮神之力",
+      "category": "boss_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "boss_omega",
+      "answer": "欧米茄",
+      "clue": "跨越星海追击尘世幻龙而来的外星高维战斗兵器",
+      "category": "boss_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "boss_cloud_of_darkness",
+      "answer": "暗黑之云",
+      "clue": "统治暗之世界、在水晶塔终章登场的强大妖异女王",
+      "category": "boss_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "boss_endsinger",
+      "answer": "终结之讴",
+      "clue": "汇聚宇宙亿万绝望想念、于天外天垓迎战主角的终章首领",
+      "category": "boss_names",
+      "difficulty": "easy"
+    },
+    {
+      "id": "boss_behemoth",
+      "answer": "贝希摩斯",
+      "clue": "在库尔札斯中央高地引发异变天气的特殊大型危命首领",
+      "category": "boss_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "boss_odin",
+      "answer": "奥丁",
+      "clue": "令黑衣森林笼罩斗神天气、挥舞斩铁剑的特殊危命斗神",
+      "category": "boss_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "boss_tamamo_gozen",
+      "answer": "玉藻御前",
+      "clue": "延夏大型连锁危命任务最终现身的传说九尾妖狐首领",
+      "category": "boss_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "boss_ixion",
+      "answer": "伊克西翁",
+      "clue": "基拉巴尼亚湖区雷暴天气中降临的雷电骏马特殊首领",
+      "category": "boss_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "boss_regina",
+      "answer": "雷吉娜",
+      "clue": "在翻云雾海与龙堡高地出现的机械女皇型特殊危命首领",
+      "category": "boss_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "boss_gilgamesh",
+      "answer": "吉尔伽美什",
+      "clue": "在事件屋讨伐战中与绿鸡搭档出场的异界寻剑怪客",
+      "category": "boss_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "boss_diabolos",
+      "answer": "迪亚波罗斯",
+      "clue": "盘踞古阿姆达普尔市街与影之国度的高阶暗黑妖异首领",
+      "category": "boss_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "boss_typhon",
+      "answer": "提丰",
+      "clue": "在事件屋竞技场与章鱼搭档登场、擅长吹飞玩家的巨怪",
+      "category": "boss_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "boss_edda",
+      "answer": "凄惨的艾达",
+      "clue": "塔姆塔拉墓园困难模式中令人毛骨悚然的最终迷宫首领",
+      "category": "boss_names",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sys_gold_saucer",
+      "answer": "金碟游乐场",
+      "clue": "萨纳兰沙漠中汇聚各类娱乐小游戏与竞速的游乐圣地",
+      "category": "gameplay_systems",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sys_triple_triad",
+      "answer": "幻卡对局",
+      "clue": "在九宫格棋盘上比拼四边数字翻牌的经典卡牌玩法",
+      "category": "gameplay_systems",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sys_chocobo_racing",
+      "answer": "陆行鸟竞赛",
+      "clue": "培育竞赛鸟并在金碟赛道上躲避障碍夺冠的竞速玩法",
+      "category": "gameplay_systems",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sys_verminion",
+      "answer": "萌宠之王",
+      "clue": "指挥已收集宠物攻破对手水晶的即时策略小游戏",
+      "category": "gameplay_systems",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sys_fashion_report",
+      "answer": "时尚品鉴",
+      "clue": "每周根据主题搭配外观请假面玫瑰评分赢取金碟币的玩法",
+      "category": "gameplay_systems",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sys_mini_cactpot",
+      "answer": "仙人微彩",
+      "clue": "每日可在金碟刮开九宫格连线赢取丰厚金碟币的彩票玩法",
+      "category": "gameplay_systems",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sys_jumbo_cactpot",
+      "answer": "仙人仙彩",
+      "clue": "每周六开奖、挑选四位数字博取百万大奖的金碟玩法",
+      "category": "gameplay_systems",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sys_wondrous_tails",
+      "answer": "天书奇谈",
+      "clue": "每周完成指定副本贴齐印章尝试连成直线的库洛委托",
+      "category": "gameplay_systems",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sys_custom_deliveries",
+      "answer": "老主顾交易",
+      "clue": "每周向特定工匠客户提交收藏品换取票据与好感度的玩法",
+      "category": "gameplay_systems",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sys_ishgard_restoration",
+      "answer": "天穹街复兴",
+      "clue": "面向生产与采集职业共建伊修加德新城区的大型玩法",
+      "category": "gameplay_systems",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sys_hall_of_novice",
+      "answer": "初学者学堂",
+      "clue": "指导新玩家熟悉防护、治疗与进攻职责基础的教学系统",
+      "category": "gameplay_systems",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sys_orchestrion",
+      "answer": "管弦乐琴乐谱",
+      "clue": "收集并在房屋或旅馆乐琴中播放游戏原声音乐的收藏品",
+      "category": "gameplay_systems",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sys_retainer_ventures",
+      "answer": "雇员探险",
+      "clue": "派遣雇员外出探索带回素材、装备与稀有物品的系统",
+      "category": "gameplay_systems",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sys_island_sanctuary",
+      "answer": "无人岛开拓",
+      "clue": "在专属热带小岛上悠闲耕种、放牧与建设的休闲玩法",
+      "category": "gameplay_systems",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sys_glamour_dresser",
+      "answer": "投影台",
+      "clue": "旅馆中用于存放服装并编辑多套幻化模板的外观设施",
+      "category": "gameplay_systems",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sys_fate",
+      "answer": "危命任务",
+      "clue": "野外地图动态刷新、玩家可随时加入协作的限时事件",
+      "category": "gameplay_systems",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sys_the_hunt",
+      "answer": "怪物狩猎",
+      "clue": "在各野外地图搜寻并讨伐高阶通缉恶名精英的玩法",
+      "category": "gameplay_systems",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sys_allied_society_quests",
+      "answer": "友好部族任务",
+      "clue": "每日协助各友好部族提升声望并解锁专属坐骑的日常系统",
+      "category": "gameplay_systems",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sys_trust_system",
+      "answer": "亲信战友",
+      "clue": "带领主要剧情伙伴NPC一同攻略迷宫并培养其等级的系统",
+      "category": "gameplay_systems",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sys_duty_support",
+      "answer": "剧情辅助器",
+      "clue": "让单人玩家也能携手NPC顺利通关主线副本的辅助功能",
+      "category": "gameplay_systems",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sys_sightseeing_log",
+      "answer": "探索笔记",
+      "clue": "前往艾欧泽亚各地风景绝佳之处眺望记录的旅行图鉴",
+      "category": "gameplay_systems",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sys_challenge_log",
+      "answer": "挑战笔记",
+      "clue": "每周提供多样化游戏目标并在达成后奖励经验与金币的清单",
+      "category": "gameplay_systems",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sys_adventurer_plates",
+      "answer": "冒险者铭牌",
+      "clue": "展示个人肖像、称号与职业偏好的玩家名片装饰系统",
+      "category": "gameplay_systems",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sys_group_pose",
+      "answer": "集体动作",
+      "clue": "允许自由调整镜头、打光与滤镜拍摄游戏美照的拍照功能",
+      "category": "gameplay_systems",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sys_world_visit",
+      "answer": "跨界传送",
+      "clue": "通过三大主城以太之光前往同一大区其他服务器的系统",
+      "category": "gameplay_systems",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sys_duty_roulette",
+      "answer": "随机任务",
+      "clue": "每日提供一次丰厚经验与神典石奖励的随机匹配队列",
+      "category": "gameplay_systems",
+      "difficulty": "easy"
+    },
+    {
+      "id": "fac_scions",
+      "answer": "拂晓血盟",
+      "clue": "以拯救艾欧泽亚、抵御蛮神与灵灾为己任的贤人组织",
+      "category": "factions_organizations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "fac_maelstrom",
+      "answer": "黑涡团",
+      "clue": "隶属利姆萨罗敏萨、以赤红战旗为标志的大国防联军",
+      "category": "factions_organizations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "fac_twin_adder",
+      "answer": "双蛇党",
+      "clue": "隶属格里达尼亚、以双蛇徽章为标志的大国防联军",
+      "category": "factions_organizations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "fac_immortal_flames",
+      "answer": "恒辉队",
+      "clue": "隶属乌尔达哈、以天平火焰为标志的大国防联军",
+      "category": "factions_organizations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "fac_garlean_empire",
+      "answer": "加雷马帝国",
+      "clue": "以青磷魔导科技与庞大军团横扫北方大陆的军事帝国",
+      "category": "factions_organizations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "fac_adventurers_guild",
+      "answer": "冒险者行会",
+      "clue": "遍布三大主城、负责向冒险者发布委托与提供指引的组织",
+      "category": "factions_organizations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "fac_students_baldesion",
+      "answer": "巴尔德西昂委员会",
+      "clue": "出身萨雷安、专攻古代遗迹与超越之力研究的学术机构",
+      "category": "factions_organizations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "fac_heavens_ward",
+      "answer": "苍穹骑士团",
+      "clue": "直属于伊修加德教皇的十二名精锐骑士卫队",
+      "category": "factions_organizations",
+      "difficulty": "easy"
+    },
+    {
+      "id": "fac_ascians",
+      "answer": "无影",
+      "clue": "身披黑袍、在暗中挑起灵灾企图合并世界的古代使徒组织",
+      "category": "factions_organizations",
+      "difficulty": "medium"
+    },
+    {
+      "id": "fac_allagan_empire",
+      "answer": "亚拉戈帝国",
+      "clue": "第三星历统治全球并留下水晶塔与魔大陆的高度发达古国",
+      "category": "factions_organizations",
+      "difficulty": "medium"
+    },
+    {
+      "id": "fac_brass_blades",
+      "answer": "铜刃团",
+      "clue": "受雇于乌尔达哈砂蝎众、负责城邦治安的私人武装卫队",
+      "category": "factions_organizations",
+      "difficulty": "medium"
+    },
+    {
+      "id": "fac_temple_knights",
+      "answer": "神殿骑士团",
+      "clue": "艾默里克统领的伊修加德正规骑士军队",
+      "category": "factions_organizations",
+      "difficulty": "medium"
+    },
+    {
+      "id": "fac_forum",
+      "answer": "萨雷安哲人议会",
+      "clue": "执掌旧萨雷安城邦最高决策权的学者议政机构",
+      "category": "factions_organizations",
+      "difficulty": "medium"
+    },
+    {
+      "id": "fac_monetarists",
+      "answer": "砂蝎众",
+      "clue": "掌控乌尔达哈庞大商业财富与实权的六位大富豪议会",
+      "category": "factions_organizations",
+      "difficulty": "medium"
+    },
+    {
+      "id": "fac_bozjan_resistance",
+      "answer": "博兹雅义军",
+      "clue": "为光复故土而集结对抗帝国第四军团的反抗武装力量",
+      "category": "factions_organizations",
+      "difficulty": "medium"
+    },
+    {
+      "id": "fac_convocation",
+      "answer": "十四人委员会",
+      "clue": "古代世界亚马乌罗提统筹星球运行与创造的最高议会",
+      "category": "factions_organizations",
+      "difficulty": "medium"
+    },
+    {
+      "id": "race_hyur",
+      "answer": "人族",
+      "clue": "艾欧泽亚分布最广、分为中原之民与高地之民的可选种族",
+      "category": "races_allied_societies",
+      "difficulty": "easy"
+    },
+    {
+      "id": "race_elezen",
+      "answer": "精灵族",
+      "clue": "身材修长、拥有尖耳并多聚居于森林与伊修加德的种族",
+      "category": "races_allied_societies",
+      "difficulty": "easy"
+    },
+    {
+      "id": "race_lalafell",
+      "answer": "拉拉菲尔族",
+      "clue": "身材娇小圆润、聪慧善于经商的可选种族",
+      "category": "races_allied_societies",
+      "difficulty": "easy"
+    },
+    {
+      "id": "race_miqote",
+      "answer": "猫魅族",
+      "clue": "拥有灵敏猫耳与长尾、分为逐日与护月两支的可选种族",
+      "category": "races_allied_societies",
+      "difficulty": "easy"
+    },
+    {
+      "id": "race_roegadyn",
+      "answer": "鲁加族",
+      "clue": "体格魁梧豪迈、曾纵横北洋的健壮可选种族",
+      "category": "races_allied_societies",
+      "difficulty": "easy"
+    },
+    {
+      "id": "race_au_ra",
+      "answer": "敖龙族",
+      "clue": "生有龙角与鳞片、源自奥萨德草原与红玉海的可选种族",
+      "category": "races_allied_societies",
+      "difficulty": "easy"
+    },
+    {
+      "id": "race_viera",
+      "answer": "维埃拉族",
+      "clue": "拥有修长兔耳、出身森林密境的优雅可选种族",
+      "category": "races_allied_societies",
+      "difficulty": "easy"
+    },
+    {
+      "id": "race_hrothgar",
+      "answer": "硌狮族",
+      "clue": "威武如雄狮、曾担任女王亲卫队的魁梧可选种族",
+      "category": "races_allied_societies",
+      "difficulty": "easy"
+    },
+    {
+      "id": "race_moogle",
+      "answer": "莫古力族",
+      "clue": "头顶小绒球、说话总带库啵口癖的神秘小精灵种族",
+      "category": "races_allied_societies",
+      "difficulty": "easy"
+    },
+    {
+      "id": "race_kobold",
+      "answer": "地灵族",
+      "clue": "擅长拉诺西亚矿脉挖掘并曾信仰土神的友好部族",
+      "category": "races_allied_societies",
+      "difficulty": "easy"
+    },
+    {
+      "id": "race_ixal",
+      "answer": "鸟人族",
+      "clue": "在黑衣森林热衷打造飞空艇、崇尚岚神的羽翼部族",
+      "category": "races_allied_societies",
+      "difficulty": "easy"
+    },
+    {
+      "id": "race_amaljaa",
+      "answer": "蜥蜴人族",
+      "clue": "栖息于萨纳兰荒漠、尚武并曾信奉炎神的爬虫部族",
+      "category": "races_allied_societies",
+      "difficulty": "easy"
+    },
+    {
+      "id": "race_sahagin",
+      "answer": "鱼人族",
+      "clue": "栖息于拉诺西亚海域、曾召唤水神的海洋两栖部族",
+      "category": "races_allied_societies",
+      "difficulty": "easy"
+    },
+    {
+      "id": "race_sylph",
+      "answer": "妖精族",
+      "clue": "居住在黑衣森林东部、喜好恶作剧的植物系友好部族",
+      "category": "races_allied_societies",
+      "difficulty": "easy"
+    },
+    {
+      "id": "race_vanu_vanu",
+      "answer": "瓦努族",
+      "clue": "栖息于阿巴拉提亚云海、跳着太阳舞的巨鸟友好部族",
+      "category": "races_allied_societies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "race_gnath",
+      "answer": "骨颌族",
+      "clue": "在龙堡高地拥有群体意识、酷爱火器的虫形友好部族",
+      "category": "races_allied_societies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "race_ananta",
+      "answer": "阿难陀族",
+      "clue": "基拉巴尼亚擅长雕金与魔法的蛇身女性友好部族",
+      "category": "races_allied_societies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "race_kojin",
+      "answer": "甲人族",
+      "clue": "生活在红玉海碧玉水、热爱收集奇珍宝物的龟壳部族",
+      "category": "races_allied_societies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "race_namazu",
+      "answer": "鲶鱼精族",
+      "clue": "活跃于延夏与草原、滑稽又擅长工艺的友好部族",
+      "category": "races_allied_societies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "race_pixie",
+      "answer": "仙子族",
+      "clue": "第一世界伊尔美格中喜欢玩闹与造梦的妖精友好部族",
+      "category": "races_allied_societies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "race_dwarf",
+      "answer": "矮人族",
+      "clue": "第一世界珂露西亚岛上从不摘头盔、酷爱酒与战车的部族",
+      "category": "races_allied_societies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "race_qitari",
+      "answer": "奇塔利族",
+      "clue": "第一世界拉凯提卡大森林中守护古老石碑的友好部族",
+      "category": "races_allied_societies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "race_loporrit",
+      "answer": "兔兔族",
+      "clue": "在月球叹息海负责建造登月方舟并热爱胡萝卜的友好部族",
+      "category": "races_allied_societies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "race_omicron",
+      "answer": "奥密克戎族",
+      "clue": "天外天垓中曾征服星海、后在咖啡馆重寻意义的机械族群",
+      "category": "races_allied_societies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "race_arkasodara",
+      "answer": "阿尔卡索达拉族",
+      "clue": "萨维奈岛上体格健硕、擅长大象竞跑与贸易的友好部族",
+      "category": "races_allied_societies",
+      "difficulty": "medium"
+    },
+    {
+      "id": "lore_warrior_of_light",
+      "answer": "光之战士",
+      "clue": "玩家扮演的主角，承载海德林加护守护星球的冒险者",
+      "category": "lore_the_twelve",
+      "difficulty": "easy"
+    },
+    {
+      "id": "lore_hydaelyn",
+      "answer": "海德林",
+      "clue": "赐予光之加护、守护原初世界与镜像世界的母水晶意志",
+      "category": "lore_the_twelve",
+      "difficulty": "easy"
+    },
+    {
+      "id": "lore_zodiark",
+      "answer": "佐迪亚克",
+      "clue": "古代人献祭半数同胞召唤出的最初暗之神明",
+      "category": "lore_the_twelve",
+      "difficulty": "easy"
+    },
+    {
+      "id": "lore_aether",
+      "answer": "以太",
+      "clue": "构成艾欧泽亚万物生命、元素与魔法能量的基本粒子",
+      "category": "lore_the_twelve",
+      "difficulty": "easy"
+    },
+    {
+      "id": "lore_aetheryte",
+      "answer": "以太之光",
+      "clue": "矗立在各地城镇供冒险者共鸣并瞬间传送的巨型水晶",
+      "category": "lore_the_twelve",
+      "difficulty": "easy"
+    },
+    {
+      "id": "lore_the_echo",
+      "answer": "超越之力",
+      "clue": "能够窥见他人过去记忆、跨越语言障碍并抵御精炼的天赋",
+      "category": "lore_the_twelve",
+      "difficulty": "easy"
+    },
+    {
+      "id": "lore_calamity",
+      "answer": "灵灾",
+      "clue": "历史上反复降临、导致文明倾覆与纪元更迭的特大灾难",
+      "category": "lore_the_twelve",
+      "difficulty": "easy"
+    },
+    {
+      "id": "lore_primal",
+      "answer": "蛮神",
+      "clue": "通过强烈祈愿与海量水晶以太具现化诞生的神明存在",
+      "category": "lore_the_twelve",
+      "difficulty": "easy"
+    },
+    {
+      "id": "lore_warrior_of_darkness",
+      "answer": "暗之战士",
+      "clue": "在第一世界驱散永恒白昼、带回黑夜的英雄称号",
+      "category": "lore_the_twelve",
+      "difficulty": "easy"
+    },
+    {
+      "id": "lore_final_days",
+      "answer": "终末",
+      "clue": "天空化作火雨、令生灵因绝望变异成兽的灭世灾厄",
+      "category": "lore_the_twelve",
+      "difficulty": "easy"
+    },
+    {
+      "id": "lore_aetherial_sea",
+      "answer": "星海",
+      "clue": "位于星球深处、所有生命逝去后魂魄回归循环的以太之海",
+      "category": "lore_the_twelve",
+      "difficulty": "easy"
+    },
+    {
+      "id": "lore_the_twelve",
+      "answer": "十二神",
+      "clue": "艾欧泽亚各城邦世代供奉的十二位守护神祇总称",
+      "category": "lore_the_twelve",
+      "difficulty": "medium"
+    },
+    {
+      "id": "lore_menphina",
+      "answer": "梅茵菲娜",
+      "clue": "十二神中象征慈爱与双月、伴随月犬的冰之女神",
+      "category": "lore_the_twelve",
+      "difficulty": "medium"
+    },
+    {
+      "id": "lore_azeyma",
+      "answer": "阿泽玛",
+      "clue": "十二神中象征太阳与审理、手持折扇的火之女神",
+      "category": "lore_the_twelve",
+      "difficulty": "medium"
+    },
+    {
+      "id": "lore_halone",
+      "answer": "哈罗妮",
+      "clue": "十二神中受伊修加德供奉、执掌冰河与战争的战女神",
+      "category": "lore_the_twelve",
+      "difficulty": "medium"
+    },
+    {
+      "id": "lore_nymeia",
+      "answer": "妮美雅",
+      "clue": "十二神中执掌星辰与命运丝线的水之纺纱女神",
+      "category": "lore_the_twelve",
+      "difficulty": "medium"
+    },
+    {
+      "id": "lore_oschon",
+      "answer": "奥修昂",
+      "clue": "十二神中象征流浪与山岳、深受冒险者喜爱的放浪神",
+      "category": "lore_the_twelve",
+      "difficulty": "medium"
+    },
+    {
+      "id": "lore_nald_thal",
+      "answer": "纳尔札尔",
+      "clue": "十二神中受乌尔达哈供奉、执掌商贸与冥界的双面神",
+      "category": "lore_the_twelve",
+      "difficulty": "medium"
+    },
+    {
+      "id": "lore_rhalgr",
+      "answer": "拉尔戈",
+      "clue": "十二神中受阿拉米格信仰、执掌彗星与破坏的雷神",
+      "category": "lore_the_twelve",
+      "difficulty": "medium"
+    },
+    {
+      "id": "lore_nophica",
+      "answer": "诺菲卡",
+      "clue": "十二神中受格里达尼亚供奉、象征丰饶与大地的地母神",
+      "category": "lore_the_twelve",
+      "difficulty": "medium"
+    },
+    {
+      "id": "lore_llymlaen",
+      "answer": "利姆莱茵",
+      "clue": "十二神中受海之都供奉、执掌海洋与航行的航海女神",
+      "category": "lore_the_twelve",
+      "difficulty": "medium"
+    },
+    {
+      "id": "lore_thaliak",
+      "answer": "萨里雅克",
+      "clue": "十二神中受萨雷安供奉、执掌河川与学识的智神",
+      "category": "lore_the_twelve",
+      "difficulty": "medium"
+    },
+    {
+      "id": "lore_byregot",
+      "answer": "比尔格",
+      "clue": "十二神中受能工巧匠敬仰、执掌建筑与工艺的工神",
+      "category": "lore_the_twelve",
+      "difficulty": "medium"
+    },
+    {
+      "id": "lore_althyk",
+      "answer": "阿尔基克",
+      "clue": "十二神中执掌重力与时空、手持巨斧的时间神",
+      "category": "lore_the_twelve",
+      "difficulty": "medium"
+    },
+    {
+      "id": "lore_first_reflection",
+      "answer": "第一世界",
+      "clue": "险些因光之泛滥彻底毁灭、包含诺弗兰特的镜像世界",
+      "category": "lore_the_twelve",
+      "difficulty": "medium"
+    },
+    {
+      "id": "lore_thirteenth",
+      "answer": "第十三世界",
+      "clue": "因暗之泛滥化作妖异横行的虚无界的镜像世界",
+      "category": "lore_the_twelve",
+      "difficulty": "medium"
+    },
+    {
+      "id": "lore_source",
+      "answer": "原初世界",
+      "clue": "艾欧泽亚所在的母星本体，与十四个镜像世界相对",
+      "category": "lore_the_twelve",
+      "difficulty": "medium"
+    },
+    {
+      "id": "lore_ceruleum",
+      "answer": "青磷水",
+      "clue": "加雷马帝国广泛开采并驱动魔导机械的蓝色液体燃料",
+      "category": "lore_the_twelve",
+      "difficulty": "medium"
+    },
+    {
+      "id": "lore_dragonsong_war",
+      "answer": "龙诗战争",
+      "clue": "伊修加德与龙族之间持续长达千年的血腥宿怨战争",
+      "category": "lore_the_twelve",
+      "difficulty": "medium"
+    },
+    {
+      "id": "lore_seventh_calamity",
+      "answer": "第七灵灾",
+      "clue": "卫月坠落、巴哈姆特苏醒并重塑艾欧泽亚地形的大灾难",
+      "category": "lore_the_twelve",
+      "difficulty": "medium"
+    },
+    {
+      "id": "lore_war_of_magi",
+      "answer": "魔大战争",
+      "clue": "第五星历白魔法、黑魔法与青魔文明混战引发的洪灾导火索",
+      "category": "lore_the_twelve",
+      "difficulty": "hard"
+    },
+    {
+      "id": "lore_creation_magicks",
+      "answer": "创造魔法",
+      "clue": "古代人运用自身以太将脑中概念直接具现为实体的技艺",
+      "category": "lore_the_twelve",
+      "difficulty": "hard"
+    },
+    {
+      "id": "lore_sin_eater",
+      "answer": "噬罪者",
+      "clue": "第一世界因过度充盈光属性以太而异化诞生的苍白魔物",
+      "category": "lore_the_twelve",
+      "difficulty": "hard"
+    },
+    {
+      "id": "lore_flood_of_light",
+      "answer": "光之泛滥",
+      "clue": "几乎吞噬整个第一世界、将大地化为纯白荒野的元素灾难",
+      "category": "lore_the_twelve",
+      "difficulty": "hard"
+    },
+    {
+      "id": "lore_flood_of_darkness",
+      "answer": "暗之泛滥",
+      "clue": "令第十三世界彻底崩坏为妖异巢穴的失衡灾难",
+      "category": "lore_the_twelve",
+      "difficulty": "hard"
+    },
+    {
+      "id": "lore_blessing_of_light",
+      "answer": "光之加护",
+      "clue": "维涅斯施予冒险者、能抵御以太腐蚀的旅人护佑魔法",
+      "category": "lore_the_twelve",
+      "difficulty": "hard"
+    },
+    {
+      "id": "lore_blasphemy",
+      "answer": "终末之兽",
+      "clue": "活物在极度绝望中失去灵魂并异化而成的漆黑怪物",
+      "category": "lore_the_twelve",
+      "difficulty": "hard"
+    },
+    {
+      "id": "lore_archon_mark",
+      "answer": "贤人印记",
+      "clue": "萨雷安授予完成最高学术试炼之学者的颈部纹身徽记",
+      "category": "lore_the_twelve",
+      "difficulty": "hard"
+    },
+    {
+      "id": "lore_ancients",
+      "answer": "古代人",
+      "clue": "在星球尚未分裂成十四个世界前栖息于亚马乌罗提的先民",
+      "category": "lore_the_twelve",
+      "difficulty": "hard"
+    },
+    {
+      "id": "lore_silvertear_battle",
+      "answer": "银泪湖空战",
+      "clue": "尘世幻龙率龙群迎击帝国阿格里俄斯号旗舰的传奇战役",
+      "category": "lore_the_twelve",
+      "difficulty": "hard"
+    },
+    {
+      "id": "lore_astral_fire",
+      "answer": "星极火",
+      "clue": "黑魔法师爆发阶段大幅强化火魔法威力但消耗魔力的状态",
+      "category": "lore_the_twelve",
+      "difficulty": "hard"
+    },
+    {
+      "id": "lore_umbral_ice",
+      "answer": "灵极冰",
+      "clue": "黑魔法师蓄能阶段令魔力高速恢复的冰属性以太状态",
+      "category": "lore_the_twelve",
+      "difficulty": "hard"
+    },
+    {
+      "id": "lore_arr",
+      "answer": "重生之境",
+      "clue": "最终幻想十四2.0基础版本的官方副标题",
+      "category": "lore_the_twelve",
+      "difficulty": "hard"
+    },
+    {
+      "id": "lore_heavensward",
+      "answer": "苍穹之禁城",
+      "clue": "最终幻想十四3.0伊修加德篇资料片的官方副标题",
+      "category": "lore_the_twelve",
+      "difficulty": "hard"
+    },
+    {
+      "id": "lore_stormblood",
+      "answer": "红莲之狂潮",
+      "clue": "最终幻想十四4.0解放阿拉米格与多玛资料片的副标题",
+      "category": "lore_the_twelve",
+      "difficulty": "hard"
+    },
+    {
+      "id": "lore_shadowbringers",
+      "answer": "暗影之逆焰",
+      "clue": "最终幻想十四5.0第一世界篇资料片的官方副标题",
+      "category": "lore_the_twelve",
+      "difficulty": "hard"
+    },
+    {
+      "id": "lore_endwalker",
+      "answer": "晓月之终途",
+      "clue": "最终幻想十四6.0海德林与佐迪亚克终章资料片的副标题",
+      "category": "lore_the_twelve",
+      "difficulty": "hard"
+    },
+    {
+      "id": "lore_dawntrail",
+      "answer": "黄金之遗产",
+      "clue": "最终幻想十四7.0图拉尔新大陆冒险资料片的副标题",
+      "category": "lore_the_twelve",
+      "difficulty": "hard"
+    },
+    {
+      "id": "mnt_chocobo",
+      "answer": "陆行鸟",
+      "clue": "艾欧泽亚最具代表性的黄色骑行伙伴，还能并肩作战",
+      "category": "mounts_minions",
+      "difficulty": "easy"
+    },
+    {
+      "id": "mnt_fat_chocobo",
+      "answer": "胖陆行鸟",
+      "clue": "体型圆滚滚、需要用野菜吊在前方引导奔跑的坐骑",
+      "category": "mounts_minions",
+      "difficulty": "easy"
+    },
+    {
+      "id": "mnt_fenrir",
+      "answer": "芬里尔",
+      "clue": "在金碟游乐场用百万金碟币兑换的银白巨狼坐骑",
+      "category": "mounts_minions",
+      "difficulty": "easy"
+    },
+    {
+      "id": "min_fat_cat",
+      "answer": "肥猫",
+      "clue": "圆润慵懒、深受玩家喜爱的经典毛绒猫咪宠物",
+      "category": "mounts_minions",
+      "difficulty": "easy"
+    },
+    {
+      "id": "mnt_magitek_armor",
+      "answer": "魔导装甲",
+      "clue": "通关重生之境主线后由希德修复赠予玩家的帝国机甲坐骑",
+      "category": "mounts_minions",
+      "difficulty": "easy"
+    },
+    {
+      "id": "mnt_unicorn",
+      "answer": "独角兽",
+      "clue": "幻术师三十级专属支线任务即可获得的纯白神驹坐骑",
+      "category": "mounts_minions",
+      "difficulty": "easy"
+    },
+    {
+      "id": "mnt_black_chocobo",
+      "answer": "黑陆行鸟",
+      "clue": "在伊修加德主线中获赠、最早可展翅飞行的黑色坐骑",
+      "category": "mounts_minions",
+      "difficulty": "easy"
+    },
+    {
+      "id": "min_moogle_delivery",
+      "answer": "莫古力邮差",
+      "clue": "背着邮包尽职送信的可爱莫古力造型宠物",
+      "category": "mounts_minions",
+      "difficulty": "easy"
+    },
+    {
+      "id": "mnt_firebird",
+      "answer": "凤凰",
+      "clue": "集齐苍穹之禁城全部极神坐骑后解锁的烈焰神鸟坐骑",
+      "category": "mounts_minions",
+      "difficulty": "medium"
+    },
+    {
+      "id": "mnt_kamuy_nine_tails",
+      "answer": "九尾",
+      "clue": "集齐红莲之狂潮全部极神忍犬后解锁的金色神狐坐骑",
+      "category": "mounts_minions",
+      "difficulty": "medium"
+    },
+    {
+      "id": "mnt_adamantoise",
+      "answer": "金刚龟",
+      "clue": "金碟游乐场兑换、起飞时会喷火高速旋转的大乌龟坐骑",
+      "category": "mounts_minions",
+      "difficulty": "medium"
+    },
+    {
+      "id": "mnt_regalia",
+      "answer": "雷格利亚",
+      "clue": "联动最终幻想十五活动推出的经典四人黑色敞篷跑车坐骑",
+      "category": "mounts_minions",
+      "difficulty": "medium"
+    },
+    {
+      "id": "mnt_nightmare",
+      "answer": "梦魇",
+      "clue": "极伊弗利特、极泰坦或极迦楼罗极低概率掉落的黑马坐骑",
+      "category": "mounts_minions",
+      "difficulty": "medium"
+    },
+    {
+      "id": "min_lesser_panda",
+      "answer": "小熊猫",
+      "clue": "能够爬到玩家肩头或头顶趴着的可爱红毛小兽宠物",
+      "category": "mounts_minions",
+      "difficulty": "medium"
+    },
+    {
+      "id": "min_bluebird",
+      "answer": "青鸟",
+      "clue": "藏宝图极稀有掉落、常停靠在玩家肩膀上的蓝色小鸟宠物",
+      "category": "mounts_minions",
+      "difficulty": "medium"
+    },
+    {
+      "id": "min_wind_up_yshtola",
+      "answer": "迷你雅修特拉",
+      "clue": "还原猫魅族魔女贤人形象的精致发条玩偶宠物",
+      "category": "mounts_minions",
+      "difficulty": "medium"
+    },
+    {
+      "id": "min_wind_up_alphinaud",
+      "answer": "迷你阿尔菲诺",
+      "clue": "还原精灵族少年贤人形象的发条人偶宠物",
+      "category": "mounts_minions",
+      "difficulty": "medium"
+    },
+    {
+      "id": "min_wind_up_alisaie",
+      "answer": "迷你阿莉塞",
+      "clue": "还原赤魔法师少女贤人形象的发条人偶宠物",
+      "category": "mounts_minions",
+      "difficulty": "medium"
+    },
+    {
+      "id": "mnt_ceremony_chocobo",
+      "answer": "婚礼陆行鸟",
+      "clue": "举办永结同心典礼后获赠的纯白双人礼服骑行鸟坐骑",
+      "category": "mounts_minions",
+      "difficulty": "hard"
+    },
+    {
+      "id": "mnt_flying_chair",
+      "answer": "飞翔的椅子",
+      "clue": "由炼金术士巧手打造、能带玩家飘浮空中的优雅座椅坐骑",
+      "category": "mounts_minions",
+      "difficulty": "hard"
+    },
+    {
+      "id": "mnt_landerwaffe",
+      "answer": "机械龙",
+      "clue": "集齐暗影之逆焰全部极神机甲狼后解锁的双人巨龙坐骑",
+      "category": "mounts_minions",
+      "difficulty": "hard"
+    },
+    {
+      "id": "mnt_bahamut_minion",
+      "answer": "迷你巴哈姆特",
+      "clue": "还原第七灵灾龙神威严身姿的珍稀小龙宠物",
+      "category": "mounts_minions",
+      "difficulty": "hard"
+    },
+    {
+      "id": "min_wind_up_estinien",
+      "answer": "迷你埃斯蒂尼安",
+      "clue": "手持长枪、还原苍天之龙骑士造型的发条人偶宠物",
+      "category": "mounts_minions",
+      "difficulty": "hard"
+    },
+    {
+      "id": "min_wind_up_graha",
+      "answer": "迷你古拉哈提亚",
+      "clue": "还原猫魅族学者贤人造型的发条人偶宠物",
+      "category": "mounts_minions",
+      "difficulty": "hard"
+    },
+    {
+      "id": "min_wind_up_tataru",
+      "answer": "迷你塔塔露",
+      "clue": "还原拂晓后勤总管拉拉菲尔少女造型的发条人偶宠物",
+      "category": "mounts_minions",
+      "difficulty": "hard"
+    },
+    {
+      "id": "min_wind_up_zenos",
+      "answer": "迷你芝诺斯",
+      "clue": "还原加雷马皇太子并身背三刀鞘造型的发条人偶宠物",
+      "category": "mounts_minions",
+      "difficulty": "hard"
+    },
+    {
+      "id": "min_wind_up_odin",
+      "answer": "迷你奥丁",
+      "clue": "骑乘迷你战马、挥舞斩铁剑的斗神造型发条宠物",
+      "category": "mounts_minions",
+      "difficulty": "hard"
+    },
+    {
+      "id": "min_wind_up_shiva",
+      "answer": "迷你希瓦",
+      "clue": "散发冰晶寒气、还原冰神优雅姿态的发条人偶宠物",
+      "category": "mounts_minions",
+      "difficulty": "hard"
+    },
+    {
+      "id": "min_wind_up_hydaelyn",
+      "answer": "迷你海德林",
+      "clue": "还原母水晶化身圣洁造型的高阶收藏宠物",
+      "category": "mounts_minions",
+      "difficulty": "hard"
+    },
+    {
+      "id": "min_wind_up_omega",
+      "answer": "迷你欧米茄",
+      "clue": "漂浮在身旁、还原外星高维兵器形态的迷你机械宠物",
+      "category": "mounts_minions",
+      "difficulty": "hard"
+    },
+    {
+      "id": "evt_starlight",
+      "answer": "星芒节",
+      "clue": "艾欧泽亚每年冬季装饰雪树、互赠礼物的传统节日",
+      "category": "seasonal_events",
+      "difficulty": "easy"
+    },
+    {
+      "id": "evt_moonfire_faire",
+      "answer": "红莲节",
+      "clue": "每年盛夏在太阳海岸放烟花与跳水塔的海滨盛会",
+      "category": "seasonal_events",
+      "difficulty": "easy"
+    },
+    {
+      "id": "evt_heavensturn",
+      "answer": "降神节",
+      "clue": "艾欧泽亚辞旧迎新、以东方十二生肖为主题的新年活动",
+      "category": "seasonal_events",
+      "difficulty": "easy"
+    },
+    {
+      "id": "evt_little_ladies",
+      "answer": "女儿节",
+      "clue": "春季在乌尔达哈搭起桃树舞台歌颂少女的节日庆典",
+      "category": "seasonal_events",
+      "difficulty": "easy"
+    },
+    {
+      "id": "evt_all_saints_wake",
+      "answer": "守护天节",
+      "clue": "秋季群魔巡游、冒险者装扮成奇幻角色狂欢的惊悚节日",
+      "category": "seasonal_events",
+      "difficulty": "easy"
+    },
+    {
+      "id": "evt_the_rising",
+      "answer": "新生庆典",
+      "clue": "纪念第七灵灾后艾欧泽亚重获新生的周年纪念活动",
+      "category": "seasonal_events",
+      "difficulty": "easy"
+    },
+    {
+      "id": "evt_hatching_tide",
+      "answer": "猎蛋节",
+      "clue": "春季在格里达尼亚寻找彩蛋欢庆的传统季节活动",
+      "category": "seasonal_events",
+      "difficulty": "easy"
+    },
+    {
+      "id": "evt_valentiones",
+      "answer": "恋人节",
+      "clue": "二月间鼓励人们勇敢传递爱意与巧克力的浪漫节日",
+      "category": "seasonal_events",
+      "difficulty": "easy"
+    },
+    {
+      "id": "cur_mgp",
+      "answer": "金碟币",
+      "clue": "金碟游乐场专属通用代币，可兑换芬里尔等丰富奖品",
+      "category": "currencies_items",
+      "difficulty": "easy"
+    },
+    {
+      "id": "cur_materia",
+      "answer": "魔晶石",
+      "clue": "可镶嵌进装备孔洞以提升暴击或咏速等属性的魔力结晶",
+      "category": "currencies_items",
+      "difficulty": "easy"
+    },
+    {
+      "id": "cur_fantasia",
+      "answer": "幻想药",
+      "clue": "饮用后可重新捏脸并更改角色种族与性别的神奇药水",
+      "category": "currencies_items",
+      "difficulty": "easy"
+    },
+    {
+      "id": "cur_poetics",
+      "answer": "亚拉戈诗学神典石",
+      "clue": "用于兑换历代旧资料片毕业装备的常驻绿色神典石",
+      "category": "currencies_items",
+      "difficulty": "easy"
+    },
+    {
+      "id": "cur_dark_matter",
+      "answer": "暗物质",
+      "clue": "能工巧匠自行修理破损装备时消耗的通用触媒材料",
+      "category": "currencies_items",
+      "difficulty": "easy"
+    },
+    {
+      "id": "cur_ether",
+      "answer": "以太药",
+      "clue": "战斗中使用后可立即恢复一定量魔力的经典蓝色药剂",
+      "category": "currencies_items",
+      "difficulty": "easy"
+    },
+    {
+      "id": "cur_gil",
+      "answer": "金币",
+      "clue": "艾欧泽亚各地市集与冒险者之间流通的最基础货币",
+      "category": "currencies_items",
+      "difficulty": "easy"
+    },
+    {
+      "id": "cur_company_seals",
+      "answer": "军票",
+      "clue": "完成大国防联军筹备与讨伐获得的联军专属兑换货币",
+      "category": "currencies_items",
+      "difficulty": "easy"
+    },
+    {
+      "id": "cur_bicolor_gemstone",
+      "answer": "双色宝石",
+      "clue": "在五点零及后续地图完成危命任务获得的广域交易货币",
+      "category": "currencies_items",
+      "difficulty": "easy"
+    },
+    {
+      "id": "cur_wolf_marks",
+      "answer": "狼印战绩",
+      "clue": "参与玩家对战玩法获得的经典兑换代币",
+      "category": "currencies_items",
+      "difficulty": "easy"
+    },
+    {
+      "id": "cur_trophy_crystals",
+      "answer": "水晶点数",
+      "clue": "通过水晶冲突等对战赛季通行证获取的兑换货币",
+      "category": "currencies_items",
+      "difficulty": "easy"
+    },
+    {
+      "id": "cur_gysahl_greens",
+      "answer": "基萨尔野菜",
+      "clue": "用于在野外召唤搭档陆行鸟并肩作战的必备蔬菜道具",
+      "category": "currencies_items",
+      "difficulty": "easy"
+    },
+    {
+      "id": "cur_aetheryte_ticket",
+      "answer": "传送网使用券",
+      "clue": "使用以太之光跨地图传送时免除金币费用的实用票券",
+      "category": "currencies_items",
+      "difficulty": "easy"
+    },
+    {
+      "id": "cur_phoenix_down",
+      "answer": "凤凰尾",
+      "clue": "在非战斗状态下可将倒地队友拉起的经典系列消耗道具",
+      "category": "currencies_items",
+      "difficulty": "easy"
+    },
+    {
+      "id": "cur_allied_seals",
+      "answer": "同盟徽章",
+      "clue": "讨伐重生与苍穹恶名精英后获得的三大联军通用狩猎币",
+      "category": "currencies_items",
+      "difficulty": "medium"
+    },
+    {
+      "id": "cur_allagan_platinum",
+      "answer": "亚拉戈白金币",
+      "clue": "可向商店直接售出换取一万金币的古代珍贵硬币",
+      "category": "currencies_items",
+      "difficulty": "medium"
+    },
+    {
+      "id": "cur_crafters_scrip",
+      "answer": "工匠紫票",
+      "clue": "向收藏品交易员交付生产收藏品换取的常用工匠票据",
+      "category": "currencies_items",
+      "difficulty": "medium"
+    },
+    {
+      "id": "cur_gatherers_scrip",
+      "answer": "大地紫票",
+      "clue": "交付采集收藏品换取的大地使者常用专属票据",
+      "category": "currencies_items",
+      "difficulty": "medium"
+    },
+    {
+      "id": "cur_faux_leaves",
+      "answer": "幻巧叶",
+      "clue": "通关幻巧战并参与宗长幻巧拼图赢取的稀有兑换叶片",
+      "category": "currencies_items",
+      "difficulty": "medium"
+    },
+    {
+      "id": "cur_skybuilders_scrip",
+      "answer": "天穹街振兴票",
+      "clue": "参与伊修加德重建贡献获得的专属兑换票据",
+      "category": "currencies_items",
+      "difficulty": "medium"
+    },
+    {
+      "id": "cur_pure_white_dye",
+      "answer": "纯白染剂",
+      "clue": "能将装备染成耀眼雪白、广受欢迎的稀有染剂道具",
+      "category": "currencies_items",
+      "difficulty": "medium"
+    },
+    {
+      "id": "cur_jet_black_dye",
+      "answer": "煤玉黑染剂",
+      "clue": "能将装备染成深邃漆黑、市场紧俏的稀有染剂道具",
+      "category": "currencies_items",
+      "difficulty": "medium"
+    },
+    {
+      "id": "cur_chocobo_barding",
+      "answer": "陆行鸟装甲",
+      "clue": "用于装扮搭档骑行鸟头部、躯干与腿部外观的饰具",
+      "category": "currencies_items",
+      "difficulty": "medium"
+    },
+    {
+      "id": "cur_retainer_fantasia",
+      "answer": "雇员幻想药",
+      "clue": "用于重新定制已雇佣雇员种族与外貌的特殊药水",
+      "category": "currencies_items",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sts_weakness",
+      "answer": "衰弱",
+      "clue": "战斗中倒下复活后在一段时间内降低主属性的负面状态",
+      "category": "statuses_mechanics",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sts_brink_of_death",
+      "answer": "濒死",
+      "clue": "身负衰弱期间再次倒下复活后叠加的更严峻减益状态",
+      "category": "statuses_mechanics",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sts_doom",
+      "answer": "死之宣告",
+      "clue": "倒计时归零前若未按条件解除便立刻无法战斗的致命状态",
+      "category": "statuses_mechanics",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sts_vulnerability_up",
+      "answer": "受伤加重",
+      "clue": "失误命中首领机制后叠加、大幅提高所受伤害的易伤减益",
+      "category": "statuses_mechanics",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sts_petrification",
+      "answer": "石化",
+      "clue": "身躯化为灰白石像并在持续期间无法行动的控制状态",
+      "category": "statuses_mechanics",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sts_stun",
+      "answer": "眩晕",
+      "clue": "令目标短时间内完全停止行动并打断普通咏唱的控制状态",
+      "category": "statuses_mechanics",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sts_paralysis",
+      "answer": "麻痹",
+      "clue": "每隔数秒随机中断角色动作与咏唱的雷电负面状态",
+      "category": "statuses_mechanics",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sts_silence",
+      "answer": "沉默",
+      "clue": "持续期间禁止角色发动任何魔法技能的封印状态",
+      "category": "statuses_mechanics",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sts_heavy",
+      "answer": "加重",
+      "clue": "令角色步履沉重、移动速度大幅降低的减速减益",
+      "category": "statuses_mechanics",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sts_bind",
+      "answer": "止步",
+      "clue": "双脚被牢牢禁锢在原地无法移动但仍可施法的控制状态",
+      "category": "statuses_mechanics",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sts_deep_freeze",
+      "answer": "冻结",
+      "clue": "被厚重冰块包裹无法行动且持续受到寒冰伤害的状态",
+      "category": "statuses_mechanics",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sts_burns",
+      "answer": "灼伤",
+      "clue": "身上燃起火焰、每隔数秒受到火属性持续伤害的减益",
+      "category": "statuses_mechanics",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sts_poison",
+      "answer": "中毒",
+      "clue": "体内积蓄毒素、持续扣除体力的常见异常状态",
+      "category": "statuses_mechanics",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sts_confusion",
+      "answer": "混乱",
+      "clue": "失去理智并自动攻击附近友方队友的失控异常状态",
+      "category": "statuses_mechanics",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sts_seduced",
+      "answer": "魅惑",
+      "clue": "神智受控并身不由己地走向首领或法阵源头的异常状态",
+      "category": "statuses_mechanics",
+      "difficulty": "easy"
+    },
+    {
+      "id": "sts_magic_vuln_up",
+      "answer": "魔法受伤加重",
+      "clue": "专门提高角色所受魔法伤害的叠加型副本机制减益",
+      "category": "statuses_mechanics",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sts_physical_vuln_up",
+      "answer": "物理受伤加重",
+      "clue": "专门提高角色所受物理伤害的叠加型副本机制减益",
+      "category": "statuses_mechanics",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sts_damage_down",
+      "answer": "伤害降低",
+      "clue": "高难副本中失误触碰机制后大幅削弱输出的惩罚减益",
+      "category": "statuses_mechanics",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sts_acceleration_bomb",
+      "answer": "加速炸弹",
+      "clue": "倒计时结束瞬间若有任何移动或动作便会引爆的机制状态",
+      "category": "statuses_mechanics",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sts_pyretic",
+      "answer": "热病",
+      "clue": "状态持续期间只要移动或施法就会立刻遭受高温灼伤",
+      "category": "statuses_mechanics",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sts_forced_march",
+      "answer": "强制移动",
+      "clue": "倒计时结束后迫使角色沿指定箭头方向不受控直行的机制",
+      "category": "statuses_mechanics",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sts_walking_dead",
+      "answer": "活死人",
+      "clue": "暗黑骑士承受致命伤后若未在时限内回满血量便倒下的状态",
+      "category": "statuses_mechanics",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sts_toad",
+      "answer": "变蛙",
+      "clue": "外观变成青蛙且暂时无法使用常规战斗技能的变形状态",
+      "category": "statuses_mechanics",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sts_minimum",
+      "answer": "变小",
+      "clue": "体型急剧缩小、攻击力降低且所受伤害增加的变形状态",
+      "category": "statuses_mechanics",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sts_bleed",
+      "answer": "流血",
+      "clue": "伤口持续失血、每隔数秒承受高额持续伤害的负面状态",
+      "category": "statuses_mechanics",
+      "difficulty": "medium"
+    },
+    {
+      "id": "sts_infirmity",
+      "answer": "治疗效果降低",
+      "clue": "令角色接受的治疗量大幅减少的棘手减益状态",
+      "category": "statuses_mechanics",
+      "difficulty": "medium"
+    }
+  ]
+}

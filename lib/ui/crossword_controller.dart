@@ -19,6 +19,7 @@ class CrosswordController extends ChangeNotifier {
   GridPoint _selectedCell;
   Direction _activeDirection;
   String _composingText = '';
+  int _selectionVersion = 0;
 
   /// Active puzzle being played.
   CrosswordPuzzle get puzzle => _session.puzzle;
@@ -34,6 +35,10 @@ class CrosswordController extends ChangeNotifier {
 
   /// Transient IME pre-edit text displayed on the selected cell while composing.
   String get composingText => _composingText;
+
+  /// Monotonically increasing counter incremented on explicit selection or
+  /// navigation actions so UI panels can scroll the matching clue(s) into view.
+  int get selectionVersion => _selectionVersion;
 
   /// Active placed entry covering [selectedCell], preferring [activeDirection]
   /// and falling back to its perpendicular direction if needed.
@@ -54,6 +59,7 @@ class CrosswordController extends ChangeNotifier {
     _selectedCell = _initialCell(newPuzzle);
     _activeDirection = _initialDirection(newPuzzle);
     _composingText = '';
+    _selectionVersion++;
     notifyListeners();
   }
 
@@ -73,9 +79,6 @@ class CrosswordController extends ChangeNotifier {
   void selectCell(GridPoint point) {
     if (!puzzle.isPlayablePoint(point)) return;
 
-    final prevCell = _selectedCell;
-    final prevDirection = _activeDirection;
-    final hadComposing = _composingText.isNotEmpty;
     _composingText = '';
 
     if (point == _selectedCell) {
@@ -93,11 +96,10 @@ class CrosswordController extends ChangeNotifier {
       }
     }
 
-    if (prevCell != _selectedCell ||
-        prevDirection != _activeDirection ||
-        hadComposing) {
-      notifyListeners();
-    }
+    // Always bump selectionVersion and notify so tapping a cell scrolls its
+    // corresponding clues back into view even if the same cell was tapped.
+    _selectionVersion++;
+    notifyListeners();
   }
 
   /// Selects [entry], sets [activeDirection] to [entry.direction], and moves
@@ -114,6 +116,7 @@ class CrosswordController extends ChangeNotifier {
       }
     }
     _selectedCell = target;
+    _selectionVersion++;
     notifyListeners();
   }
 
@@ -124,6 +127,7 @@ class CrosswordController extends ChangeNotifier {
     if (puzzle.entryAt(_selectedCell, opposite) != null) {
       _activeDirection = opposite;
       _composingText = '';
+      _selectionVersion++;
       notifyListeners();
     }
   }
@@ -229,6 +233,7 @@ class CrosswordController extends ChangeNotifier {
             _activeDirection = fallback;
           }
         }
+        _selectionVersion++;
         notifyListeners();
         return;
       }
@@ -240,6 +245,7 @@ class CrosswordController extends ChangeNotifier {
     if (_activeDirection != axis &&
         puzzle.entryAt(_selectedCell, axis) != null) {
       _activeDirection = axis;
+      _selectionVersion++;
       notifyListeners();
     }
   }

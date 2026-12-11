@@ -1,15 +1,19 @@
-/// Main playable crossword screen with mode selection, active clue bar,
-/// responsive grid/clue layout, and submit-only evaluation banner.
+/// Main playable crossword screen with FFXIV theming, mode selection,
+/// active clue bar, responsive grid/clue layout, and submit-only evaluation
+/// feedback.
 library;
+
+import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../data/puzzle_repository.dart';
 import '../domain/game_session.dart';
 import '../domain/models.dart';
 import 'clue_panel.dart';
 import 'crossword_controller.dart';
 import 'crossword_grid.dart';
-import 'sample_puzzle_source.dart';
+import 'ffxiv_theme.dart';
 import 'ui_labels.dart';
 
 /// Responsive breakpoint separating wide desktop split layout from compact
@@ -22,7 +26,10 @@ class CrosswordScreen extends StatefulWidget {
     super.key,
     this.initialPuzzle,
     this.initialMode = GameMode.dailyRoulette,
+    this.repository,
     this.puzzleLoader,
+    this.themeMode = ThemeMode.light,
+    this.onToggleTheme,
   });
 
   /// Optional pre-loaded puzzle (useful for tests or deep links).
@@ -31,30 +38,56 @@ class CrosswordScreen extends StatefulWidget {
   /// Initial mode loaded when [initialPuzzle] is omitted.
   final GameMode initialMode;
 
-  /// Callback used to load or generate puzzles when switching modes or
-  /// requesting a new random puzzle. Defaults to [SamplePuzzleSource].
+  /// Optional bundled asset repository. Defaults to a new [PuzzleRepository].
+  final PuzzleRepository? repository;
+
+  /// Optional callback override for loading or generating puzzles when
+  /// switching modes or requesting a new random puzzle.
   final PuzzleLoader? puzzleLoader;
+
+  /// Current active light/dark theme mode.
+  final ThemeMode themeMode;
+
+  /// Callback invoked when the user toggles light/dark theme in the AppBar.
+  final VoidCallback? onToggleTheme;
 
   @override
   State<CrosswordScreen> createState() => _CrosswordScreenState();
 }
 
 class _CrosswordScreenState extends State<CrosswordScreen> {
-  late final PuzzleLoader _puzzleLoader;
-  late final CrosswordController _controller;
+  late final PuzzleRepository _repository;
+  CrosswordController? _controller;
   final FocusNode _inputFocusNode = FocusNode(debugLabel: 'CrosswordGridInput');
+  final Stopwatch _elapsedStopwatch = Stopwatch();
+
+  Object? _loadError;
+  bool _isLoading = false;
+  int _loadRequestId = 0;
 
   @override
   void initState() {
     super.initState();
-    _puzzleLoader = widget.puzzleLoader ?? SamplePuzzleSource().load;
-    final initial = widget.initialPuzzle ?? _puzzleLoader(widget.initialMode);
-    _controller = CrosswordController(initial);
+    _repository = widget.repository ?? PuzzleRepository();
+
+    final initial = widget.initialPuzzle;
+    if (initial != null) {
+      _controller = CrosswordController(initial);
+      _elapsedStopwatch.start();
+    } else if (widget.puzzleLoader == null && _repository.isLoaded) {
+      _controller = CrosswordController(
+        _repository.loadPuzzleSync(widget.initialMode),
+      );
+      _elapsedStopwatch.start();
+    } else {
+      _loadModePuzzle(widget.initialMode);
+    }
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    _elapsedStopwatch.stop();
+    _controller?.dispose();
     _inputFocusNode.dispose();
     super.dispose();
   }
@@ -67,24 +100,150 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
     });
   }
 
-  void _selectMode(GameMode mode) {
-    if (mode == _controller.puzzle.mode) return;
-    final nextPuzzle = _puzzleLoader(mode);
-    _controller.loadPuzzle(nextPuzzle);
+  void _applyLoadedPuzzle(CrosswordPuzzle puzzle) {
+    final existing = _controller;
+    if (existing == null) {
+      _controller = CrosswordController(puzzle);
+    } else {
+      existing.loadPuzzle(puzzle);
+    }
+    _elapsedStopwatch
+      ..reset()
+      ..start();
+    _loadError = null;
+    _isLoading = false;
+    setState(() {});
     _requestGridFocus();
   }
 
-  void _generateNewRandomPuzzle() {
-    final mode = _controller.puzzle.mode;
+  void _loadModePuzzle(GameMode mode) {
+    final requestId = ++_loadRequestId;
+
+    FutureOr<CrosswordPuzzle> result;
+    try {
+      final customLoader = widget.puzzleLoader;
+      if (customLoader != null) {
+        result = customLoader(mode);
+      } else if (_repository.isLoaded) {
+        result = _repository.loadPuzzleSync(mode);
+      } else {
+        result = _repository.loadPuzzle(mode);
+      }
+    } catch (error) {
+      setState(() {
+        _loadError = error;
+        _isLoading = false;
+      });
+      return;
+    }
+
+    if (result is CrosswordPuzzle) {
+      _applyLoadedPuzzle(result);
+      return;
+    }
+
+    setState(() {
+      _isLoading = true;
+      _loadError = null;
+    });
+
+    result
+        .then((puzzle) {
+          if (!mounted || requestId != _loadRequestId) return;
+          _applyLoadedPuzzle(puzzle);
+        })
+        .catchError((Object error) {
+          if (!mounted || requestId != _loadRequestId) return;
+          setState(() {
+            _loadError = error;
+            _isLoading = false;
+          });
+        });
+  }
+
+  Future<bool> _confirmDiscardProgress({
+    required String title,
+    required String content,
+    required String confirmLabel,
+  }) async {
+    final controller = _controller;
+    if (controller == null || controller.session.filledCellCount == 0) {
+      return true;
+    }
+
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        key: const Key('discard_progress_dialog'),
+        title: Text(title),
+        content: Text(content),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('取消'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(confirmLabel),
+          ),
+        ],
+      ),
+    );
+    return confirmed == true;
+  }
+
+  Future<void> _selectMode(GameMode mode) async {
+    final controller = _controller;
+    if (controller == null) return;
+    if (mode == controller.puzzle.mode) {
+      _requestGridFocus();
+      return;
+    }
+
+    final targetLabel = mode.isDaily
+        ? gameModeLabel(mode)
+        : '随机盘面 · ${gameModeLabel(mode)}';
+    final confirmed = await _confirmDiscardProgress(
+      title: '切换盘面？',
+      content: '当前盘面已有作答内容，切换至「$targetLabel」后当前进度将会丢失，确定继续吗？',
+      confirmLabel: '确认切换',
+    );
+    if (!mounted) return;
+    if (confirmed) {
+      _loadModePuzzle(mode);
+    } else {
+      _requestGridFocus();
+    }
+  }
+
+  Future<void> _generateNewRandomPuzzle({bool confirmIfDirty = true}) async {
+    final controller = _controller;
+    if (controller == null) return;
+    final mode = controller.puzzle.mode;
     if (mode.isDaily) return;
-    final nextPuzzle = _puzzleLoader(mode);
-    _controller.loadPuzzle(nextPuzzle);
-    _requestGridFocus();
+
+    if (confirmIfDirty) {
+      final confirmed = await _confirmDiscardProgress(
+        title: '更换题目？',
+        content: '当前盘面已有作答内容，换一题后当前进度将会丢失，确定继续吗？',
+        confirmLabel: '确认换题',
+      );
+      if (!mounted) return;
+      if (!confirmed) {
+        _requestGridFocus();
+        return;
+      }
+    }
+
+    _loadModePuzzle(mode);
   }
 
   Future<void> _confirmClearAll() async {
-    if (_controller.session.filledCellCount == 0 &&
-        !_controller.session.isSubmitted) {
+    final controller = _controller;
+    if (controller == null) return;
+
+    if (controller.session.filledCellCount == 0 &&
+        !controller.session.isSubmitted) {
       _requestGridFocus();
       return;
     }
@@ -108,166 +267,307 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
     );
 
     if (confirmed == true && mounted) {
-      _controller.clearAll();
+      controller.clearAll();
+      _elapsedStopwatch
+        ..reset()
+        ..start();
     }
     _requestGridFocus();
   }
 
   void _submitAnswers() {
-    _controller.submit();
+    final controller = _controller;
+    if (controller == null) return;
+
+    final result = controller.submit();
+    if (result.isSolved) {
+      _elapsedStopwatch.stop();
+      _showDutyCompleteDialog(controller.puzzle, result);
+      return;
+    }
+    _requestGridFocus();
+  }
+
+  Future<void> _showDutyCompleteDialog(
+    CrosswordPuzzle puzzle,
+    SubmissionResult result,
+  ) async {
+    final colors = FfxivCrosswordColors.of(context);
+    final elapsedText = _formatElapsed(_elapsedStopwatch.elapsed);
+    final modeTitle = puzzle.mode.isDaily && puzzle.date != null
+        ? '${gameModeLabel(puzzle.mode)} · ${puzzle.date}'
+        : gameModeLabel(puzzle.mode);
+
+    final playAgain = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        key: const Key('duty_complete_dialog'),
+        title: Row(
+          children: <Widget>[
+            Icon(Icons.workspace_premium, color: colors.goldAccent, size: 26),
+            const SizedBox(width: 8),
+            const Expanded(
+              child: Text(
+                '任务完成！',
+                style: TextStyle(fontWeight: FontWeight.w700),
+              ),
+            ),
+          ],
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text(
+              'DUTY COMPLETE',
+              style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                color: colors.goldAccent,
+                letterSpacing: 1.6,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 12),
+            _StatRow(label: '挑战模式', value: modeTitle),
+            const SizedBox(height: 6),
+            _StatRow(
+              label: '答对词条',
+              value: '${result.correctEntryCount} / ${result.totalEntryCount}',
+            ),
+            const SizedBox(height: 6),
+            _StatRow(
+              label: '答对格子',
+              value: '${result.correctCellCount} / ${result.totalCellCount}',
+            ),
+            const SizedBox(height: 6),
+            _StatRow(label: '本次用时', value: elapsedText),
+          ],
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('查看盘面'),
+          ),
+          if (!puzzle.mode.isDaily)
+            FilledButton.icon(
+              onPressed: () => Navigator.of(context).pop(true),
+              icon: const Icon(Icons.refresh, size: 18),
+              label: const Text('再来一局'),
+            ),
+        ],
+      ),
+    );
+
+    if (!mounted) return;
+    if (playAgain == true) {
+      _generateNewRandomPuzzle(confirmIfDirty: false);
+    } else {
+      _requestGridFocus();
+    }
+  }
+
+  Future<void> _showHelpDialog() async {
+    final colors = FfxivCrosswordColors.of(context);
+    await showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        key: const Key('help_dialog'),
+        title: Row(
+          children: <Widget>[
+            Icon(Icons.auto_awesome, color: colors.goldAccent, size: 22),
+            const SizedBox(width: 8),
+            const Text('玩法与操作指南'),
+          ],
+        ),
+        content: const SizedBox(
+          width: 420,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text('• 每盘包含 20 个官方简体中文 FFXIV 词条（10 横向、10 纵向），所有词条均已去除标点与空格。'),
+              SizedBox(height: 8),
+              Text('• 本游戏采用「仅提交核验」规则：作答过程中不提供单格实时提示或揭晓功能，点击「提交答案」后统一结算。'),
+              SizedBox(height: 8),
+              Text(
+                '• 键盘操作：方向键移动格子，空格键在交叉格切换横/纵向，Tab / Shift+Tab 切换词条，Backspace / Delete 清除文字。',
+              ),
+              SizedBox(height: 8),
+              Text('• 支持中文输入法直接连续输入整词，字符会自动沿当前词条方向依次填入。'),
+            ],
+          ),
+        ),
+        actions: <Widget>[
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('明白了'),
+          ),
+        ],
+      ),
+    );
     _requestGridFocus();
   }
 
   void _onSelectClueEntry(PlacedEntry entry) {
-    _controller.selectEntry(entry);
+    _controller?.selectEntry(entry);
     _inputFocusNode.requestFocus();
+  }
+
+  static String _formatElapsed(Duration duration) {
+    final totalSeconds = duration.inSeconds;
+    final minutes = (totalSeconds ~/ 60).toString().padLeft(2, '0');
+    final seconds = (totalSeconds % 60).toString().padLeft(2, '0');
+    return '$minutes:$seconds';
   }
 
   @override
   Widget build(BuildContext context) {
+    final controller = _controller;
+    if (controller == null) {
+      return _buildPlaceholderScaffold(context);
+    }
+
     return ListenableBuilder(
-      listenable: _controller,
+      listenable: controller,
       builder: (context, _) {
-        final puzzle = _controller.puzzle;
-        final session = _controller.session;
-        final modeLabel = gameModeLabel(puzzle.mode);
-        final modeSubtitle = puzzle.mode.isDaily && puzzle.date != null
-            ? '$modeLabel · ${puzzle.date}'
-            : modeLabel;
+        final puzzle = controller.puzzle;
+        final session = controller.session;
+        final colors = FfxivCrosswordColors.of(context);
+        final progress = session.totalPlayableCellCount > 0
+            ? session.filledCellCount / session.totalPlayableCellCount
+            : 0.0;
 
         final screenWidth = MediaQuery.sizeOf(context).width;
         final isCompactBar = screenWidth < 760;
 
+        final modeSplitControl = _ModeSplitControl(
+          currentMode: puzzle.mode,
+          dailyDate: puzzle.date,
+          isCompact: isCompactBar,
+          colors: colors,
+          onSelectDaily: () => _selectMode(GameMode.dailyRoulette),
+          onSelectRandomMode: _selectMode,
+        );
+
+        final refreshButton = !puzzle.mode.isDaily
+            ? IconButton(
+                key: const Key('new_puzzle_button'),
+                tooltip: '换一题',
+                onPressed: _generateNewRandomPuzzle,
+                icon: const Icon(Icons.refresh, size: 20),
+                visualDensity: VisualDensity.compact,
+              )
+            : null;
+
+        final secondaryActions = _buildSecondaryActions();
+
+        final progressBar = LinearProgressIndicator(
+          value: _isLoading ? null : progress,
+          minHeight: 3,
+          backgroundColor: Theme.of(context).colorScheme.outlineVariant,
+          valueColor: AlwaysStoppedAnimation<Color>(
+            session.isComplete ? colors.goldAccent : colors.aetheryteAccent,
+          ),
+        );
+
+        final titleIconSize = isCompactBar ? 16.0 : 20.0;
+        final titleFontSize = isCompactBar ? 16.0 : null;
+
         return Scaffold(
           appBar: AppBar(
-            titleSpacing: 16,
+            titleSpacing: isCompactBar ? 10 : 14,
             title: Row(
               children: <Widget>[
-                const Text(
-                  appTitleZh,
-                  style: TextStyle(fontWeight: FontWeight.w700),
+                Icon(
+                  Icons.auto_awesome,
+                  key: const Key('app_title_icon'),
+                  size: titleIconSize,
+                  color: colors.goldAccent,
                 ),
-                const SizedBox(width: 10),
+                SizedBox(width: isCompactBar ? 6 : 8),
+                Text(
+                  appTitleZh,
+                  key: const Key('app_title_text'),
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: titleFontSize,
+                  ),
+                ),
+                SizedBox(width: isCompactBar ? 8 : 12),
                 Flexible(
-                  child: Chip(
-                    label: Text(modeSubtitle, overflow: TextOverflow.ellipsis),
-                    visualDensity: VisualDensity.compact,
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        modeSplitControl,
+                        if (refreshButton != null) ...<Widget>[
+                          const SizedBox(width: 4),
+                          refreshButton,
+                        ],
+                      ],
+                    ),
                   ),
                 ),
               ],
             ),
-            actions: <Widget>[
-              if (!isCompactBar)
-                Center(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                    child: Text(
-                      '已填 ${session.filledCellCount} / ${session.totalPlayableCellCount} 格',
-                      style: Theme.of(context).textTheme.labelLarge,
-                    ),
-                  ),
-                ),
-              PopupMenuButton<GameMode>(
-                key: const Key('mode_selector_button'),
-                tooltip: '切换模式',
-                onSelected: _selectMode,
-                itemBuilder: (context) => GameMode.values
-                    .map(
-                      (mode) => PopupMenuItem<GameMode>(
-                        value: mode,
-                        child: Row(
-                          children: <Widget>[
-                            SizedBox(
-                              width: 22,
-                              child: mode == puzzle.mode
-                                  ? const Icon(Icons.check, size: 18)
-                                  : null,
+            actions: isCompactBar
+                ? null
+                : <Widget>[...secondaryActions, const SizedBox(width: 12)],
+            bottom: isCompactBar
+                ? PreferredSize(
+                    preferredSize: const Size.fromHeight(49),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        const Divider(height: 1),
+                        SizedBox(
+                          key: const Key('compact_actions_bar'),
+                          height: 45,
+                          child: Align(
+                            alignment: Alignment.centerRight,
+                            child: SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: secondaryActions,
+                              ),
                             ),
-                            Expanded(child: Text(gameModeLabel(mode))),
-                            const SizedBox(width: 12),
-                            Text(
-                              gameModeRatioLabel(mode),
-                              style: Theme.of(context).textTheme.bodySmall,
-                            ),
-                          ],
+                          ),
                         ),
-                      ),
-                    )
-                    .toList(growable: false),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 8,
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      const Icon(Icons.tune, size: 18),
-                      if (!isCompactBar) ...<Widget>[
-                        const SizedBox(width: 4),
-                        const Text('切换模式'),
+                        progressBar,
                       ],
-                    ],
-                  ),
-                ),
-              ),
-              if (!puzzle.mode.isDaily)
-                isCompactBar
-                    ? IconButton(
-                        key: const Key('new_puzzle_button'),
-                        tooltip: '换一题',
-                        onPressed: _generateNewRandomPuzzle,
-                        icon: const Icon(Icons.refresh),
-                      )
-                    : TextButton.icon(
-                        key: const Key('new_puzzle_button'),
-                        onPressed: _generateNewRandomPuzzle,
-                        icon: const Icon(Icons.refresh, size: 18),
-                        label: const Text('换一题'),
-                      ),
-              isCompactBar
-                  ? IconButton(
-                      key: const Key('clear_all_button'),
-                      tooltip: '清空',
-                      onPressed: _confirmClearAll,
-                      icon: const Icon(Icons.delete_outline),
-                    )
-                  : TextButton.icon(
-                      key: const Key('clear_all_button'),
-                      onPressed: _confirmClearAll,
-                      icon: const Icon(Icons.delete_outline, size: 18),
-                      label: const Text('清空'),
                     ),
-              const SizedBox(width: 4),
-              FilledButton.icon(
-                key: const Key('submit_button'),
-                onPressed: _submitAnswers,
-                icon: const Icon(Icons.check, size: 18),
-                label: Text(isCompactBar ? '提交' : '提交答案'),
-              ),
-              const SizedBox(width: 12),
-            ],
+                  )
+                : PreferredSize(
+                    preferredSize: const Size.fromHeight(3),
+                    child: progressBar,
+                  ),
           ),
           body: LayoutBuilder(
             builder: (context, constraints) {
               final isWide = constraints.maxWidth >= _wideLayoutBreakpoint;
-              final showShortcutsFooter = constraints.maxHeight >= 520;
+              final showShortcutsFooter =
+                  !isCompactBar && constraints.maxHeight >= 520;
 
               final boardSection = Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
                   _ActiveClueBanner(
-                    controller: _controller,
+                    controller: controller,
+                    isCompact: isCompactBar,
                     onPrevious: () {
-                      _controller.moveToNextEntry(reverse: true);
+                      controller.moveToNextEntry(reverse: true);
                       _inputFocusNode.requestFocus();
                     },
                     onNext: () {
-                      _controller.moveToNextEntry();
+                      controller.moveToNextEntry();
                       _inputFocusNode.requestFocus();
                     },
                     onToggleDirection: () {
-                      _controller.toggleDirection();
+                      controller.toggleDirection();
                       _inputFocusNode.requestFocus();
                     },
                   ),
@@ -275,7 +575,7 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
                     _SubmissionBanner(result: session.lastSubmission!),
                   Expanded(
                     child: CrosswordGrid(
-                      controller: _controller,
+                      controller: controller,
                       inputFocusNode: _inputFocusNode,
                     ),
                   ),
@@ -296,7 +596,7 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
                     SizedBox(
                       width: clueWidth,
                       child: CluePanel(
-                        controller: _controller,
+                        controller: controller,
                         onSelectEntry: _onSelectClueEntry,
                         useTabs: false,
                       ),
@@ -313,7 +613,7 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
                   Expanded(
                     flex: 2,
                     child: CluePanel(
-                      controller: _controller,
+                      controller: controller,
                       onSelectEntry: _onSelectClueEntry,
                       useTabs: true,
                     ),
@@ -326,17 +626,320 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
       },
     );
   }
+
+  List<Widget> _buildSecondaryActions() {
+    return <Widget>[
+      IconButton(
+        key: const Key('clear_all_button'),
+        tooltip: '清空',
+        onPressed: _confirmClearAll,
+        icon: const Icon(Icons.delete_outline, size: 20),
+      ),
+      if (widget.onToggleTheme != null)
+        IconButton(
+          key: const Key('theme_toggle_button'),
+          tooltip: widget.themeMode == ThemeMode.dark ? '切换浅色模式' : '切换深色模式',
+          onPressed: () {
+            widget.onToggleTheme?.call();
+            _requestGridFocus();
+          },
+          icon: Icon(
+            widget.themeMode == ThemeMode.dark
+                ? Icons.light_mode_outlined
+                : Icons.dark_mode_outlined,
+            size: 20,
+          ),
+        ),
+      IconButton(
+        key: const Key('help_button'),
+        tooltip: '玩法与快捷键',
+        onPressed: _showHelpDialog,
+        icon: const Icon(Icons.help_outline, size: 20),
+      ),
+      const SizedBox(width: 4),
+      IconButton.filled(
+        key: const Key('submit_button'),
+        tooltip: '提交答案',
+        onPressed: _submitAnswers,
+        icon: const Icon(Icons.check, size: 20),
+      ),
+    ];
+  }
+
+  Widget _buildPlaceholderScaffold(BuildContext context) {
+    final colors = FfxivCrosswordColors.of(context);
+    final error = _loadError;
+    final isCompactBar = MediaQuery.sizeOf(context).width < 760;
+
+    return Scaffold(
+      appBar: AppBar(
+        titleSpacing: isCompactBar ? 10 : 14,
+        title: Row(
+          children: <Widget>[
+            Icon(
+              Icons.auto_awesome,
+              key: const Key('app_title_icon'),
+              size: isCompactBar ? 16.0 : 20.0,
+              color: colors.goldAccent,
+            ),
+            SizedBox(width: isCompactBar ? 6 : 8),
+            Text(
+              appTitleZh,
+              key: const Key('app_title_text'),
+              style: TextStyle(
+                fontWeight: FontWeight.w700,
+                fontSize: isCompactBar ? 16.0 : null,
+              ),
+            ),
+          ],
+        ),
+      ),
+      body: Center(
+        child: error == null
+            ? Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  CircularProgressIndicator(color: colors.goldAccent),
+                  const SizedBox(height: 16),
+                  const Text('正在加载艾欧泽亚词库...'),
+                ],
+              )
+            : Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Icon(
+                      Icons.error_outline,
+                      size: 40,
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                    const SizedBox(height: 12),
+                    const Text(
+                      '词库资源加载失败',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      '$error',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                    const SizedBox(height: 16),
+                    FilledButton.icon(
+                      onPressed: () => _loadModePuzzle(widget.initialMode),
+                      icon: const Icon(Icons.refresh, size: 18),
+                      label: const Text('重试加载'),
+                    ),
+                  ],
+                ),
+              ),
+      ),
+    );
+  }
+}
+
+class _ModeSplitControl extends StatelessWidget {
+  const _ModeSplitControl({
+    required this.currentMode,
+    required this.dailyDate,
+    required this.isCompact,
+    required this.colors,
+    required this.onSelectDaily,
+    required this.onSelectRandomMode,
+  });
+
+  final GameMode currentMode;
+  final String? dailyDate;
+  final bool isCompact;
+  final FfxivCrosswordColors colors;
+  final VoidCallback onSelectDaily;
+  final ValueChanged<GameMode> onSelectRandomMode;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final isDaily = currentMode.isDaily;
+    final dailyLabel = isDaily && dailyDate != null
+        ? '${gameModeLabel(GameMode.dailyRoulette)} · $dailyDate'
+        : gameModeLabel(GameMode.dailyRoulette);
+    final randomPrefix = isCompact ? '随机' : '随机盘面';
+    final randomLabel = isDaily
+        ? randomPrefix
+        : '$randomPrefix · ${gameModeLabel(currentMode)}';
+
+    final activeTextStyle = Theme.of(context).textTheme.labelLarge?.copyWith(
+      fontWeight: FontWeight.w700,
+      color: scheme.onPrimaryContainer,
+    );
+    final inactiveTextStyle = Theme.of(context).textTheme.labelLarge
+        ?.copyWith(fontWeight: FontWeight.w500, color: scheme.onSurfaceVariant);
+
+    return Material(
+      color: scheme.surfaceContainerLowest,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(9),
+        side: BorderSide(color: colors.goldAccent.withValues(alpha: 0.55)),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: IntrinsicHeight(
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            InkWell(
+              key: const Key('daily_mode_button'),
+              onTap: onSelectDaily,
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 11,
+                  vertical: 6,
+                ),
+                color: isDaily ? scheme.primaryContainer : Colors.transparent,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    _ModeColorDot(
+                      color: isDaily
+                          ? colors.goldAccent
+                          : scheme.onSurfaceVariant.withValues(alpha: 0.45),
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      dailyLabel,
+                      style: isDaily ? activeTextStyle : inactiveTextStyle,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            VerticalDivider(
+              width: 1,
+              thickness: 1,
+              color: colors.goldAccent.withValues(alpha: 0.4),
+            ),
+            PopupMenuButton<GameMode>(
+              key: const Key('random_mode_selector_button'),
+              tooltip: '选择随机盘面难度',
+              onSelected: onSelectRandomMode,
+              itemBuilder: (context) => GameMode.randomModes
+                  .map(
+                    (mode) => PopupMenuItem<GameMode>(
+                      value: mode,
+                      child: Row(
+                        children: <Widget>[
+                          SizedBox(
+                            width: 22,
+                            child: mode == currentMode
+                                ? Icon(
+                                    Icons.check,
+                                    size: 18,
+                                    color: colors.goldAccent,
+                                  )
+                                : _ModeColorDot(
+                                    color: colors.colorForMode(mode),
+                                  ),
+                          ),
+                          Expanded(child: Text(gameModeLabel(mode))),
+                          const SizedBox(width: 12),
+                          Text(
+                            gameModeRatioLabel(mode),
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        ],
+                      ),
+                    ),
+                  )
+                  .toList(growable: false),
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(11, 6, 7, 6),
+                color: !isDaily ? scheme.primaryContainer : Colors.transparent,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    if (!isDaily) ...<Widget>[
+                      _ModeColorDot(color: colors.colorForMode(currentMode)),
+                      const SizedBox(width: 6),
+                    ],
+                    Text(
+                      randomLabel,
+                      style: !isDaily ? activeTextStyle : inactiveTextStyle,
+                    ),
+                    const SizedBox(width: 2),
+                    Icon(
+                      Icons.arrow_drop_down,
+                      size: 18,
+                      color: !isDaily
+                          ? scheme.onPrimaryContainer
+                          : scheme.onSurfaceVariant,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ModeColorDot extends StatelessWidget {
+  const _ModeColorDot({required this.color});
+
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 9,
+      height: 9,
+      decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+    );
+  }
+}
+
+class _StatRow extends StatelessWidget {
+  const _StatRow({required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: <Widget>[
+        Text(
+          label,
+          style: Theme.of(context).textTheme.bodyMedium
+              ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+        ),
+        const SizedBox(width: 24),
+        Text(
+          value,
+          style: Theme.of(context).textTheme.bodyMedium
+              ?.copyWith(fontWeight: FontWeight.w700),
+        ),
+      ],
+    );
+  }
 }
 
 class _ActiveClueBanner extends StatelessWidget {
   const _ActiveClueBanner({
     required this.controller,
+    required this.isCompact,
     required this.onPrevious,
     required this.onNext,
     required this.onToggleDirection,
   });
 
   final CrosswordController controller;
+  final bool isCompact;
   final VoidCallback onPrevious;
   final VoidCallback onNext;
   final VoidCallback onToggleDirection;
@@ -345,6 +948,7 @@ class _ActiveClueBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final entry = controller.activeEntry;
     final scheme = Theme.of(context).colorScheme;
+    final colors = FfxivCrosswordColors.of(context);
     final canToggle =
         controller.puzzle.entryAt(
           controller.selectedCell,
@@ -352,58 +956,90 @@ class _ActiveClueBanner extends StatelessWidget {
         ) !=
         null;
 
+    final clueFontSize = isCompact ? 13.5 : 15.5;
+    final badgeFontSize = isCompact ? 11.5 : 13.0;
+    final difficultyFontSize = isCompact ? 10.5 : 11.5;
+
     return Container(
       key: const Key('active_clue_banner'),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      padding: EdgeInsets.symmetric(
+        horizontal: isCompact ? 10 : 14,
+        vertical: isCompact ? 8 : 10,
+      ),
       decoration: BoxDecoration(
         color: scheme.surfaceContainerLow,
         border: Border(bottom: BorderSide(color: scheme.outlineVariant)),
       ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           IconButton(
+            key: const Key('previous_clue_button'),
             tooltip: '上一条词条 (Shift+Tab)',
             onPressed: onPrevious,
             icon: const Icon(Icons.chevron_left),
             visualDensity: VisualDensity.compact,
           ),
-          const SizedBox(width: 6),
+          const SizedBox(width: 4),
           if (entry != null)
             Expanded(
-              child: Wrap(
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 8,
-                runSpacing: 4,
-                children: <Widget>[
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 3,
+              child: Padding(
+                padding: EdgeInsets.only(top: isCompact ? 5.5 : 4.0),
+                child: Text.rich(
+                  key: const Key('active_clue_rich_text'),
+                  TextSpan(
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      fontSize: clueFontSize,
+                      height: 1.45,
+                      fontWeight: FontWeight.w500,
                     ),
-                    decoration: BoxDecoration(
-                      color: scheme.primaryContainer,
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    child: Text(
-                      '${entry.number} ${directionLabel(entry.direction)}',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w700,
-                        fontSize: 13,
-                        color: scheme.onPrimaryContainer,
+                    children: <InlineSpan>[
+                      WidgetSpan(
+                        alignment: PlaceholderAlignment.middle,
+                        child: Padding(
+                          padding: const EdgeInsets.only(right: 8),
+                          child: Container(
+                            key: const Key('active_clue_number_badge'),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: isCompact ? 6 : 8,
+                              vertical: isCompact ? 1.5 : 2.5,
+                            ),
+                            decoration: BoxDecoration(
+                              color: scheme.primaryContainer,
+                              borderRadius: BorderRadius.circular(6),
+                              border: Border.all(
+                                color: colors.aetheryteAccent.withValues(
+                                  alpha: 0.35,
+                                ),
+                              ),
+                            ),
+                            child: Text(
+                              '${entry.number} ${directionLabel(entry.direction)}',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w700,
+                                fontSize: badgeFontSize,
+                                height: 1.15,
+                                color: scheme.onPrimaryContainer,
+                              ),
+                            ),
+                          ),
+                        ),
                       ),
-                    ),
+                      TextSpan(text: '${entry.clue}（${entry.length}字）'),
+                      WidgetSpan(
+                        alignment: PlaceholderAlignment.middle,
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 8),
+                          child: _MetaPill(
+                            label: difficultyLabel(entry.difficulty),
+                            color: colors.colorForDifficulty(entry.difficulty),
+                            fontSize: difficultyFontSize,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                  Text(
-                    '${entry.clue}（${entry.length}字）',
-                    style: Theme.of(context).textTheme.bodyLarge
-                        ?.copyWith(fontWeight: FontWeight.w500),
-                  ),
-                  Text(
-                    '${categoryLabel(entry.category)} · ${difficultyLabel(entry.difficulty)}',
-                    style: Theme.of(context).textTheme.bodySmall
-                        ?.copyWith(color: scheme.onSurfaceVariant),
-                  ),
-                ],
+                ),
               ),
             )
           else
@@ -423,12 +1059,46 @@ class _ActiveClueBanner extends StatelessWidget {
             ),
           ),
           IconButton(
+            key: const Key('next_clue_button'),
             tooltip: '下一条词条 (Tab)',
             onPressed: onNext,
             icon: const Icon(Icons.chevron_right),
             visualDensity: VisualDensity.compact,
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _MetaPill extends StatelessWidget {
+  const _MetaPill({
+    required this.label,
+    required this.color,
+    this.fontSize = 11.5,
+  });
+
+  final String label;
+  final Color color;
+  final double fontSize;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1.5),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(5),
+        border: Border.all(color: color.withValues(alpha: 0.35)),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          fontSize: fontSize,
+          height: 1.15,
+          fontWeight: FontWeight.w600,
+          color: color,
+        ),
       ),
     );
   }
@@ -442,14 +1112,14 @@ class _SubmissionBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final colors = FfxivCrosswordColors.of(context);
     final solved = result.isSolved;
 
     final background = solved
-        ? (isDark ? const Color(0xFF1A4326) : const Color(0xFFDDF5E2))
+        ? colors.solvedBannerBg
         : scheme.secondaryContainer;
     final foreground = solved
-        ? (isDark ? const Color(0xFFC8F7D1) : const Color(0xFF14532D))
+        ? colors.solvedBannerFg
         : scheme.onSecondaryContainer;
 
     final message = solved
@@ -489,6 +1159,7 @@ class _ShortcutHintsBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Container(
+      key: const Key('shortcut_hints_bar'),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
       decoration: BoxDecoration(
         color: scheme.surfaceContainerLowest,
