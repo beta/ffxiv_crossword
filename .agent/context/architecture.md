@@ -12,7 +12,8 @@ ffxiv_crossword/
 │   ├── context/              # Layer 2: Descriptive project and architecture docs
 │   ├── workflows/            # Layer 3: Procedural engineering runbooks
 │   └── state/                # Layer 4: Operational roadmap and decision log
-├── assets/                   # Bundled Simplified Chinese FFXIV game data (registered in pubspec.yaml)
+├── assets/                   # Bundled Simplified Chinese FFXIV game data and fonts (registered in pubspec.yaml)
+│   ├── fonts/                # Subsetted MiSans Regular & Bold TTF fonts
 │   ├── lexicon.json          # Master FFXIV word bank (595 entries across all 14 categories)
 │   └── daily_puzzles.json    # Pre-authored date-keyed Daily Roulette puzzles
 ├── lib/
@@ -39,6 +40,9 @@ ffxiv_crossword/
 │   ├── domain/                       # Unit tests and fixtures for lib/domain/
 │   ├── data/                         # Bundled asset invariant and PuzzleRepository tests
 │   └── ui/                           # Controller unit tests and interactive widget tests for lib/ui/
+├── tool/
+│   ├── common_zh_chars.txt   # GB2312 Level-1 common Simplified Chinese character set (3,755 chars)
+│   └── subset_fonts.dart     # Reproducible font subsetting script using Flutter SDK font-subset
 ├── macos/ web/ windows/              # Target platform runners
 ├── analysis_options.yaml             # Dart analyzer configuration
 └── pubspec.yaml                      # Package manifest

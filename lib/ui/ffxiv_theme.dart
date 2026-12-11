@@ -2,14 +2,20 @@
 /// color tokens.
 library;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/models.dart';
 
+/// Bundled subsetted MiSans font family registered in `pubspec.yaml`.
+const String bundledCjkFontFamily = 'MiSans';
+
 /// Preferred Simplified Chinese font fallbacks across Windows, macOS, and Web.
 const List<String> cjkFontFallback = <String>[
+  if (kIsWeb) bundledCjkFontFamily,
   'Microsoft YaHei',
   'PingFang SC',
+  if (!kIsWeb) bundledCjkFontFamily,
   'Noto Sans SC',
   'Hiragino Sans GB',
   'Source Han Sans SC',
@@ -234,7 +240,11 @@ class FfxivCrosswordColors extends ThemeExtension<FfxivCrosswordColors> {
 }
 
 /// Builds the FFXIV light theme.
-ThemeData buildFfxivLightTheme() {
+///
+/// On Web (CanvasKit), [useBundledFont] defaults to `true` so the bundled
+/// subsetted [bundledCjkFontFamily] is used as the primary font family,
+/// avoiding remote Google Fonts fetches for both Latin and Simplified Chinese.
+ThemeData buildFfxivLightTheme({bool useBundledFont = kIsWeb}) {
   final baseScheme = ColorScheme.fromSeed(
     seedColor: const Color(0xFF1E5B94),
     brightness: Brightness.light,
@@ -262,11 +272,16 @@ ThemeData buildFfxivLightTheme() {
   return _buildThemeFromScheme(
     scheme: scheme,
     colors: FfxivCrosswordColors.light,
+    useBundledFont: useBundledFont,
   );
 }
 
 /// Builds the FFXIV dark theme (inspired by the in-game HUD).
-ThemeData buildFfxivDarkTheme() {
+///
+/// On Web (CanvasKit), [useBundledFont] defaults to `true` so the bundled
+/// subsetted [bundledCjkFontFamily] is used as the primary font family,
+/// avoiding remote Google Fonts fetches for both Latin and Simplified Chinese.
+ThemeData buildFfxivDarkTheme({bool useBundledFont = kIsWeb}) {
   final baseScheme = ColorScheme.fromSeed(
     seedColor: const Color(0xFF4B9CE2),
     brightness: Brightness.dark,
@@ -294,27 +309,36 @@ ThemeData buildFfxivDarkTheme() {
   return _buildThemeFromScheme(
     scheme: scheme,
     colors: FfxivCrosswordColors.dark,
+    useBundledFont: useBundledFont,
   );
 }
 
 ThemeData _buildThemeFromScheme({
   required ColorScheme scheme,
   required FfxivCrosswordColors colors,
+  required bool useBundledFont,
 }) {
+  final fallback = useBundledFont
+      ? <String>[
+          bundledCjkFontFamily,
+          ...cjkFontFallback.where((f) => f != bundledCjkFontFamily),
+        ]
+      : cjkFontFallback;
+
   final base = ThemeData(
     colorScheme: scheme,
     useMaterial3: true,
+    fontFamily: useBundledFont ? bundledCjkFontFamily : null,
+    fontFamilyFallback: fallback,
     scaffoldBackgroundColor: scheme.surface,
     extensions: <ThemeExtension<dynamic>>[colors],
   );
 
-  final textTheme = base.textTheme.apply(fontFamilyFallback: cjkFontFallback);
+  final textTheme = base.textTheme.apply(fontFamilyFallback: fallback);
 
   return base.copyWith(
     textTheme: textTheme,
-    primaryTextTheme: base.primaryTextTheme.apply(
-      fontFamilyFallback: cjkFontFallback,
-    ),
+    primaryTextTheme: base.primaryTextTheme.apply(fontFamilyFallback: fallback),
     appBarTheme: AppBarTheme(
       backgroundColor: scheme.surfaceContainerLow,
       foregroundColor: scheme.onSurface,
