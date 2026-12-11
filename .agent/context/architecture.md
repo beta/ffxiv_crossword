@@ -13,21 +13,28 @@ ffxiv_crossword/
 │   ├── workflows/            # Layer 3: Procedural engineering runbooks
 │   └── state/                # Layer 4: Operational roadmap and decision log
 ├── lib/
-│   └── main.dart             # App entry point (minimal empty window)
+│   ├── main.dart                     # App entry point (minimal empty window)
+│   └── domain/                       # Pure-Dart crossword domain engine (zero Flutter imports)
+│       ├── models.dart               # Core enums, grid/puzzle models, normalization, clue numbering
+│       ├── puzzle_validator.dart     # Schema and grid invariant verification
+│       ├── puzzle_generator.dart     # Deterministic seedable runtime crossword generator
+│       ├── game_session.dart         # Cell input state and submit-only answer evaluation
+│       └── json_codec.dart           # JSON codecs for lexicon.json and daily_puzzles.json
 ├── test/
-│   └── widget_test.dart      # Empty-window smoke test
-├── macos/ web/ windows/      # Target platform runners
-├── analysis_options.yaml     # Dart analyzer configuration
-└── pubspec.yaml              # Package manifest
+│   ├── widget_test.dart              # Empty-window smoke test
+│   └── domain/                       # Unit tests and fixtures for lib/domain/
+├── macos/ web/ windows/              # Target platform runners
+├── analysis_options.yaml             # Dart analyzer configuration
+└── pubspec.yaml                      # Package manifest
 ```
 
-## Guiding Code Boundaries (Planned)
+## Code Boundaries
 
-Do not pre-create empty directories. Introduce these boundaries under `lib/` only as corresponding code is written (per Occam's Razor):
+Do not pre-create empty directories. Introduce boundaries under `lib/` only as corresponding code is written (per Occam's Razor):
 
-- `lib/domain/` — Pure Dart models and rules (grid, cell, entry, puzzle validation, solver state). Zero Flutter UI imports.
-- `lib/data/` — Puzzle loading, serialization, and bundled FFXIV puzzle assets/definitions.
-- `lib/ui/` — Flutter screens, widgets, theming, and keyboard/pointer interaction handlers.
+- `lib/domain/` *(Implemented)* — Pure Dart models and rules (grid, entry, puzzle validation, deterministic generator, submit-only game session, JSON codecs). Zero Flutter UI imports.
+- `lib/data/` *(Planned)* — Asset loading and bundled FFXIV puzzle/lexicon data access.
+- `lib/ui/` *(Planned)* — Flutter screens, widgets, theming, and keyboard/pointer interaction handlers.
 
 ## `.agent/` Four-Layer Separation of Responsibilities
 

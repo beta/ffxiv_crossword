@@ -14,9 +14,10 @@
 
 Verified against `pubspec.yaml` and `.metadata`:
 
-- **Status:** Minimal clean scaffold (default Flutter demo UI removed; renders an empty window). No game features implemented yet.
+- **Status:** Pure-Dart crossword domain engine implemented under `lib/domain/` with unit tests under `test/domain/`. UI not implemented yet (`lib/main.dart` renders an empty window).
 - **Entry Point:** `lib/main.dart` (`FfxivCrosswordApp` rendering an empty `Scaffold`).
-- **Tests:** `test/widget_test.dart` (empty-window smoke test).
+- **Domain Engine:** `lib/domain/` (`models.dart`, `puzzle_validator.dart`, `puzzle_generator.dart`, `game_session.dart`, `json_codec.dart`).
+- **Tests:** `test/domain/` (domain unit tests) and `test/widget_test.dart` (empty-window smoke test).
 - **Configured Platforms:** `windows`, `macos`, `web`.
 - **Runtime Dependencies:** `flutter`, `material_ui: ^1.1.0`, `cupertino_icons: ^1.0.8`.
 - **Dev Dependencies:** `flutter_test`, `flutter_lints: ^6.0.0`.

@@ -1,5 +1,6 @@
 {
   "licenser.projectName": "FFXIV Crossword",
   "licenser.author": "Beta Kuang <beta.kuang@gmail.com>",
-  "licenser.license": "MIT"
+  "licenser.license": "MIT",
+  "licenser.disableAutoHeaderInsertion": true
 }
