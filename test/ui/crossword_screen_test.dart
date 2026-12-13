@@ -4,7 +4,9 @@ import 'package:ffxiv_crossword/domain/models.dart';
 import 'package:ffxiv_crossword/main.dart';
 import 'package:ffxiv_crossword/ui/clue_panel.dart';
 import 'package:ffxiv_crossword/ui/crossword_grid.dart';
+import 'package:ffxiv_crossword/ui/crossword_screen.dart';
 import 'package:ffxiv_crossword/ui/ui_labels.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -21,9 +23,11 @@ void main() {
     Future<bool> Function(Uri url)? onLaunchUrl,
     Size surfaceSize = const Size(1280, 800),
   }) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.windows;
     tester.view.physicalSize = surfaceSize;
     tester.view.devicePixelRatio = 1.0;
     addTearDown(() {
+      debugDefaultTargetPlatformOverride = null;
       tester.view.resetPhysicalSize();
       tester.view.resetDevicePixelRatio();
     });
@@ -34,6 +38,31 @@ void main() {
         dailyProgressRepository: dailyProgressRepository,
         puzzleLoader: puzzleLoader,
         onLaunchUrl: onLaunchUrl,
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> pumpMobileApp(
+    WidgetTester tester, {
+    required CrosswordPuzzle puzzle,
+    TargetPlatform platform = TargetPlatform.android,
+    DailyProgressRepository? dailyProgressRepository,
+    Size surfaceSize = const Size(390, 844),
+  }) async {
+    debugDefaultTargetPlatformOverride = platform;
+    tester.view.physicalSize = surfaceSize;
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() {
+      debugDefaultTargetPlatformOverride = null;
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+
+    await tester.pumpWidget(
+      FfxivCrosswordApp(
+        initialPuzzle: puzzle,
+        dailyProgressRepository: dailyProgressRepository,
       ),
     );
     await tester.pumpAndSettle();
@@ -1142,4 +1171,117 @@ void main() {
       );
     },
   );
+
+  test('isMobileTargetPlatform distinguishes mobile and desktop platforms', () {
+    expect(isMobileTargetPlatform(TargetPlatform.android), isTrue);
+    expect(isMobileTargetPlatform(TargetPlatform.iOS), isTrue);
+    expect(isMobileTargetPlatform(TargetPlatform.windows), isFalse);
+    expect(isMobileTargetPlatform(TargetPlatform.macOS), isFalse);
+    expect(isMobileTargetPlatform(TargetPlatform.linux), isFalse);
+  });
+
+  testWidgets(
+    'uses fixed-length input box below clue banner on mobile instead of direct grid input',
+    (tester) async {
+      final puzzle = buildValidTestPuzzle(mode: GameMode.raids);
+      await pumpMobileApp(tester, puzzle: puzzle, platform: TargetPlatform.iOS);
+
+      final firstAcross = puzzle.acrossEntries.first;
+      final firstDown = puzzle.downEntries.first;
+
+      // Mobile disables the hidden direct grid TextField and starts with the
+      // mobile input bar hidden until a cell is tapped.
+      expect(find.byKey(crosswordTextInputKey), findsNothing);
+      expect(find.byKey(mobileEntryInputBarKey), findsNothing);
+
+      // Tapping a playable cell reveals the fixed-length text box directly
+      // below the active clue banner.
+      await tester.tap(
+        find.byKey(crosswordCellKey(firstAcross.row, firstAcross.col)),
+      );
+      await tester.pumpAndSettle();
+
+      // (0, 0) was already selected in Across, so tapping it toggles to Down;
+      // tap once more to switch back to Across.
+      await tester.tap(
+        find.byKey(crosswordCellKey(firstAcross.row, firstAcross.col)),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(mobileEntryInputBarKey), findsOneWidget);
+      final bannerRect = tester.getRect(
+        find.byKey(const Key('active_clue_banner')),
+      );
+      final inputBarRect = tester.getRect(find.byKey(mobileEntryInputBarKey));
+      expect(inputBarRect.top, greaterThanOrEqualTo(bannerRect.bottom - 1.0));
+
+      final textField = tester.widget<TextField>(
+        find.byKey(mobileEntryTextInputKey),
+      );
+      expect(textField.maxLength, firstAcross.length);
+      expect(
+        textField.maxLengthEnforcement,
+        MaxLengthEnforcement.truncateAfterCompositionEnds,
+      );
+
+      // Enter text into the fixed-length text box and apply to the grid.
+      await tester.enterText(
+        find.byKey(mobileEntryTextInputKey),
+        firstAcross.answer,
+      );
+      await tester.pump();
+      await tester.tap(find.byKey(mobileEntryApplyButtonKey));
+      await tester.pumpAndSettle();
+
+      // Input bar closes and all characters appear in their respective cells.
+      expect(find.byKey(mobileEntryInputBarKey), findsNothing);
+      for (var i = 0; i < firstAcross.length; i++) {
+        final cell = firstAcross.cellAt(i);
+        expect(
+          find.descendant(
+            of: find.byKey(crosswordCellKey(cell.row, cell.col)),
+            matching: find.text(firstAcross.characters[i]),
+          ),
+          findsOneWidget,
+        );
+      }
+
+      // Tapping another cell in the same entry opens the input bar pre-filled
+      // with the existing characters; toggling direction updates maxLength.
+      await tester.tap(
+        find.byKey(crosswordCellKey(firstAcross.row, firstAcross.col)),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(mobileEntryInputBarKey), findsOneWidget);
+      final prefilledField = tester.widget<TextField>(
+        find.byKey(mobileEntryTextInputKey),
+      );
+      expect(prefilledField.controller?.text, firstAcross.answer);
+
+      // Toggle direction to Down via banner button -> updates maxLength to Down entry.
+      await tester.tap(find.byKey(const Key('toggle_direction_button')));
+      await tester.pumpAndSettle();
+      final downField = tester.widget<TextField>(
+        find.byKey(mobileEntryTextInputKey),
+      );
+      expect(downField.maxLength, firstDown.length);
+
+      // Close button hides the input bar without modifying cells.
+      await tester.tap(find.byKey(mobileEntryCloseButtonKey));
+      await tester.pumpAndSettle();
+      expect(find.byKey(mobileEntryInputBarKey), findsNothing);
+    },
+  );
+
+  testWidgets('desktop platform keeps direct grid input and hides mobile bar', (
+    tester,
+  ) async {
+    final puzzle = buildValidTestPuzzle(mode: GameMode.raids);
+    await pumpDesktopApp(tester, puzzle: puzzle);
+
+    expect(find.byKey(crosswordTextInputKey), findsOneWidget);
+    await tester.tap(find.byKey(crosswordCellKey(0, 0)));
+    await tester.pumpAndSettle();
+    expect(find.byKey(mobileEntryInputBarKey), findsNothing);
+  });
 }

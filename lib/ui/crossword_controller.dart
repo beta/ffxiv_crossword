@@ -209,6 +209,53 @@ class CrosswordController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Returns the contiguous filled prefix of [entry] starting at index 0.
+  ///
+  /// Stops at the first empty cell so a linear text box stays aligned with the
+  /// entry's leading cells when crossing words have pre-filled later cells.
+  String entryInputPrefix(PlacedEntry entry) {
+    final buffer = StringBuffer();
+    for (final cell in entry.cells) {
+      final value = _session.inputAt(cell);
+      if (value == null || value.isEmpty) break;
+      buffer.write(value);
+    }
+    return buffer.toString();
+  }
+
+  /// Replaces the inputs of [activeEntry] with [rawText] (normalized and
+  /// truncated to the entry's fixed length), clearing any remaining cells.
+  void setActiveEntryText(String rawText) {
+    if (_isLocked) return;
+    final entry = activeEntry;
+    if (entry == null) return;
+
+    _composingText = '';
+    _activeDirection = entry.direction;
+
+    final normalized = normalizeAnswer(rawText);
+    final chars = splitUnicodeChars(normalized);
+
+    for (var i = 0; i < entry.length; i++) {
+      final cell = entry.cellAt(i);
+      if (i < chars.length) {
+        _session.setInput(cell, _formatCellChar(chars[i]));
+      } else {
+        _session.clearCell(cell);
+      }
+    }
+
+    if (chars.isEmpty) {
+      _selectedCell = entry.start;
+    } else if (chars.length >= entry.length) {
+      _selectedCell = entry.end;
+    } else {
+      _selectedCell = entry.cellAt(chars.length);
+    }
+
+    notifyListeners();
+  }
+
   /// Handles Backspace: clears [selectedCell] if filled; otherwise steps back
   /// one cell within [activeEntry] and clears that previous cell.
   void handleBackspace() {
