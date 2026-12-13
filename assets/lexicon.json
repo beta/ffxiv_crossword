@@ -2790,8 +2790,8 @@
     },
     {
       "id": "duty_001",
-      "answer": "沙斯塔夏溶洞",
-      "clue": "重生之境首个4人迷宫，位于西拉诺西亚的海盗巢穴",
+      "answer": "天然要害沙斯塔夏溶洞",
+      "clue": "重生之境首个 4 人迷宫，位于西拉诺西亚的海盗巢穴",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -2801,8 +2801,8 @@
     },
     {
       "id": "duty_002",
-      "answer": "塔姆塔拉墓园",
-      "clue": "黑衣森林中央林区的4人地下灵殿迷宫",
+      "answer": "地下灵殿塔姆塔拉墓园",
+      "clue": "黑衣森林中央林区的 16 级 4 人地下灵殿迷宫",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -2812,8 +2812,8 @@
     },
     {
       "id": "duty_003",
-      "answer": "铜铃铜山",
-      "clue": "西萨纳兰发生巨人暴动的封锁坑道4人迷宫",
+      "answer": "封锁坑道铜铃铜山",
+      "clue": "西萨纳兰发生巨人暴动的 17 级封锁坑道 4 人迷宫",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -2823,8 +2823,8 @@
     },
     {
       "id": "duty_004",
-      "answer": "日影地修炼所",
-      "clue": "东萨纳兰训练角斗士的魔兽领域4人迷宫",
+      "answer": "魔兽领域日影地修炼所",
+      "clue": "东萨纳兰训练角斗士的 20 级魔兽领域 4 人迷宫",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -2834,8 +2834,8 @@
     },
     {
       "id": "duty_005",
-      "answer": "托托拉克千狱",
-      "clue": "黑衣森林南部林区布满蛛网与毒液的监狱废墟迷宫",
+      "answer": "监狱废墟托托拉克千狱",
+      "clue": "黑衣森林南部林区布满蛛网与毒液的 24 级废墟迷宫",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -2845,8 +2845,8 @@
     },
     {
       "id": "duty_006",
-      "answer": "静语庄园",
-      "clue": "黑衣森林中央林区闹鬼的名门府邸4人迷宫",
+      "answer": "名门府邸静语庄园",
+      "clue": "黑衣森林中央林区闹鬼的 28 级 4 人迷宫",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -2856,8 +2856,8 @@
     },
     {
       "id": "duty_007",
-      "answer": "喀恩埋没圣堂",
-      "clue": "南萨纳兰以天平谜题著称的古代遗迹4人迷宫",
+      "answer": "古代遗迹喀恩埋没圣堂",
+      "clue": "南萨纳兰以天平谜题著称的 35 级 4 人迷宫",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -2867,8 +2867,8 @@
     },
     {
       "id": "duty_008",
-      "answer": "樵鸣洞",
-      "clue": "南萨纳兰流沙与奇美拉盘踞的4人迷宫",
+      "answer": "流沙迷宫樵鸣洞",
+      "clue": "南萨纳兰流沙与奇美拉盘踞的 38 级 4 人迷宫",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -2878,8 +2878,8 @@
     },
     {
       "id": "duty_009",
-      "answer": "石卫塔",
-      "clue": "库尔札斯中央高地抵御龙族的对龙城塞4人迷宫",
+      "answer": "对龙城塞石卫塔",
+      "clue": "发生在库尔札斯中央高地抵御龙族的城塞中的 41 级迷宫",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -2889,8 +2889,8 @@
     },
     {
       "id": "duty_010",
-      "answer": "泽梅尔要塞",
-      "clue": "库尔札斯中央高地需借助水晶避开魔眼的4人迷宫",
+      "answer": "山中战线泽梅尔要塞",
+      "clue": "库尔札斯中央高地的 44 级迷宫，曾经需要借助水晶纱帐减伤和踩魔导终端",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -2901,8 +2901,8 @@
     },
     {
       "id": "duty_011",
-      "answer": "黄金谷",
-      "clue": "库尔札斯中央高地布满致命毒潭的毒雾洞窟4人迷宫",
+      "answer": "毒雾洞窟黄金谷",
+      "clue": "库尔札斯中央高地布满致命毒潭的 47 级迷宫",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -2912,8 +2912,8 @@
     },
     {
       "id": "duty_012",
-      "answer": "放浪神古神殿",
-      "clue": "拉诺西亚高地栖息着巨型冬贝利的神灵圣域4人迷宫",
+      "answer": "神灵圣域放浪神古神殿",
+      "clue": "拉诺西亚高地栖息着巨型冬贝利的 50 级迷宫",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -2923,8 +2923,8 @@
     },
     {
       "id": "duty_013",
-      "answer": "帝国南方堡",
-      "clue": "北萨纳兰重生之境终章的帝国神兵要塞主线迷宫",
+      "answer": "神兵要塞帝国南方堡",
+      "clue": "重生之境终章的主线迷宫，与莉维亚展开战斗",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -2935,8 +2935,8 @@
     },
     {
       "id": "duty_014",
-      "answer": "天幕魔导城",
-      "clue": "重生之境主线最终决战的帝国要塞迷宫",
+      "answer": "最终决战天幕魔导城",
+      "clue": "重生之境终章的主线迷宫，被玩家称为动画城",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -2947,8 +2947,8 @@
     },
     {
       "id": "duty_015",
-      "answer": "无限城古堡",
-      "clue": "黑衣森林南部林区邪教驻地的古代城邦迷宫",
+      "answer": "邪教驻地无限城古堡",
+      "clue": "黑衣森林南部林区驻扎着邪教徒的古代城邦迷宫，随 2.0 版本上线",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -2958,8 +2958,8 @@
     },
     {
       "id": "duty_016",
-      "answer": "天狼星灯塔",
-      "clue": "西拉诺西亚海面上被妖异占据的领航明灯4人迷宫",
+      "answer": "领航明灯天狼星灯塔",
+      "clue": "西拉诺西亚海面上被妖异占据的 50 级灯塔迷宫",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -2969,8 +2969,8 @@
     },
     {
       "id": "duty_017",
-      "answer": "破舰岛",
-      "clue": "拉诺西亚海域传说埋藏海盗财宝的4人迷宫",
+      "answer": "财宝传说破舰岛",
+      "clue": "拉诺西亚海域传说埋藏海盗财宝的迷宫，道中遍布着捕兽夹",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -2980,8 +2980,8 @@
     },
     {
       "id": "duty_018",
-      "answer": "披雪大冰壁",
-      "clue": "库尔札斯中央高地寒冰洞窟中的凛冽洞天4人迷宫",
+      "answer": "凛冽洞天披雪大冰壁",
+      "clue": "库尔札斯中央高地寒冰洞窟中的迷宫，与芬里尔交战",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -2991,8 +2991,8 @@
     },
     {
       "id": "duty_019",
-      "answer": "密约之塔",
-      "clue": "摩杜纳银泪湖畔缠绕着幻龙残骸的帝国战舰遗迹迷宫",
+      "answer": "幻龙残骸密约之塔",
+      "clue": "摩杜纳银泪湖畔缠绕着巨龙残骸的帝国战舰遗迹迷宫",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3004,8 +3004,8 @@
     },
     {
       "id": "duty_020",
-      "answer": "暮卫塔",
-      "clue": "库尔札斯西部高地的冰雪废堡4人迷宫",
+      "answer": "冰雪废堡暮卫塔",
+      "clue": "发生在库尔札斯西部高地某一城塞的迷宫，3.0 版本的首个 4 人迷宫",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3015,8 +3015,8 @@
     },
     {
       "id": "duty_021",
-      "answer": "索姆阿尔灵峰",
-      "clue": "龙堡参天高地通往云海的天山绝顶4人迷宫",
+      "answer": "天山绝顶索姆阿尔灵峰",
+      "clue": "从龙堡参天高地沿着灵峰前往云海的迷宫",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3026,8 +3026,8 @@
     },
     {
       "id": "duty_022",
-      "answer": "龙巢神殿",
-      "clue": "翻云雾海邪龙王座所在的苍穹篇4人迷宫",
+      "answer": "邪龙王座龙巢神殿",
+      "clue": "在翻云雾海讨伐尼德霍格的 4 人迷宫",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -3038,8 +3038,8 @@
     },
     {
       "id": "duty_023",
-      "answer": "伊修加德教皇厅",
-      "clue": "苍穹篇中直捣圣教中枢、见证悲痛别离的4人迷宫",
+      "answer": "圣教中枢伊修加德教皇厅",
+      "clue": "3.0 版本中直捣教会中枢、见证悲痛别离的 4 人迷宫",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -3050,8 +3050,8 @@
     },
     {
       "id": "duty_024",
-      "answer": "迦巴勒幻想图书馆",
-      "clue": "龙堡内陆低地藏有萨雷安珍贵典籍的4人迷宫",
+      "answer": "学识宝库迦巴勒幻想图书馆",
+      "clue": "龙堡内陆低地藏有萨雷安珍贵典籍的 59 级迷宫",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3062,8 +3062,8 @@
     },
     {
       "id": "duty_025",
-      "answer": "魔科学研究所",
-      "clue": "魔大陆阿济兹拉中血战苍穹的亚拉戈研究设施迷宫",
+      "answer": "血战苍穹魔科学研究所",
+      "clue": "魔大陆阿济兹拉中与帝国军和无影血战的亚拉戈研究设施迷宫",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -3074,8 +3074,8 @@
     },
     {
       "id": "duty_026",
-      "answer": "颠倒塔",
-      "clue": "龙堡内陆低地倒悬于星海空间的萨雷安设施迷宫",
+      "answer": "星海空间颠倒塔",
+      "clue": "龙堡内陆低地倒悬于星海的萨雷安设施迷宫",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3086,8 +3086,8 @@
     },
     {
       "id": "duty_027",
-      "answer": "巴埃萨长城",
-      "clue": "分隔黑衣森林与基拉巴尼亚的帝国铁壁4人迷宫",
+      "answer": "坚牢铁壁巴埃萨长城",
+      "clue": "分隔黑衣森林与基拉巴尼亚的帝国铁壁 4 人迷宫",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3098,8 +3098,8 @@
     },
     {
       "id": "duty_028",
-      "answer": "妖歌海",
-      "clue": "前往远东途中遭遇迷雾与塞壬的漂流海域4人迷宫",
+      "answer": "漂流海域妖歌海",
+      "clue": "前往远东途中的海域上遭遇迷雾与塞壬的 4 人迷宫",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -3109,8 +3109,8 @@
     },
     {
       "id": "duty_029",
-      "answer": "紫水宫",
-      "clue": "红玉海海底美轮美奂的玉藻御前领地4人迷宫",
+      "answer": "海底宫殿紫水宫",
+      "clue": "发生在红玉海海底美轮美奂宫殿中的 4 人迷宫",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -3120,8 +3120,8 @@
     },
     {
       "id": "duty_030",
-      "answer": "巴儿达木霸道",
-      "clue": "太阳神草原上考验战士勇气的试炼行路4人迷宫",
+      "answer": "试炼行路巴儿达木霸道",
+      "clue": "太阳神草原上考验战士勇气的迷宫",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3131,8 +3131,8 @@
     },
     {
       "id": "duty_031",
-      "answer": "多玛王城",
-      "clue": "红莲篇中解放多玛、攻入帝国据点的4人主线迷宫",
+      "answer": "解放决战多玛王城",
+      "clue": "红莲篇中解放多玛、攻入帝国据点的 4 人迷宫",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -3143,8 +3143,8 @@
     },
     {
       "id": "duty_032",
-      "answer": "帝国白山堡",
-      "clue": "基拉巴尼亚山区架设巨型魔导炮的帝国要塞迷宫",
+      "answer": "巨炮要塞帝国白山堡",
+      "clue": "基拉巴尼亚山区架设大口径加农炮的帝国要塞迷宫",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3155,8 +3155,8 @@
     },
     {
       "id": "duty_033",
-      "answer": "黄金阁",
-      "clue": "黄金港内恶党盘踞的浮华孤城可选4人迷宫",
+      "answer": "恶党孤城黄金阁",
+      "clue": "黄金港内讨伐攘夷派盘踞的黄金阁的支线迷宫",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3166,8 +3166,8 @@
     },
     {
       "id": "duty_034",
-      "answer": "基姆利特暗区",
-      "clue": "红莲篇终章帝国与同盟军对峙的国境防线迷宫",
+      "answer": "国境防线基姆利特暗区",
+      "clue": "红莲篇终章帝国与同盟军在边境对峙的迷宫",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3178,8 +3178,8 @@
     },
     {
       "id": "duty_035",
-      "answer": "水滩村",
-      "clue": "5.0暗影之逆焰首个主线4人迷宫，位于雷克兰德",
+      "answer": "遇袭集落水滩村",
+      "clue": "5.0 版本位于雷克兰德的首个主线 4 人迷宫，遭遇了成为食罪灵的泰丝琳",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -3189,8 +3189,8 @@
     },
     {
       "id": "duty_036",
-      "answer": "多恩美格禁园",
-      "clue": "伊尔美格中设下独木桥机关的水妖幻园4人迷宫",
+      "answer": "水妖幻园多恩美格禁园",
+      "clue": "伊尔美格中设下独木桥机关的 4 人迷宫",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -3201,8 +3201,8 @@
     },
     {
       "id": "duty_037",
-      "answer": "奇坦那神影洞",
-      "clue": "拉凯提卡大森林中的古代隆卡文明遗迹4人迷宫",
+      "answer": "文明古迹奇坦那神影洞",
+      "clue": "拉凯提卡大森林中充满古代隆卡文明的迷宫",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3213,8 +3213,8 @@
     },
     {
       "id": "duty_038",
-      "answer": "马利卡大井",
-      "clue": "安穆艾兰沙漠深处的巨大竖井避暑离宫迷宫",
+      "answer": "避暑离宫马利卡大井",
+      "clue": "安穆艾兰沙漠深处的巨大竖井迷宫",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3224,8 +3224,8 @@
     },
     {
       "id": "duty_039",
-      "answer": "格鲁格火山",
-      "clue": "珂露西亚岛上由无瑕灵君构筑的伪造天界4人迷宫",
+      "answer": "伪造天界格鲁格火山",
+      "clue": "珂露西亚岛上由无瑕灵君将火山升空构筑的 4 人迷宫",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -3236,8 +3236,8 @@
     },
     {
       "id": "duty_040",
-      "answer": "亚马乌罗提",
-      "clue": "黑风海底重现古代世界末日景象的暗影篇4人迷宫",
+      "answer": "末日暗影亚马乌罗提",
+      "clue": "黑风海底重现古代世界末日景象的 4 人迷宫",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -3249,8 +3249,8 @@
     },
     {
       "id": "duty_041",
-      "answer": "宇宙宫",
-      "clue": "伊尔美格中由仙子族构筑的华丽魔法宫殿迷宫",
+      "answer": "魔法宫殿宇宙宫",
+      "clue": "伊尔美格中隐居着恩莫族隐者的华丽宫殿迷宫",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3261,8 +3261,8 @@
     },
     {
       "id": "duty_042",
-      "answer": "佐特塔",
-      "clue": "萨维奈岛上由终末使徒竖起的异形楼阁4人迷宫",
+      "answer": "异形楼阁佐特塔",
+      "clue": "萨维奈岛上由终末使徒构筑的末日之塔迷宫",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -3273,8 +3273,8 @@
     },
     {
       "id": "duty_043",
-      "answer": "巴别塔",
-      "clue": "加雷马帝国本土直插云霄的魔导神门4人迷宫",
+      "answer": "魔导神门巴别塔",
+      "clue": "从加雷马帝国本土直插云霄的魔导之塔 4人迷宫",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -3285,8 +3285,8 @@
     },
     {
       "id": "duty_044",
-      "answer": "万相森国",
-      "clue": "萨维奈岛遭受末日侵蚀的悲惨树海4人迷宫",
+      "answer": "末日树海万相森国",
+      "clue": "萨维奈岛遭受末日侵蚀的树海 4 人迷宫",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3297,8 +3297,8 @@
     },
     {
       "id": "duty_045",
-      "answer": "极北造物院",
-      "clue": "厄尔庇斯中赫尔墨斯主持的生物创造环境4人迷宫",
+      "answer": "创造环境极北造物院",
+      "clue": "厄尔庇斯中赫尔墨斯主持的生物创造环境 4 人迷宫",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -3308,8 +3308,8 @@
     },
     {
       "id": "duty_046",
-      "answer": "寻因星晶镜",
-      "clue": "贯穿星球深处星海的晓月篇主线4人迷宫",
+      "answer": "星海深幽寻因星晶镜",
+      "clue": "为了见到海德林而贯穿星球深处的晓月篇 4 人迷宫",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3319,8 +3319,8 @@
     },
     {
       "id": "duty_047",
-      "answer": "末世终迹",
-      "clue": "晓月之终途主线最终4人迷宫，见证多个文明的毁灭",
+      "answer": "最终幻想末世终迹",
+      "clue": "6.0 主线终章见证多个文明毁灭景象的 4 人迷宫",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -3331,8 +3331,8 @@
     },
     {
       "id": "duty_048",
-      "answer": "生息河岸",
-      "clue": "7.0金曦之遗辉首个主线4人迷宫，漂流穿越丛林",
+      "answer": "丛林竞流生息河岸",
+      "clue": "乘坐海牛之船漂流穿越丛林的 7.0 版本首个 4 人迷宫",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -3342,8 +3342,8 @@
     },
     {
       "id": "duty_049",
-      "answer": "沃刻佐莫山",
-      "clue": "图拉尔大陆通天绝壁上的试炼山峰4人迷宫",
+      "answer": "通天绝壁沃刻佐莫山",
+      "clue": "在奥阔帕恰山绝壁上接受巨人试炼的 4 人迷宫",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3353,8 +3353,8 @@
     },
     {
       "id": "duty_050",
-      "answer": "深空天坑",
-      "clue": "图拉尔大陆通往黄金乡传说的神圣禁地4人迷宫",
+      "answer": "神圣禁地深空天坑",
+      "clue": "亚克特尔树海深处通往黄金乡传说的 4 人迷宫",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3364,8 +3364,8 @@
     },
     {
       "id": "duty_051",
-      "answer": "亚历山德里亚",
-      "clue": "7.0终章中重现故国记忆的忆中金曦4人迷宫",
+      "answer": "忆中金曦亚历山德里亚",
+      "clue": "7.0 终章中根据斯菲因的故国记忆重现的 4 人迷宫",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -3376,8 +3376,8 @@
     },
     {
       "id": "duty_052",
-      "answer": "古代人迷宫",
-      "clue": "水晶塔24人团队任务第一部，探索塔底遗迹",
+      "answer": "水晶塔古代人迷宫",
+      "clue": "2.0 版本 24 人团队任务第一部，探索塔底遗迹",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -3388,8 +3388,8 @@
     },
     {
       "id": "duty_053",
-      "answer": "希尔科斯塔",
-      "clue": "水晶塔24人团队任务第二部，攀登亚拉戈巨塔",
+      "answer": "水晶塔希尔科斯塔",
+      "clue": "2.0 版本 24 人团队任务第二部，攀登亚拉戈巨塔",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -3400,8 +3400,8 @@
     },
     {
       "id": "duty_054",
-      "answer": "暗之世界",
-      "clue": "水晶塔24人团队任务终章，直面暗黑之云",
+      "answer": "水晶塔暗之世界",
+      "clue": "2.0 版本 24 人团队任务终章，直面暗黑之云",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -3414,7 +3414,7 @@
     {
       "id": "duty_055",
       "answer": "巴哈姆特大迷宫",
-      "clue": "2.0版本8人高难大型任务系列，含邂逅、入侵与真源之章",
+      "clue": "2.0 版本 8 人高难大型任务系列，包含邂逅、入侵与真源之章",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -3427,7 +3427,7 @@
     {
       "id": "duty_056",
       "answer": "魔航船虚无方舟",
-      "clue": "3.0玛哈之影24人团队任务第一部，探索幽灵飞船",
+      "clue": "3.0 玛哈之影 24 人团队任务第一部，探索幽灵飞船",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3438,7 +3438,7 @@
     {
       "id": "duty_057",
       "answer": "禁忌城邦玛哈",
-      "clue": "3.0玛哈之影24人团队任务第二部，深入古代黑魔法都市",
+      "clue": "3.0 玛哈之影 24 人团队任务第二部，深入古代黑魔法都市",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3449,7 +3449,7 @@
     {
       "id": "duty_058",
       "answer": "影之国",
-      "clue": "3.0玛哈之影24人团队任务终章，对决妖异女王斯卡哈",
+      "clue": "3.0 玛哈之影 24 人团队任务终章，对决妖异女王斯卡哈",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3461,7 +3461,7 @@
     {
       "id": "duty_059",
       "answer": "亚历山大机神城",
-      "clue": "3.0版本8人大型任务系列，含启动、律动与天动之章",
+      "clue": "3.0 版本 8 人大型任务系列，含启动、律动与天动之章",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -3474,7 +3474,7 @@
     {
       "id": "duty_060",
       "answer": "失落之都拉巴纳斯塔",
-      "clue": "4.0重返伊瓦利斯24人团队任务第一部",
+      "clue": "4.0 重返伊瓦利斯 24 人团队任务第一部，探访传说中的王国故土",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3485,8 +3485,8 @@
     },
     {
       "id": "duty_061",
-      "answer": "黎铎拉纳大灯塔",
-      "clue": "4.0重返伊瓦利斯24人团队任务第二部，以算术机制闻名",
+      "answer": "封闭圣塔黎铎拉纳大灯塔",
+      "clue": "4.0 重返伊瓦利斯 24 人团队任务第二部，以算术机制闻名",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3496,8 +3496,8 @@
     },
     {
       "id": "duty_062",
-      "answer": "瓯博讷修道院",
-      "clue": "4.0重返伊瓦利斯24人团队任务终章，直面雷神西德",
+      "answer": "乐欲之所瓯博讷修道院",
+      "clue": "4.0 重返伊瓦利斯 24 人团队任务终章，直面圣天使阿尔蒂玛",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3508,7 +3508,7 @@
     {
       "id": "duty_063",
       "answer": "欧米茄时空狭缝",
-      "clue": "4.0版本8人大型任务系列，含德尔塔、西格玛与阿尔法幻境",
+      "clue": "4.0 版本 8 人大型任务系列，含德尔塔、西格玛与阿尔法幻境",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -3519,7 +3519,7 @@
     {
       "id": "duty_064",
       "answer": "复制工厂废墟",
-      "clue": "5.0尼尔联动24人团队任务第一部",
+      "clue": "5.0 尼尔联动 24 人团队任务第一部",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3531,7 +3531,7 @@
     {
       "id": "duty_065",
       "answer": "人偶军事基地",
-      "clue": "5.0尼尔联动24人团队任务第二部",
+      "clue": "5.0 尼尔联动 24 人团队任务第二部",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3543,7 +3543,7 @@
     {
       "id": "duty_066",
       "answer": "希望之炮台塔",
-      "clue": "5.0尼尔联动24人团队任务终章",
+      "clue": "5.0 尼尔联动 24 人团队任务终章",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3555,7 +3555,7 @@
     {
       "id": "duty_067",
       "answer": "伊甸希望乐园",
-      "clue": "5.0版本8人大型任务系列，含觉醒、共鸣与再生之章",
+      "clue": "5.0 版本 8 人大型任务系列，含觉醒、共鸣与再生之章",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -3567,7 +3567,7 @@
     {
       "id": "duty_068",
       "answer": "灿烂神域阿格莱亚",
-      "clue": "6.0艾欧泽亚神话24人团队任务第一部，挑战四位守护神",
+      "clue": "6.0 艾欧泽亚神话 24 人团队任务第一部",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3579,7 +3579,7 @@
     {
       "id": "duty_069",
       "answer": "喜悦神域欧芙洛绪涅",
-      "clue": "6.0艾欧泽亚神话24人团队任务第二部",
+      "clue": "6.0 艾欧泽亚神话 24 人团队任务第二部",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3591,7 +3591,7 @@
     {
       "id": "duty_070",
       "answer": "荣华神域塔利亚",
-      "clue": "6.0艾欧泽亚神话24人团队任务终章",
+      "clue": "6.0 艾欧泽亚神话 24 人团队任务终章",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3603,7 +3603,7 @@
     {
       "id": "duty_071",
       "answer": "万魔殿",
-      "clue": "6.0版本8人大型任务系列，含边境、炼净与荒天之狱",
+      "clue": "6.0 版本 8 人大型任务系列，含边境、炼净与荒天之狱",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -3615,7 +3615,7 @@
     {
       "id": "duty_072",
       "answer": "阿卡狄亚登天斗技场",
-      "clue": "7.0版本8人大型任务系列，含轻量、中量与重量级赛事",
+      "clue": "7.0 版本 8 人大型任务系列，含轻量、中量与重量级赛事",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3627,7 +3627,7 @@
     {
       "id": "duty_073",
       "answer": "巴哈姆特绝境战",
-      "clue": "4.11实装的首个8人超高难度绝境战",
+      "clue": "4.11 实装的首个绝境战，重演第七灵灾的景象",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3639,7 +3639,7 @@
     {
       "id": "duty_074",
       "answer": "究极神兵绝境战",
-      "clue": "4.31实装的以三蛮神与帝国兵器为主题的绝境战",
+      "clue": "4.31 实装的以三蛮神与帝国兵器为主题的绝境战",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3651,7 +3651,7 @@
     {
       "id": "duty_075",
       "answer": "亚历山大绝境战",
-      "clue": "5.11实装的以机神城与完美机神为主题的绝境战",
+      "clue": "5.11 实装的以时间与机神为主题的绝境战",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3663,7 +3663,7 @@
     {
       "id": "duty_076",
       "answer": "幻想龙诗绝境战",
-      "clue": "6.11实装的以伊修加德千年战争为主题的绝境战",
+      "clue": "6.11 实装的以伊修加德千年战争为主题的绝境战",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3675,7 +3675,7 @@
     {
       "id": "duty_077",
       "answer": "欧米茄绝境验证战",
-      "clue": "6.31实装的以星际兵器验证为主题的绝境战",
+      "clue": "6.31 实装的以星际兵器验证为主题的绝境战",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3686,7 +3686,7 @@
     {
       "id": "duty_078",
       "answer": "光暗未来绝境战",
-      "clue": "7.11实装的以伊甸篇琳与盖娅为主角的绝境战",
+      "clue": "7.11 实装的以伊甸篇琳与盖娅为主角的绝境战",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3697,7 +3697,7 @@
     {
       "id": "duty_079",
       "answer": "暗黑之云诛灭战",
-      "clue": "7.15实装的首个24人高难度讨伐任务",
+      "clue": "7.15 实装的首个 24 人高难度讨伐任务",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3709,7 +3709,7 @@
     {
       "id": "duty_080",
       "answer": "死者宫殿",
-      "clue": "3.35实装于黑衣森林南部林区的首个深层迷宫",
+      "clue": "3.35 实装于黑衣森林南部林区的首个深层迷宫",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -3720,7 +3720,7 @@
     {
       "id": "duty_081",
       "answer": "天之御柱",
-      "clue": "4.35实装于红玉海的百层高塔深层迷宫",
+      "clue": "4.35 实装于红玉海的百层高塔深层迷宫",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -3731,7 +3731,7 @@
     {
       "id": "duty_082",
       "answer": "正统优雷卡",
-      "clue": "6.35实装于摩杜纳的古代亚拉戈主题深层迷宫",
+      "clue": "6.35 实装于摩杜纳的古代亚拉戈主题深层迷宫",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3743,7 +3743,7 @@
     {
       "id": "duty_083",
       "answer": "朝圣交错路",
-      "clue": "7.35实装的91级起进入的新深层迷宫",
+      "clue": "7.35 实装与伊尔美格的新深层迷宫",
       "category": "duties_pvp",
       "difficulty": "hard",
       "tags": [
@@ -3754,7 +3754,7 @@
     {
       "id": "duty_084",
       "answer": "禁地优雷卡",
-      "clue": "4.x版本包含常风、恒冰、涌火与丰水之地的探索区域",
+      "clue": "4.x 版本包含常风、恒冰、涌火与丰水之地的探索区域",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3765,7 +3765,7 @@
     {
       "id": "duty_085",
       "answer": "南方博兹雅战线",
-      "clue": "5.x版本天佑女王系列的大型战场探索副本",
+      "clue": "5.x 版本天佑女王系列的大型战场探索副本",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3776,7 +3776,7 @@
     {
       "id": "duty_086",
       "answer": "女王古殿",
-      "clue": "5.x版本天佑女王系列中对决斗神的大型团队副本",
+      "clue": "5.x 版本天佑女王系列中对决斗神的大型团队副本",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3787,7 +3787,7 @@
     {
       "id": "duty_087",
       "answer": "扎杜诺尔高原",
-      "clue": "5.55实装的博兹雅义军反攻帝国的探索高原",
+      "clue": "5.55 实装的博兹雅义军反攻帝国的高原探索副本",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3798,7 +3798,7 @@
     {
       "id": "duty_088",
       "answer": "希拉狄哈水道",
-      "clue": "6.25实装的首个多变与异闻迷宫，探索乌尔达哈地下遗迹",
+      "clue": "6.25 实装的首个多变与异闻迷宫，探索乌尔达哈地下遗迹",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3809,7 +3809,7 @@
     {
       "id": "duty_089",
       "answer": "六根山",
-      "clue": "6.45实装的东方妖怪主题多变与异闻迷宫",
+      "clue": "6.45 实装的东方妖怪主题多变与异闻迷宫",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3820,7 +3820,7 @@
     {
       "id": "duty_090",
       "answer": "阿罗阿罗岛",
-      "clue": "6.51实装的南洋神秘岛屿主题多变与异闻迷宫",
+      "clue": "6.51 实装的南洋神秘岛屿主题多变与异闻迷宫",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3831,7 +3831,7 @@
     {
       "id": "duty_091",
       "answer": "水晶冲突",
-      "clue": "6.1实装的5对5护送战术水晶的快节奏PvP模式",
+      "clue": "5 对 5 护送战术水晶的快节奏 PvP 模式",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -3842,7 +3842,7 @@
     {
       "id": "duty_092",
       "answer": "纷争前线",
-      "clue": "三方各24人、最多72人参与的大规模法外战区PvP模式",
+      "clue": "三方各 24 人、最多 72 人参与的大规模法外战区 PvP 模式",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -3853,7 +3853,7 @@
     {
       "id": "duty_093",
       "answer": "烈羽争锋",
-      "clue": "最多48人参与、可驾驶机甲攻破防御塔与核心的PvP模式",
+      "clue": "最多 48 人参与、可驾驶机甲攻破防御塔与核心的 PvP 模式",
       "category": "duties_pvp",
       "difficulty": "easy",
       "tags": [
@@ -3864,7 +3864,7 @@
     {
       "id": "duty_094",
       "answer": "角力学校",
-      "clue": "水晶冲突的标准竞技场风格对战地图",
+      "clue": "水晶冲突的北洋竞技场风格对战地图",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3919,7 +3919,7 @@
     {
       "id": "duty_099",
       "answer": "周边遗迹群",
-      "clue": "纷争前线2400分制阵地战地图，需破坏无人机与占点",
+      "clue": "纷争前线阵地战地图，需要破坏无人机与占点",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3930,7 +3930,7 @@
     {
       "id": "duty_100",
       "answer": "尘封秘岩",
-      "clue": "纷争前线700分制争夺战地图，争夺亚拉戈石文",
+      "clue": "纷争前线中争夺亚拉戈石文的争夺战地图",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3941,7 +3941,7 @@
     {
       "id": "duty_101",
       "answer": "荣誉野",
-      "clue": "纷争前线1600分制碎冰战地图，破坏冰封的石文",
+      "clue": "纷争前线中破坏冰封石文的碎冰战地图",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3952,7 +3952,7 @@
     {
       "id": "duty_102",
       "answer": "昂萨哈凯尔",
-      "clue": "纷争前线1400分制竞争战地图，与无垢的大地签订契约",
+      "clue": "纷争前线中与无垢的大地签订契约的竞争战地图",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -3961,20 +3961,9 @@
       ]
     },
     {
-      "id": "duty_103",
-      "answer": "距骨研究所",
-      "clue": "烈羽争锋4.15实装的首张机动战对战地图",
-      "category": "duties_pvp",
-      "difficulty": "hard",
-      "tags": [
-        "烈羽争锋",
-        "PvP"
-      ]
-    },
-    {
       "id": "duty_104",
       "answer": "隐塞",
-      "clue": "烈羽争锋4.55实装的带有哥布林列车机制的机动战地图",
+      "clue": "烈羽争锋 4.55 实装的带有青磷引擎列车机制的机动战地图",
       "category": "duties_pvp",
       "difficulty": "medium",
       "tags": [
@@ -4225,7 +4214,7 @@
       "answer": "创神优雷卡",
       "clue": "制造出斩铁剑等终端蛮神兵器的古代创神",
       "category": "boss_names",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "tags": [
         "禁地优雷卡",
         "蛮神"
@@ -4234,7 +4223,7 @@
     {
       "id": "boss_022",
       "answer": "缇坦妮雅",
-      "clue": "第一世界被光侵蚀化作全能食罪灵的妖灵王",
+      "clue": "第一世界被光侵蚀化作食罪灵的妖灵王",
       "category": "boss_names",
       "difficulty": "easy",
       "tags": [
@@ -4272,7 +4261,7 @@
     {
       "id": "boss_025",
       "answer": "红宝石神兵",
-      "clue": "5.x维尔利特战役中登场的猩红色帝国魔导兵器",
+      "clue": "维尔利特战役中登场的猩红色帝国魔导兵器",
       "category": "boss_names",
       "difficulty": "medium",
       "tags": [
@@ -4284,7 +4273,7 @@
     {
       "id": "boss_026",
       "answer": "绿宝石神兵",
-      "clue": "5.x维尔利特战役中擅长浮游炮攻击的翠绿色帝国兵器",
+      "clue": "维尔利特战役中擅长浮游炮攻击的翠绿色帝国兵器",
       "category": "boss_names",
       "difficulty": "medium",
       "tags": [
@@ -4296,7 +4285,7 @@
     {
       "id": "boss_027",
       "answer": "钻石神兵",
-      "clue": "5.x维尔利特战役中在云海战舰上交锋的帝国终极兵器",
+      "clue": "维尔利特战役中在云海战舰上交锋的帝国终极兵器",
       "category": "boss_names",
       "difficulty": "medium",
       "tags": [
@@ -4343,7 +4332,7 @@
     },
     {
       "id": "boss_031",
-      "answer": "皇神阿尼玛",
+      "answer": "阿尼玛",
       "clue": "晓月篇中在巴别塔顶层以瓦厉斯骸骨召唤的痛苦蛮神",
       "category": "boss_names",
       "difficulty": "medium",
@@ -4412,7 +4401,7 @@
     {
       "id": "boss_037",
       "answer": "泽罗姆斯",
-      "clue": "晓月篇6.5中融合黑龙之力诞生的虚无界终极威胁",
+      "clue": "晓月篇中融合黑龙之力诞生的虚无界终极妖异",
       "category": "boss_names",
       "difficulty": "medium",
       "tags": [
@@ -4423,7 +4412,7 @@
     {
       "id": "boss_038",
       "answer": "艳翼蛇鸟",
-      "clue": "7.0金曦之遗辉主线首个讨伐歼灭战的羽蛇首领",
+      "clue": "图拉尔大陆传说中最强的幻兽，被称为拥有生命的天灾",
       "category": "boss_names",
       "difficulty": "medium",
       "tags": [
@@ -4433,7 +4422,7 @@
     {
       "id": "boss_039",
       "answer": "永恒女王",
-      "clue": "7.0金曦之遗辉终章讨伐战中失控的机械女王形态",
+      "clue": "金曦之遗辉终章讨伐战中失控的机械女王形态",
       "category": "boss_names",
       "difficulty": "easy",
       "tags": [
@@ -4444,7 +4433,7 @@
     {
       "id": "boss_040",
       "answer": "永远之暗",
-      "clue": "7.x版本中登场的源自经典系列的终焉暗影蛮神",
+      "clue": "由亚历山德里亚国民对死亡的恐惧凝聚而成的黑暗蛮神",
       "category": "boss_names",
       "difficulty": "medium",
       "tags": [
@@ -4455,7 +4444,7 @@
     {
       "id": "boss_041",
       "answer": "暗黑之云",
-      "clue": "暗之世界24人团队任务与诛灭战中的虚无界终极妖异",
+      "clue": "暗之世界 24 人团队任务与诛灭战中的虚无界终极妖异",
       "category": "boss_names",
       "difficulty": "easy",
       "tags": [
@@ -4467,7 +4456,7 @@
     {
       "id": "boss_042",
       "answer": "巡航驱逐者",
-      "clue": "亚历山大机神城Boss及烈羽争锋中的高机动1号机甲",
+      "clue": "登场于亚历山大机神城天动之章，可以在飞船与炮手形态间切换的机械士兵",
       "category": "boss_names",
       "difficulty": "medium",
       "tags": [
@@ -4479,7 +4468,7 @@
     {
       "id": "boss_043",
       "answer": "残暴正义号",
-      "clue": "由五台机甲合体而成的亚历山大Boss及烈羽争锋3号机甲",
+      "clue": "由亚历山大机神城的五台机甲合体而成的神秘合体士兵",
       "category": "boss_names",
       "difficulty": "medium",
       "tags": [
@@ -4491,7 +4480,7 @@
     {
       "id": "boss_044",
       "answer": "压迫者",
-      "clue": "亚历山大机神城Boss及烈羽争锋中专精拆塔的2号机甲",
+      "clue": "亚历山大机神城的大型无人兵器，有一个外形相似的零号机体",
       "category": "boss_names",
       "difficulty": "medium",
       "tags": [
@@ -4503,7 +4492,7 @@
     {
       "id": "boss_045",
       "answer": "白虎",
-      "clue": "4.0四圣兽奇谭中首个讨伐的西方圣兽",
+      "clue": "四圣兽奇谭中西方的守护者，有着通体雪白的皮毛和强大的神通力",
       "category": "boss_names",
       "difficulty": "easy",
       "tags": [
@@ -4514,7 +4503,7 @@
     {
       "id": "boss_046",
       "answer": "朱雀",
-      "clue": "4.0四圣兽奇谭中以凤凰火焰起舞的南方圣兽",
+      "clue": "四圣兽奇谭中以凤凰火焰起舞的南方圣兽",
       "category": "boss_names",
       "difficulty": "easy",
       "tags": [
@@ -4525,7 +4514,7 @@
     {
       "id": "boss_047",
       "answer": "青龙",
-      "clue": "4.0四圣兽奇谭中操控阴阳式神的东方圣兽",
+      "clue": "四圣兽奇谭中操控阴阳式神的东方圣兽",
       "category": "boss_names",
       "difficulty": "easy",
       "tags": [
