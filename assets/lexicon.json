@@ -8554,7 +8554,7 @@
     {
       "id": "soc_007",
       "answer": "陆行鸟区",
-      "clue": "国服最早开放的大区，也是7.59合区后游戏内统一显示的大区名",
+      "clue": "国服最早开放的大区，包含拉诺西亚、幻影群岛、神意之地等服务器",
       "category": "social_community",
       "difficulty": "easy",
       "tags": [
@@ -8596,7 +8596,7 @@
     {
       "id": "soc_011",
       "answer": "幻影群岛",
-      "clue": "国服原陆行鸟大区著名服务器之一，以拉诺西亚海域岛屿命名",
+      "clue": "国服原陆行鸟大区著名服务器之一，以西拉诺西亚西南方的海域命名",
       "category": "social_community",
       "difficulty": "medium",
       "tags": [
@@ -8607,7 +8607,7 @@
     {
       "id": "soc_012",
       "answer": "神意之地",
-      "clue": "国服原陆行鸟大区著名服务器之一，原为高难开荒热门服",
+      "clue": "国服原陆行鸟大区著名服务器之一，名称源自库尔札斯中央高地北部的地区",
       "category": "social_community",
       "difficulty": "medium",
       "tags": [
@@ -8650,7 +8650,7 @@
     {
       "id": "soc_016",
       "answer": "潮风亭",
-      "clue": "国服原莫古力大区服务器之一，名称源自黄金港著名高塔",
+      "clue": "国服原莫古力大区服务器之一，名称源自黄金港最大的高塔酒馆",
       "category": "social_community",
       "difficulty": "medium",
       "tags": [
@@ -8672,7 +8672,7 @@
     {
       "id": "soc_018",
       "answer": "海猫茶屋",
-      "clue": "国服原猫小胖大区服务器之一，名称源自拉诺西亚著名酒馆",
+      "clue": "国服原猫小胖大区服务器之一，名称源自黄金港著名酒馆",
       "category": "social_community",
       "difficulty": "medium",
       "tags": [
@@ -8929,7 +8929,7 @@
       "answer": "植松伸夫",
       "clue": "系列传奇作曲家，负责1.0配乐及2.0至4.0三部资料片主题曲",
       "category": "behind_the_scenes",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "tags": [
         "开发团队",
         "配乐作曲"
@@ -8940,7 +8940,7 @@
       "answer": "石川夏子",
       "clue": "暗影之逆焰与晓月之终途首席剧情设计师，亦执笔暗黑骑士职业任务",
       "category": "behind_the_scenes",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "tags": [
         "开发团队",
         "剧情编剧",
@@ -8948,53 +8948,9 @@
       ]
     },
     {
-      "id": "bts_005",
-      "answer": "织田万里",
-      "clue": "负责艾欧泽亚世界观设定与3.0至6.0剧情的核心设计师",
-      "category": "behind_the_scenes",
-      "difficulty": "medium",
-      "tags": [
-        "开发团队",
-        "剧情编剧"
-      ]
-    },
-    {
-      "id": "bts_006",
-      "answer": "前广和丰",
-      "clue": "负责重生之境与苍穹之禁城主线剧本的资深编剧",
-      "category": "behind_the_scenes",
-      "difficulty": "medium",
-      "tags": [
-        "开发团队",
-        "剧情编剧"
-      ]
-    },
-    {
-      "id": "bts_007",
-      "answer": "广井大地",
-      "clue": "自6.1版本起接任最终幻想14首席剧情设计师的编剧",
-      "category": "behind_the_scenes",
-      "difficulty": "hard",
-      "tags": [
-        "开发团队",
-        "剧情编剧"
-      ]
-    },
-    {
       "id": "bts_008",
       "answer": "天野喜孝",
       "clue": "为系列各资料片绘制标志性艺术标题徽标与插画的日本大师",
-      "category": "behind_the_scenes",
-      "difficulty": "easy",
-      "tags": [
-        "开发团队",
-        "美术设计"
-      ]
-    },
-    {
-      "id": "bts_009",
-      "answer": "吉田明彦",
-      "clue": "担任1.0至2.0首席美术设计师并绘制多幅经典主视觉的画师",
       "category": "behind_the_scenes",
       "difficulty": "medium",
       "tags": [
@@ -9021,87 +8977,6 @@
       "difficulty": "medium",
       "tags": [
         "开发团队"
-      ]
-    },
-    {
-      "id": "bts_012",
-      "answer": "田中弘道",
-      "clue": "最终幻想14最初1.0旧版本的早期制作人",
-      "category": "behind_the_scenes",
-      "difficulty": "hard",
-      "tags": [
-        "开发团队"
-      ]
-    },
-    {
-      "id": "bts_013",
-      "answer": "河本信昭",
-      "clue": "1.0旧版本导演，后在2.0至4.0担任首席游戏设计师",
-      "category": "behind_the_scenes",
-      "difficulty": "hard",
-      "tags": [
-        "开发团队"
-      ]
-    },
-    {
-      "id": "bts_014",
-      "answer": "须藤贤次",
-      "clue": "设计过多个知名高难副本与讨伐机制的资深战斗内容设计师",
-      "category": "behind_the_scenes",
-      "difficulty": "hard",
-      "tags": [
-        "开发团队",
-        "高难玩法"
-      ]
-    },
-    {
-      "id": "bts_015",
-      "answer": "苍穹秘话",
-      "clue": "官方推出的3.0苍穹之禁城背景短篇外传故事系列",
-      "category": "behind_the_scenes",
-      "difficulty": "medium",
-      "tags": [
-        "官方秘话"
-      ]
-    },
-    {
-      "id": "bts_016",
-      "answer": "红莲秘话",
-      "clue": "官方推出的4.0红莲之狂潮背景短篇外传故事系列",
-      "category": "behind_the_scenes",
-      "difficulty": "medium",
-      "tags": [
-        "官方秘话"
-      ]
-    },
-    {
-      "id": "bts_017",
-      "answer": "暗影秘话",
-      "clue": "官方推出的5.0暗影之逆焰背景短篇外传故事系列",
-      "category": "behind_the_scenes",
-      "difficulty": "medium",
-      "tags": [
-        "官方秘话"
-      ]
-    },
-    {
-      "id": "bts_018",
-      "answer": "晓月秘话",
-      "clue": "官方推出的6.0晓月之终途背景短篇外传故事系列",
-      "category": "behind_the_scenes",
-      "difficulty": "medium",
-      "tags": [
-        "官方秘话"
-      ]
-    },
-    {
-      "id": "bts_019",
-      "answer": "金曦秘话",
-      "clue": "官方推出的7.0金曦之遗辉背景短篇外传故事系列",
-      "category": "behind_the_scenes",
-      "difficulty": "medium",
-      "tags": [
-        "官方秘话"
       ]
     },
     {
