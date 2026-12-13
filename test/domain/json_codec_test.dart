@@ -21,6 +21,7 @@ void main() {
             clue: '拉诺西亚的海之都',
             category: LexiconCategory.regionsLocations,
             difficulty: Difficulty.easy,
+            tags: ['利姆萨罗敏萨', '拉诺西亚', '黑涡团'],
           ),
           LexiconEntry(
             id: 'boss_bahamut',
@@ -28,6 +29,7 @@ void main() {
             clue: '引发第七灵灾的蛮神',
             category: LexiconCategory.bossNames,
             difficulty: Difficulty.medium,
+            tags: ['巴哈姆特', '巴哈姆特大迷宫', '第七灵灾'],
           ),
         ],
       );
@@ -39,10 +41,18 @@ void main() {
           (rawMap['entries'] as List<dynamic>).first as Map<String, dynamic>;
       expect(
         firstEntry.keys,
-        unorderedEquals(['id', 'answer', 'clue', 'category', 'difficulty']),
+        unorderedEquals([
+          'id',
+          'answer',
+          'clue',
+          'category',
+          'difficulty',
+          'tags',
+        ]),
       );
       expect(firstEntry['category'], 'regions_locations');
       expect(firstEntry['difficulty'], 'easy');
+      expect(firstEntry['tags'], ['利姆萨罗敏萨', '拉诺西亚', '黑涡团']);
 
       final decoded = decodeLexiconJson(encoded);
       expect(decoded.version, original.version);
@@ -65,7 +75,23 @@ void main() {
       expect(
         () => decodeLexiconJson(
           '{"version": 1, "entries": [{"id": 123, "answer": "骑士", '
+          '"clue": "x", "category": "jobs_classes", "difficulty": "easy", '
+          '"tags": []}]}',
+        ),
+        throwsFormatException,
+      );
+      expect(
+        () => decodeLexiconJson(
+          '{"version": 1, "entries": [{"id": "a", "answer": "骑士", '
           '"clue": "x", "category": "jobs_classes", "difficulty": "easy"}]}',
+        ),
+        throwsFormatException,
+      );
+      expect(
+        () => decodeLexiconJson(
+          '{"version": 1, "entries": [{"id": "a", "answer": "骑士", '
+          '"clue": "x", "category": "jobs_classes", "difficulty": "easy", '
+          '"tags": [123]}]}',
         ),
         throwsFormatException,
       );

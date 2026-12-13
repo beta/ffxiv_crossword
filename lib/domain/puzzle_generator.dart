@@ -24,6 +24,7 @@ class PuzzleGenerator {
     this.maxSearchNodesPerAttempt = 250,
     this.maxBranchingFactor = 12,
     this.maxBucketScan = 40,
+    this.maxEntriesPerCategory = 4,
   });
 
   /// Number of randomized backtracking restarts before failing.
@@ -39,6 +40,10 @@ class PuzzleGenerator {
   /// single anchor cell; keeps generation fast on large lexicons while staying
   /// exhaustive on small ones.
   final int maxBucketScan;
+
+  /// Hard upper bound on how many entries from the same [LexiconCategory] may
+  /// appear on a single generated board.
+  final int maxEntriesPerCategory;
 
   /// Generates a valid [CrosswordPuzzle] for a random [mode].
   ///
@@ -130,7 +135,14 @@ class PuzzleGenerator {
       );
     }
 
+    // Strictly forbid any shared tag across placed entries during the first
+    // half of attempts; fall back to heavy tag-overlap penalties on the
+    // remaining attempts so scarce tiers (e.g., Hard in Ultimate mode) still
+    // reliably produce valid connected boards.
+    final strictTagAttemptLimit = max(1, maxAttempts ~/ 2);
+
     for (var attempt = 0; attempt < maxAttempts; attempt++) {
+      final forbidTagOverlap = attempt < strictTagAttemptLimit;
       final starterPoolSize =
           excessUsageByIndex != null && attempt < maxAttempts ~/ 2
           ? lowUsageStarterPoolSize
@@ -156,6 +168,7 @@ class PuzzleGenerator {
         charIndex: charIndex,
         charFrequency: charFrequency,
         excessUsageByIndex: excessUsageByIndex,
+        forbidTagOverlap: forbidTagOverlap,
         rng: rng,
         budget: budget,
       )) {
@@ -298,6 +311,7 @@ class PuzzleGenerator {
     required Map<(Difficulty, String), List<_CharOccurrence>> charIndex,
     required Map<String, int> charFrequency,
     required List<int>? excessUsageByIndex,
+    required bool forbidTagOverlap,
     required Random rng,
     required _SearchBudget budget,
   }) {
@@ -313,6 +327,7 @@ class PuzzleGenerator {
       charIndex: charIndex,
       charFrequency: charFrequency,
       excessUsageByIndex: excessUsageByIndex,
+      forbidTagOverlap: forbidTagOverlap,
       rng: rng,
     );
     if (candidates.isEmpty) {
@@ -355,6 +370,7 @@ class PuzzleGenerator {
         charIndex: charIndex,
         charFrequency: charFrequency,
         excessUsageByIndex: excessUsageByIndex,
+        forbidTagOverlap: forbidTagOverlap,
         rng: rng,
         budget: budget,
       )) {
@@ -371,6 +387,7 @@ class PuzzleGenerator {
     required Map<(Difficulty, String), List<_CharOccurrence>> charIndex,
     required Map<String, int> charFrequency,
     required List<int>? excessUsageByIndex,
+    required bool forbidTagOverlap,
     required Random rng,
   }) {
     final neededDifficulties = <Difficulty>[
@@ -418,6 +435,13 @@ class PuzzleGenerator {
             final occurrence = bucket[(startOffset + step) % bucketLen];
             final indexed = occurrence.indexed;
             if (state.usedEntryIndices.contains(indexed.index)) continue;
+            if (state.categoryCount(indexed.entry.category) >=
+                maxEntriesPerCategory) {
+              continue;
+            }
+            if (forbidTagOverlap && state.hasOverlappingTag(indexed.entry)) {
+              continue;
+            }
 
             inspected++;
             final startRow = anchor.row - direction.dRow * occurrence.charIndex;
@@ -437,6 +461,7 @@ class PuzzleGenerator {
               startCol: startCol,
               charFrequency: charFrequency,
               excessUsage: excessUsageByIndex?[indexed.index] ?? 0,
+              forbidTagOverlap: forbidTagOverlap,
               rng: rng,
             );
             if (score != null) {
@@ -471,8 +496,18 @@ class PuzzleGenerator {
     required int startCol,
     required Map<String, int> charFrequency,
     required int excessUsage,
+    required bool forbidTagOverlap,
     required Random rng,
   }) {
+    final categoryCount = state.categoryCount(indexed.entry.category);
+    if (categoryCount >= maxEntriesPerCategory) {
+      return null;
+    }
+    final tagOverlapCount = state.countOverlappingTags(indexed.entry);
+    if (forbidTagOverlap && tagOverlapCount > 0) {
+      return null;
+    }
+
     final chars = indexed.chars;
     final length = chars.length;
     final endRow = startRow + direction.dRow * (length - 1);
@@ -545,7 +580,7 @@ class PuzzleGenerator {
     final difficulty = indexed.entry.difficulty;
     final remainingNeed = state.remainingNeed[difficulty]!;
     final remainingAvailable = max(1, state.availableByDifficulty[difficulty]!);
-    final scarcityBonus = (remainingNeed / remainingAvailable) * 8.0;
+    final scarcityBonus = (remainingNeed / remainingAvailable) * 40.0;
 
     final thisDirCount = direction == Direction.across
         ? state.acrossCount
@@ -555,13 +590,34 @@ class PuzzleGenerator {
         : state.acrossCount;
     final balanceBonus = thisDirCount < otherDirCount ? 2.5 : 0.0;
 
+    // Strongly favor covering unseen categories and progressively penalize
+    // repeated categories (hard-capped at maxEntriesPerCategory above).
+    final categoryDiversityScore = switch (categoryCount) {
+      0 => 18.0,
+      1 => -6.0,
+      2 => -22.0,
+      _ => -42.0,
+    };
+
+    // In fallback mode (when forbidTagOverlap is false), penalize any
+    // candidate sharing tags with already-placed entries while still letting
+    // scarce difficulty tiers compete for branching slots.
+    final tagOverlapPenalty = tagOverlapCount * 24.0;
+
+    // Cap the excess-usage penalty so a single low-connectivity outlier in a
+    // small difficulty tier (e.g., Hard) cannot produce an unbounded penalty
+    // that starves connectable entries in that tier out of the branching factor.
+    final usagePenalty = min(excessUsage, 4) * 5.0;
+
     return intersections * 12.0 -
         areaExpansion * 1.4 -
         aspectPenalty +
         scarcityBonus +
         balanceBonus +
+        categoryDiversityScore -
+        tagOverlapPenalty +
         addedOpenConnectivity * 0.35 -
-        excessUsage * 10.0 +
+        usagePenalty +
         rng.nextDouble() * 3.0;
   }
 
@@ -605,6 +661,7 @@ class PuzzleGenerator {
         clue: entry.clue,
         category: entry.category,
         difficulty: entry.difficulty,
+        tags: entry.tags,
       );
     }).toList();
 
@@ -735,6 +792,8 @@ class _SearchState {
   final Set<int> usedEntryIndices = <int>{};
   final Map<Difficulty, int> remainingNeed;
   final Map<Difficulty, int> availableByDifficulty;
+  final Map<LexiconCategory, int> categoryCounts = <LexiconCategory, int>{};
+  final Map<String, int> tagCounts = <String, int>{};
 
   int acrossCount = 0;
   int downCount = 0;
@@ -742,6 +801,27 @@ class _SearchState {
   int maxRow = 0;
   int minCol = 0;
   int maxCol = 0;
+
+  int categoryCount(LexiconCategory category) => categoryCounts[category] ?? 0;
+
+  bool hasOverlappingTag(LexiconEntry entry) {
+    for (final tag in entry.tags) {
+      if ((tagCounts[tag] ?? 0) > 0) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  int countOverlappingTags(LexiconEntry entry) {
+    var overlap = 0;
+    for (final tag in entry.tags) {
+      if ((tagCounts[tag] ?? 0) > 0) {
+        overlap++;
+      }
+    }
+    return overlap;
+  }
 
   _UndoRecord place(
     _IndexedEntry indexed,
@@ -806,6 +886,11 @@ class _SearchState {
     final diff = indexed.entry.difficulty;
     remainingNeed[diff] = remainingNeed[diff]! - 1;
     availableByDifficulty[diff] = availableByDifficulty[diff]! - 1;
+    final cat = indexed.entry.category;
+    categoryCounts[cat] = (categoryCounts[cat] ?? 0) + 1;
+    for (final tag in indexed.entry.tags) {
+      tagCounts[tag] = (tagCounts[tag] ?? 0) + 1;
+    }
 
     return _UndoRecord(
       indexed: indexed,
@@ -832,6 +917,21 @@ class _SearchState {
     final diff = record.indexed.entry.difficulty;
     remainingNeed[diff] = remainingNeed[diff]! + 1;
     availableByDifficulty[diff] = availableByDifficulty[diff]! + 1;
+    final cat = record.indexed.entry.category;
+    final nextCatCount = (categoryCounts[cat] ?? 1) - 1;
+    if (nextCatCount <= 0) {
+      categoryCounts.remove(cat);
+    } else {
+      categoryCounts[cat] = nextCatCount;
+    }
+    for (final tag in record.indexed.entry.tags) {
+      final nextTagCount = (tagCounts[tag] ?? 1) - 1;
+      if (nextTagCount <= 0) {
+        tagCounts.remove(tag);
+      } else {
+        tagCounts[tag] = nextTagCount;
+      }
+    }
 
     final dirSet = record.direction == Direction.across
         ? acrossCells

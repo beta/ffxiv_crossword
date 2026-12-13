@@ -194,7 +194,8 @@ Set<String> _recentEntryIds(List<CrosswordPuzzle> puzzles, int lookbackDays) {
 }
 
 /// Formats lexicon entry usage counts across [puzzles] sorted from highest to
-/// lowest frequency, including entries with zero occurrences.
+/// lowest frequency (including entries with zero occurrences), followed by a
+/// per-day breakdown of each daily puzzle's entries and their tags.
 String _buildSummaryReport({
   required Lexicon lexicon,
   required List<CrosswordPuzzle> puzzles,
@@ -228,6 +229,15 @@ String _buildSummaryReport({
     ..writeln();
   for (final entry in sortedEntries) {
     buffer.writeln('${entry.answer}\t${countsById[entry.id]}');
+  }
+
+  for (final puzzle in puzzles) {
+    buffer
+      ..writeln()
+      ..writeln(puzzle.date ?? 'unknown-date');
+    for (final entry in puzzle.entries) {
+      buffer.writeln('${entry.answer}\t${entry.tags.join(', ')}');
+    }
   }
   return buffer.toString();
 }

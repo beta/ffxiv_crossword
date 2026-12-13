@@ -59,6 +59,7 @@ class LexiconEntry {
     required this.clue,
     required this.category,
     required this.difficulty,
+    this.tags = const <String>[],
   });
 
   final String id;
@@ -66,18 +67,21 @@ class LexiconEntry {
   final String clue;
   final String category;
   final LexiconDifficulty difficulty;
+  final List<String> tags;
 
   /// Returns a copy with updated editable fields.
   LexiconEntry copyWith({
     String? answer,
     String? clue,
     LexiconDifficulty? difficulty,
+    List<String>? tags,
   }) => LexiconEntry(
     id: id,
     answer: answer ?? this.answer,
     clue: clue ?? this.clue,
     category: category,
     difficulty: difficulty ?? this.difficulty,
+    tags: tags ?? this.tags,
   );
 
   /// Parses a single JSON object from `entries`.
@@ -91,6 +95,7 @@ class LexiconEntry {
       difficulty: LexiconDifficulty.fromKey(
         _requireString(json, 'difficulty', context),
       ),
+      tags: _optionalStringList(json, 'tags', context),
     );
   }
 
@@ -101,6 +106,7 @@ class LexiconEntry {
     'clue': clue,
     'category': category,
     'difficulty': difficulty.key,
+    'tags': tags,
   };
 
   @override
@@ -110,10 +116,12 @@ class LexiconEntry {
       other.answer == answer &&
       other.clue == clue &&
       other.category == category &&
-      other.difficulty == difficulty;
+      other.difficulty == difficulty &&
+      _stringListsEqual(other.tags, tags);
 
   @override
-  int get hashCode => Object.hash(id, answer, clue, category, difficulty);
+  int get hashCode =>
+      Object.hash(id, answer, clue, category, difficulty, Object.hashAll(tags));
 }
 
 /// Top-level `lexicon.json` document.
@@ -178,4 +186,38 @@ String _requireString(Map<String, dynamic> json, String key, String context) {
     throw FormatException('Expected string field "$key" in $context.');
   }
   return value;
+}
+
+List<String> _optionalStringList(
+  Map<String, dynamic> json,
+  String key,
+  String context,
+) {
+  if (!json.containsKey(key) || json[key] == null) {
+    return const <String>[];
+  }
+  final value = json[key];
+  if (value is! List<dynamic>) {
+    throw FormatException('Expected array field "$key" in $context.');
+  }
+  final result = <String>[];
+  for (var i = 0; i < value.length; i++) {
+    final item = value[i];
+    if (item is! String) {
+      throw FormatException(
+        'Expected string element at "$key[$i]" in $context.',
+      );
+    }
+    result.add(item);
+  }
+  return List<String>.unmodifiable(result);
+}
+
+bool _stringListsEqual(List<String> a, List<String> b) {
+  if (identical(a, b)) return true;
+  if (a.length != b.length) return false;
+  for (var i = 0; i < a.length; i++) {
+    if (a[i] != b[i]) return false;
+  }
+  return true;
 }

@@ -20,7 +20,8 @@ Bundled as Flutter assets under `assets/` (registered in `pubspec.yaml`):
       "answer": "<normalized_zh_answer>",
       "clue": "<zh_clue>",
       "category": "regions_locations",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "tags": ["利姆萨罗敏萨", "拉诺西亚", "黑涡团"]
     }
   ]
 }
@@ -33,6 +34,7 @@ Bundled as Flutter assets under `assets/` (registered in `pubspec.yaml`):
 | `clue` | `string` | Non-empty Simplified Chinese clue. |
 | `category` | `string` | One of the 21 canonical category keys below. |
 | `difficulty` | `string` | `"easy"`, `"medium"`, or `"hard"`. |
+| `tags` | `string[]` | Up to 5 unique, non-empty, trimmed Simplified Chinese keyword tags describing the entry's thematic associations (reused across related entries). |
 
 ### Canonical Category Keys (21)
 

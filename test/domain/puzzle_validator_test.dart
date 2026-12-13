@@ -542,6 +542,55 @@ void main() {
       },
     );
 
+    test('flags invalid lexicon entry tags', () {
+      final invalid = Lexicon(
+        version: 1,
+        entries: const [
+          LexiconEntry(
+            id: 'too_many_tags',
+            answer: '骑士',
+            clue: '线索1',
+            category: LexiconCategory.jobsClasses,
+            difficulty: Difficulty.easy,
+            tags: ['标签一', '标签二', '标签三', '标签四', '标签五', '标签六'],
+          ),
+          LexiconEntry(
+            id: 'empty_tag',
+            answer: '战士',
+            clue: '线索2',
+            category: LexiconCategory.jobsClasses,
+            difficulty: Difficulty.easy,
+            tags: [''],
+          ),
+          LexiconEntry(
+            id: 'untrimmed_tag',
+            answer: '武僧',
+            clue: '线索3',
+            category: LexiconCategory.jobsClasses,
+            difficulty: Difficulty.easy,
+            tags: [' 近战职业 '],
+          ),
+          LexiconEntry(
+            id: 'dup_tag',
+            answer: '忍者',
+            clue: '线索4',
+            category: LexiconCategory.jobsClasses,
+            difficulty: Difficulty.easy,
+            tags: ['近战职业', '近战职业'],
+          ),
+        ],
+      );
+
+      final result = validator.validateLexicon(invalid);
+      expect(result.hasCode(ValidationCode.invalidTags), isTrue);
+      expect(
+        result.issues
+            .where((issue) => issue.code == ValidationCode.invalidTags)
+            .length,
+        4,
+      );
+    });
+
     test('validates daily puzzle bundle and detects duplicate dates', () {
       final p1 = buildValidTestPuzzle(
         mode: GameMode.dailyRoulette,

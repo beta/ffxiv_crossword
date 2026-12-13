@@ -54,6 +54,7 @@ LexiconEntry lexiconEntryFromJson(Map<String, dynamic> json) {
     clue: _requireString(json, 'clue', ctx),
     category: LexiconCategory.fromKey(_requireString(json, 'category', ctx)),
     difficulty: Difficulty.fromKey(_requireString(json, 'difficulty', ctx)),
+    tags: _requireStringList(json, 'tags', ctx),
   );
 }
 
@@ -65,6 +66,7 @@ Map<String, dynamic> lexiconEntryToJson(LexiconEntry entry) =>
       'clue': entry.clue,
       'category': entry.category.key,
       'difficulty': entry.difficulty.key,
+      'tags': entry.tags,
     };
 
 /// Parses a `daily_puzzles.json` string into a [DailyPuzzleBundle], resolving
@@ -188,6 +190,7 @@ PlacedEntry placedEntryFromJson(
     clue: lexiconEntry.clue,
     category: lexiconEntry.category,
     difficulty: lexiconEntry.difficulty,
+    tags: lexiconEntry.tags,
   );
 }
 
@@ -261,4 +264,23 @@ List<dynamic> _requireList(
     throw FormatException('Expected array field "$key" in $context.');
   }
   return value;
+}
+
+List<String> _requireStringList(
+  Map<String, dynamic> json,
+  String key,
+  String context,
+) {
+  final rawList = _requireList(json, key, context);
+  final result = <String>[];
+  for (var i = 0; i < rawList.length; i++) {
+    final item = rawList[i];
+    if (item is! String) {
+      throw FormatException(
+        'Expected string element at "$key[$i]" in $context.',
+      );
+    }
+    result.add(item);
+  }
+  return List<String>.unmodifiable(result);
 }

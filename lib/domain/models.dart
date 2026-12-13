@@ -211,13 +211,21 @@ class LexiconEntry {
     required this.clue,
     required this.category,
     required this.difficulty,
+    this.tags = const <String>[],
   });
+
+  /// Maximum number of keyword tags permitted on a single lexicon entry.
+  static const int maxTags = 5;
 
   final String id;
   final String answer;
   final String clue;
   final LexiconCategory category;
   final Difficulty difficulty;
+
+  /// Up to [maxTags] reusable keyword tags describing this entry's theme or
+  /// domain associations.
+  final List<String> tags;
 
   /// Unicode scalar characters of [answer].
   List<String> get characters => splitUnicodeChars(answer);
@@ -232,10 +240,12 @@ class LexiconEntry {
       other.answer == answer &&
       other.clue == clue &&
       other.category == category &&
-      other.difficulty == difficulty;
+      other.difficulty == difficulty &&
+      _stringListsEqual(other.tags, tags);
 
   @override
-  int get hashCode => Object.hash(id, answer, clue, category, difficulty);
+  int get hashCode =>
+      Object.hash(id, answer, clue, category, difficulty, Object.hashAll(tags));
 }
 
 /// Collection of FFXIV lexicon entries matching `assets/lexicon.json`.
@@ -283,7 +293,9 @@ class PlacedEntry {
     required this.clue,
     required this.category,
     required this.difficulty,
-  }) : characters = splitUnicodeChars(answer);
+    List<String> tags = const <String>[],
+  }) : tags = List<String>.unmodifiable(tags),
+       characters = splitUnicodeChars(answer);
 
   /// Optional stable lexicon entry ID (`assets/lexicon.json`), present on
   /// entries resolved from `daily_puzzles.json` or generated from a [Lexicon].
@@ -296,6 +308,9 @@ class PlacedEntry {
   final String clue;
   final LexiconCategory category;
   final Difficulty difficulty;
+
+  /// Reusable keyword tags inherited from the source [LexiconEntry].
+  final List<String> tags;
 
   /// Pre-split Unicode scalar characters of [answer].
   final List<String> characters;
@@ -342,6 +357,7 @@ class PlacedEntry {
         clue: clue,
         category: category,
         difficulty: difficulty,
+        tags: tags,
       );
 
   @override
@@ -355,7 +371,8 @@ class PlacedEntry {
       other.answer == answer &&
       other.clue == clue &&
       other.category == category &&
-      other.difficulty == difficulty;
+      other.difficulty == difficulty &&
+      _stringListsEqual(other.tags, tags);
 
   @override
   int get hashCode => Object.hash(
@@ -368,7 +385,17 @@ class PlacedEntry {
     clue,
     category,
     difficulty,
+    Object.hashAll(tags),
   );
+}
+
+bool _stringListsEqual(List<String> a, List<String> b) {
+  if (identical(a, b)) return true;
+  if (a.length != b.length) return false;
+  for (var i = 0; i < a.length; i++) {
+    if (a[i] != b[i]) return false;
+  }
+  return true;
 }
 
 /// Computes canonical 1-based row-major clue numbers for unique starting

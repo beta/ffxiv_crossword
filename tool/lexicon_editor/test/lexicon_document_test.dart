@@ -13,14 +13,16 @@ void main() {
       "answer": "利姆萨罗敏萨",
       "clue": "位于拉诺西亚的海洋都市，黑涡团总部所在地",
       "category": "regions_locations",
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "tags": ["利姆萨罗敏萨", "拉诺西亚", "黑涡团"]
     },
     {
       "id": "npc_yshtola",
       "answer": "雅修特拉",
       "clue": "拂晓血盟的猫魅族贤人",
       "category": "npc_names",
-      "difficulty": "hard"
+      "difficulty": "hard",
+      "tags": ["拂晓血盟", "猫魅族"]
     }
   ]
 }''';
@@ -33,7 +35,9 @@ void main() {
       expect(document.entries[0].answer, '利姆萨罗敏萨');
       expect(document.entries[0].category, 'regions_locations');
       expect(document.entries[0].difficulty, LexiconDifficulty.easy);
+      expect(document.entries[0].tags, ['利姆萨罗敏萨', '拉诺西亚', '黑涡团']);
       expect(document.entries[1].difficulty, LexiconDifficulty.hard);
+      expect(document.entries[1].tags, ['拂晓血盟', '猫魅族']);
 
       final reencoded = document.encodeJson(pretty: true);
       final reparsed = LexiconDocument.decodeJson(reencoded);

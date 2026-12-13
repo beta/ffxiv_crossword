@@ -19,6 +19,7 @@ enum ValidationCode {
   duplicateEntryId,
   invalidAnswer,
   emptyClue,
+  invalidTags,
   invalidDimensions,
   outOfBounds,
   nonTightBoundingBox,
@@ -168,6 +169,38 @@ class PuzzleValidator {
             message: 'Lexicon entry "${entry.id}" has an empty clue.',
           ),
         );
+      }
+
+      if (entry.tags.length > LexiconEntry.maxTags) {
+        issues.add(
+          ValidationIssue(
+            code: ValidationCode.invalidTags,
+            message:
+                'Lexicon entry "${entry.id}" has ${entry.tags.length} tags '
+                '(maximum is ${LexiconEntry.maxTags}).',
+          ),
+        );
+      }
+      final seenTags = <String>{};
+      for (final tag in entry.tags) {
+        if (tag.isEmpty || tag != tag.trim()) {
+          issues.add(
+            ValidationIssue(
+              code: ValidationCode.invalidTags,
+              message:
+                  'Lexicon entry "${entry.id}" has an empty or untrimmed '
+                  'tag "$tag".',
+            ),
+          );
+        } else if (!seenTags.add(tag)) {
+          issues.add(
+            ValidationIssue(
+              code: ValidationCode.invalidTags,
+              message:
+                  'Lexicon entry "${entry.id}" has duplicate tag "$tag".',
+            ),
+          );
+        }
       }
     }
 

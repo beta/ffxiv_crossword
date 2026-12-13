@@ -36,6 +36,16 @@ void main() {
             isFalse,
             reason: 'Clue for ${entry.id} must not leak exact answer.',
           );
+          expect(
+            entry.tags,
+            isNotEmpty,
+            reason: 'Entry ${entry.id} must define at least one tag.',
+          );
+          expect(
+            entry.tags.length,
+            lessThanOrEqualTo(LexiconEntry.maxTags),
+            reason: 'Entry ${entry.id} exceeds ${LexiconEntry.maxTags} tags.',
+          );
         }
       },
     );
@@ -72,6 +82,30 @@ void main() {
         );
         if (mode.isDaily) {
           expect(puzzle.date, '2026-12-11');
+        } else {
+          final categoryCounts = <LexiconCategory, int>{};
+          final seenTags = <String>{};
+          var tagRepeats = 0;
+          for (final entry in puzzle.entries) {
+            categoryCounts[entry.category] =
+                (categoryCounts[entry.category] ?? 0) + 1;
+            for (final tag in entry.tags) {
+              if (!seenTags.add(tag)) {
+                tagRepeats++;
+              }
+            }
+          }
+          for (final count in categoryCounts.values) {
+            expect(count, lessThanOrEqualTo(4));
+          }
+          expect(categoryCounts.length, greaterThanOrEqualTo(10));
+          if (mode != GameMode.ultimate) {
+            expect(
+              tagRepeats,
+              0,
+              reason: '${mode.name} should avoid repeated tags.',
+            );
+          }
         }
       }
 

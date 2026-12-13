@@ -232,5 +232,82 @@ void main() {
         );
       },
     );
+
+    test(
+      'caps entries per category at 4 and avoids placing entries with shared tags',
+      () {
+        final base = buildRichChineseTestLexicon();
+        // Assign shared cluster tags to closely related entries that share
+        // characters and would otherwise intersect eagerly.
+        final taggedEntries = base.entries.map((entry) {
+          if (entry.answer.contains('亚历山大')) {
+            return LexiconEntry(
+              id: entry.id,
+              answer: entry.answer,
+              clue: entry.clue,
+              category: entry.category,
+              difficulty: entry.difficulty,
+              tags: const ['亚历山大机神城', '亚历山大'],
+            );
+          }
+          if (entry.answer.contains('巴哈姆特')) {
+            return LexiconEntry(
+              id: entry.id,
+              answer: entry.answer,
+              clue: entry.clue,
+              category: entry.category,
+              difficulty: entry.difficulty,
+              tags: const ['巴哈姆特大迷宫', '巴哈姆特'],
+            );
+          }
+          if (entry.answer.contains('水晶')) {
+            return LexiconEntry(
+              id: entry.id,
+              answer: entry.answer,
+              clue: entry.clue,
+              category: entry.category,
+              difficulty: entry.difficulty,
+              tags: const ['水晶塔'],
+            );
+          }
+          return entry;
+        }).toList();
+
+        final taggedLexicon = Lexicon(version: 1, entries: taggedEntries);
+
+        for (var seed = 1; seed <= 10; seed++) {
+          final puzzle = generator.generate(
+            lexicon: taggedLexicon,
+            mode: GameMode.raids,
+            seed: seed * 101,
+          );
+          expect(validator.validatePuzzle(puzzle).isValid, isTrue);
+
+          final categoryCounts = <LexiconCategory, int>{};
+          final seenTags = <String>{};
+          for (final entry in puzzle.entries) {
+            categoryCounts[entry.category] =
+                (categoryCounts[entry.category] ?? 0) + 1;
+            for (final tag in entry.tags) {
+              expect(
+                seenTags.add(tag),
+                isTrue,
+                reason:
+                    'seed=${seed * 101}: tag "$tag" repeated on ${entry.answer}',
+              );
+            }
+          }
+
+          for (final count in categoryCounts.values) {
+            expect(count, lessThanOrEqualTo(generator.maxEntriesPerCategory));
+          }
+          expect(
+            categoryCounts.length,
+            greaterThanOrEqualTo(10),
+            reason: 'Expected broad category coverage across the 20 entries.',
+          );
+        }
+      },
+    );
   });
 }
