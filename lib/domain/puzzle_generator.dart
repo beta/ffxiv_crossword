@@ -45,12 +45,17 @@ class PuzzleGenerator {
   /// Supply [seed] for deterministic, reproducible layouts. When omitted, a
   /// random seed is chosen and recorded on the returned puzzle.
   ///
+  /// Supply [usageCounts] (keyed by lexicon entry ID) to bias starter and
+  /// candidate selection toward under-used entries within each difficulty tier
+  /// when generating multi-puzzle batches.
+  ///
   /// Throws [ArgumentError] if [mode] is [GameMode.dailyRoulette], and
   /// [PuzzleGenerationException] if no valid layout can be found.
   CrosswordPuzzle generate({
     required Lexicon lexicon,
     required GameMode mode,
     int? seed,
+    Map<String, int>? usageCounts,
   }) {
     if (mode.isDaily) {
       throw ArgumentError.value(
@@ -65,32 +70,72 @@ class PuzzleGenerator {
     final rng = Random(resolvedSeed);
 
     final pool = _preparePool(lexicon, mode);
-    final charIndex = _buildCharIndex(pool.entries);
+    final excessUsageByIndex = usageCounts == null
+        ? null
+        : _buildExcessUsageByIndex(pool.entries, usageCounts);
+    final charIndex = _buildCharIndex(pool.entries, excessUsageByIndex);
     final charFrequency = _buildCharFrequency(pool.entries);
 
-    // Pre-rank starter candidates by connectivity potential so depth 0 begins
-    // with a word that can cross many other eligible words.
+    // Pre-rank starter candidates so depth 0 begins with an eligible word that
+    // can cross other words (and is under-used when usageCounts is provided).
     final starterIndices = <int>[];
     for (var i = 0; i < pool.entries.length; i++) {
       if (mode.countFor(pool.entries[i].entry.difficulty) > 0) {
         starterIndices.add(i);
       }
     }
-    starterIndices.sort((a, b) {
-      final scoreCmp = _connectivityScore(
-        pool.entries[b],
-        charFrequency,
-      ).compareTo(_connectivityScore(pool.entries[a], charFrequency));
-      return scoreCmp != 0 ? scoreCmp : a.compareTo(b);
-    });
+    if (excessUsageByIndex != null) {
+      final connectable = starterIndices
+          .where((i) => _connectivityScore(pool.entries[i], charFrequency) > 0)
+          .toList();
+      if (connectable.isNotEmpty) {
+        starterIndices
+          ..clear()
+          ..addAll(connectable);
+      }
+      starterIndices.sort((a, b) {
+        final usageCmp = excessUsageByIndex[a].compareTo(excessUsageByIndex[b]);
+        if (usageCmp != 0) return usageCmp;
+        final scoreCmp = _connectivityScore(
+          pool.entries[b],
+          charFrequency,
+        ).compareTo(_connectivityScore(pool.entries[a], charFrequency));
+        return scoreCmp != 0 ? scoreCmp : a.compareTo(b);
+      });
+    } else {
+      starterIndices.sort((a, b) {
+        final scoreCmp = _connectivityScore(
+          pool.entries[b],
+          charFrequency,
+        ).compareTo(_connectivityScore(pool.entries[a], charFrequency));
+        return scoreCmp != 0 ? scoreCmp : a.compareTo(b);
+      });
+    }
 
     final topStarterPoolSize = min(
       starterIndices.length,
       max(12, starterIndices.length ~/ 2),
     );
+    var lowUsageStarterPoolSize = topStarterPoolSize;
+    if (excessUsageByIndex != null && starterIndices.isNotEmpty) {
+      final minExcess = excessUsageByIndex[starterIndices.first];
+      var minExcessCount = 0;
+      while (minExcessCount < starterIndices.length &&
+          excessUsageByIndex[starterIndices[minExcessCount]] == minExcess) {
+        minExcessCount++;
+      }
+      lowUsageStarterPoolSize = min(
+        starterIndices.length,
+        max(12, minExcessCount),
+      );
+    }
 
     for (var attempt = 0; attempt < maxAttempts; attempt++) {
-      final starterIndex = starterIndices[rng.nextInt(topStarterPoolSize)];
+      final starterPoolSize =
+          excessUsageByIndex != null && attempt < maxAttempts ~/ 2
+          ? lowUsageStarterPoolSize
+          : topStarterPoolSize;
+      final starterIndex = starterIndices[rng.nextInt(starterPoolSize)];
       final starter = pool.entries[starterIndex];
       final initialDirection = rng.nextBool()
           ? Direction.across
@@ -110,6 +155,7 @@ class PuzzleGenerator {
         entries: pool.entries,
         charIndex: charIndex,
         charFrequency: charFrequency,
+        excessUsageByIndex: excessUsageByIndex,
         rng: rng,
         budget: budget,
       )) {
@@ -170,8 +216,32 @@ class PuzzleGenerator {
     );
   }
 
+  /// Computes per-entry usage above the minimum usage within the same
+  /// difficulty tier so cross-tier frequency differences (e.g. smaller Hard
+  /// pools) do not distort difficulty balancing.
+  List<int> _buildExcessUsageByIndex(
+    List<_IndexedEntry> entries,
+    Map<String, int> usageCounts,
+  ) {
+    final minByDifficulty = <Difficulty, int>{};
+    for (final indexed in entries) {
+      final count = usageCounts[indexed.entry.id] ?? 0;
+      final diff = indexed.entry.difficulty;
+      final currentMin = minByDifficulty[diff];
+      if (currentMin == null || count < currentMin) {
+        minByDifficulty[diff] = count;
+      }
+    }
+    return List<int>.generate(entries.length, (i) {
+      final entry = entries[i].entry;
+      final count = usageCounts[entry.id] ?? 0;
+      return count - (minByDifficulty[entry.difficulty] ?? 0);
+    }, growable: false);
+  }
+
   Map<(Difficulty, String), List<_CharOccurrence>> _buildCharIndex(
     List<_IndexedEntry> entries,
+    List<int>? excessUsageByIndex,
   ) {
     final index = <(Difficulty, String), List<_CharOccurrence>>{};
     for (final indexed in entries) {
@@ -181,6 +251,18 @@ class PuzzleGenerator {
         index
             .putIfAbsent(key, () => <_CharOccurrence>[])
             .add(_CharOccurrence(indexed, i));
+      }
+    }
+    if (excessUsageByIndex != null) {
+      for (final bucket in index.values) {
+        bucket.sort((a, b) {
+          final usageCmp = excessUsageByIndex[a.indexed.index].compareTo(
+            excessUsageByIndex[b.indexed.index],
+          );
+          if (usageCmp != 0) return usageCmp;
+          final indexCmp = a.indexed.index.compareTo(b.indexed.index);
+          return indexCmp != 0 ? indexCmp : a.charIndex.compareTo(b.charIndex);
+        });
       }
     }
     return index;
@@ -215,6 +297,7 @@ class PuzzleGenerator {
     required List<_IndexedEntry> entries,
     required Map<(Difficulty, String), List<_CharOccurrence>> charIndex,
     required Map<String, int> charFrequency,
+    required List<int>? excessUsageByIndex,
     required Random rng,
     required _SearchBudget budget,
   }) {
@@ -229,6 +312,7 @@ class PuzzleGenerator {
       state: state,
       charIndex: charIndex,
       charFrequency: charFrequency,
+      excessUsageByIndex: excessUsageByIndex,
       rng: rng,
     );
     if (candidates.isEmpty) {
@@ -270,6 +354,7 @@ class PuzzleGenerator {
         entries: entries,
         charIndex: charIndex,
         charFrequency: charFrequency,
+        excessUsageByIndex: excessUsageByIndex,
         rng: rng,
         budget: budget,
       )) {
@@ -285,6 +370,7 @@ class PuzzleGenerator {
     required _SearchState state,
     required Map<(Difficulty, String), List<_CharOccurrence>> charIndex,
     required Map<String, int> charFrequency,
+    required List<int>? excessUsageByIndex,
     required Random rng,
   }) {
     final neededDifficulties = <Difficulty>[
@@ -320,7 +406,10 @@ class PuzzleGenerator {
           if (bucket == null || bucket.isEmpty) continue;
 
           final bucketLen = bucket.length;
-          final startOffset = bucketLen > maxBucketScan
+          // Buckets are pre-sorted by excess usage when usage balancing is
+          // active, so start at index 0 to inspect least-used entries first.
+          final startOffset =
+              excessUsageByIndex == null && bucketLen > maxBucketScan
               ? rng.nextInt(bucketLen)
               : 0;
           var inspected = 0;
@@ -347,6 +436,7 @@ class PuzzleGenerator {
               startRow: startRow,
               startCol: startCol,
               charFrequency: charFrequency,
+              excessUsage: excessUsageByIndex?[indexed.index] ?? 0,
               rng: rng,
             );
             if (score != null) {
@@ -380,6 +470,7 @@ class PuzzleGenerator {
     required int startRow,
     required int startCol,
     required Map<String, int> charFrequency,
+    required int excessUsage,
     required Random rng,
   }) {
     final chars = indexed.chars;
@@ -469,7 +560,8 @@ class PuzzleGenerator {
         aspectPenalty +
         scarcityBonus +
         balanceBonus +
-        addedOpenConnectivity * 0.35 +
+        addedOpenConnectivity * 0.35 -
+        excessUsage * 10.0 +
         rng.nextDouble() * 3.0;
   }
 

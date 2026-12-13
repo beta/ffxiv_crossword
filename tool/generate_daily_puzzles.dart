@@ -16,12 +16,18 @@ import 'package:ffxiv_crossword/domain/puzzle_validator.dart';
 
 const String _defaultLexiconPath = 'assets/lexicon.json';
 const String _defaultOutputPath = 'assets/daily_puzzles.json';
+const String _defaultSummaryPath = 'summary.txt';
 const String _defaultStartDate = '2026-12-01';
 const String _defaultEndDate = '2027-06-30';
+
+/// Minimum number of consecutive days during which a lexicon entry may appear
+/// at most once (excludes entries used in the preceding 6 days).
+const int _noRepeatWindowDays = 7;
 
 void main(List<String> args) {
   var lexiconPath = _defaultLexiconPath;
   var outputPath = _defaultOutputPath;
+  var summaryPath = _defaultSummaryPath;
   var startDateStr = _defaultStartDate;
   var endDateStr = _defaultEndDate;
 
@@ -31,6 +37,8 @@ void main(List<String> args) {
         lexiconPath = _requireArgValue(args, ++i, '--lexicon');
       case '--output':
         outputPath = _requireArgValue(args, ++i, '--output');
+      case '--summary':
+        summaryPath = _requireArgValue(args, ++i, '--summary');
       case '--start':
         startDateStr = _requireArgValue(args, ++i, '--start');
       case '--end':
@@ -40,7 +48,7 @@ void main(List<String> args) {
         stdout.writeln(
           'Usage: dart run tool/generate_daily_puzzles.dart '
           '[--start YYYY-MM-DD] [--end YYYY-MM-DD] '
-          '[--lexicon path] [--output path]',
+          '[--lexicon path] [--output path] [--summary path]',
         );
         return;
       default:
@@ -79,20 +87,39 @@ void main(List<String> args) {
   const generator = PuzzleGenerator(maxAttempts: 80);
   final puzzles = <CrosswordPuzzle>[];
   final seenSignatures = <String>{};
+  final usageCounts = <String, int>{
+    for (final entry in lexicon.entries) entry.id: 0,
+  };
 
   var current = startDate;
   var dayIndex = 0;
   while (!current.isAfter(endDate)) {
     final isoDate = DailyProgress.formatIsoDate(current);
+    final excludedIds = _recentEntryIds(puzzles, _noRepeatWindowDays - 1);
+    final availableLexicon = excludedIds.isEmpty
+        ? lexicon
+        : Lexicon(
+            version: lexicon.version,
+            entries: lexicon.entries
+                .where((entry) => !excludedIds.contains(entry.id))
+                .toList(growable: false),
+          );
     final puzzle = _generateUniqueDailyPuzzle(
       generator: generator,
       validator: validator,
-      lexicon: lexicon,
+      lexicon: availableLexicon,
       isoDate: isoDate,
       dayIndex: dayIndex,
       seenSignatures: seenSignatures,
+      usageCounts: usageCounts,
     );
     puzzles.add(puzzle);
+    for (final entry in puzzle.entries) {
+      final id = entry.id;
+      if (id != null && usageCounts.containsKey(id)) {
+        usageCounts[id] = usageCounts[id]! + 1;
+      }
+    }
     dayIndex++;
     current = DateTime.utc(current.year, current.month, current.day + 1);
   }
@@ -131,6 +158,78 @@ void main(List<String> args) {
     'Generated ${puzzles.length} daily puzzles ($startDateStr to $endDateStr) '
     '-> $outputPath (${outFile.lengthSync()} bytes).',
   );
+
+  final summaryText = _buildSummaryReport(
+    lexicon: lexicon,
+    puzzles: puzzles,
+    startDateStr: startDateStr,
+    endDateStr: endDateStr,
+  );
+  final summaryFile = File(summaryPath);
+  summaryFile.writeAsStringSync(summaryText, encoding: utf8);
+  stdout.writeln(
+    'Wrote lexicon usage summary -> $summaryPath '
+    '(${summaryFile.lengthSync()} bytes).',
+  );
+}
+
+/// Returns entry IDs used in the last [lookbackDays] generated puzzles.
+Set<String> _recentEntryIds(List<CrosswordPuzzle> puzzles, int lookbackDays) {
+  if (lookbackDays <= 0 || puzzles.isEmpty) {
+    return const <String>{};
+  }
+  final start = puzzles.length > lookbackDays
+      ? puzzles.length - lookbackDays
+      : 0;
+  final ids = <String>{};
+  for (var i = start; i < puzzles.length; i++) {
+    for (final entry in puzzles[i].entries) {
+      final id = entry.id;
+      if (id != null) {
+        ids.add(id);
+      }
+    }
+  }
+  return ids;
+}
+
+/// Formats lexicon entry usage counts across [puzzles] sorted from highest to
+/// lowest frequency, including entries with zero occurrences.
+String _buildSummaryReport({
+  required Lexicon lexicon,
+  required List<CrosswordPuzzle> puzzles,
+  required String startDateStr,
+  required String endDateStr,
+}) {
+  final countsById = <String, int>{
+    for (final entry in lexicon.entries) entry.id: 0,
+  };
+  for (final puzzle in puzzles) {
+    for (final entry in puzzle.entries) {
+      final id = entry.id;
+      if (id != null && countsById.containsKey(id)) {
+        countsById[id] = countsById[id]! + 1;
+      }
+    }
+  }
+
+  final sortedEntries = List<LexiconEntry>.from(lexicon.entries)
+    ..sort((a, b) {
+      final countCmp = countsById[b.id]!.compareTo(countsById[a.id]!);
+      if (countCmp != 0) return countCmp;
+      return a.id.compareTo(b.id);
+    });
+
+  final buffer = StringBuffer()
+    ..writeln(
+      'Date range: $startDateStr to $endDateStr (${puzzles.length} puzzles)',
+    )
+    ..writeln('Lexicon entries: ${lexicon.entries.length}')
+    ..writeln();
+  for (final entry in sortedEntries) {
+    buffer.writeln('${entry.answer}\t${countsById[entry.id]}');
+  }
+  return buffer.toString();
 }
 
 CrosswordPuzzle _generateUniqueDailyPuzzle({
@@ -140,6 +239,7 @@ CrosswordPuzzle _generateUniqueDailyPuzzle({
   required String isoDate,
   required int dayIndex,
   required Set<String> seenSignatures,
+  required Map<String, int> usageCounts,
 }) {
   const maxRetries = 20;
   for (var retry = 0; retry < maxRetries; retry++) {
@@ -149,6 +249,7 @@ CrosswordPuzzle _generateUniqueDailyPuzzle({
         lexicon: lexicon,
         mode: GameMode.raids,
         seed: seed,
+        usageCounts: usageCounts,
       );
       final ids = generated.entries.map((e) => e.id!).toList()..sort();
       final signature = ids.join(',');

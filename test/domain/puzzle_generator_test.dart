@@ -196,5 +196,41 @@ void main() {
         throwsA(isA<PuzzleGenerationException>()),
       );
     });
+
+    test(
+      'biases selection toward under-used entries when usageCounts is set',
+      () {
+        final lexicon = buildRichChineseTestLexicon();
+        final baseline = generator.generate(
+          lexicon: lexicon,
+          mode: GameMode.raids,
+          seed: 20261213,
+        );
+        final baselineIds = baseline.entries.map((e) => e.id!).toSet();
+
+        // Penalize entries chosen in the baseline puzzle so the next generation
+        // prefers entries with zero recorded usage.
+        final usageCounts = <String, int>{
+          for (final entry in lexicon.entries)
+            entry.id: baselineIds.contains(entry.id) ? 5 : 0,
+        };
+
+        final balanced = generator.generate(
+          lexicon: lexicon,
+          mode: GameMode.raids,
+          seed: 20261213,
+          usageCounts: usageCounts,
+        );
+        expect(validator.validatePuzzle(balanced).isValid, isTrue);
+
+        final balancedIds = balanced.entries.map((e) => e.id!).toSet();
+        final overlap = balancedIds.intersection(baselineIds).length;
+        expect(
+          overlap,
+          lessThan(GameMode.requiredEntryCount ~/ 2),
+          reason: 'Expected usageCounts to shift selection away from over-used entries.',
+        );
+      },
+    );
   });
 }
