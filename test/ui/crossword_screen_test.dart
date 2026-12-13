@@ -18,6 +18,7 @@ void main() {
     required CrosswordPuzzle puzzle,
     DailyProgressRepository? dailyProgressRepository,
     CrosswordPuzzle Function(GameMode mode, {int? seed})? puzzleLoader,
+    Future<bool> Function(Uri url)? onLaunchUrl,
     Size surfaceSize = const Size(1280, 800),
   }) async {
     tester.view.physicalSize = surfaceSize;
@@ -32,6 +33,7 @@ void main() {
         initialPuzzle: puzzle,
         dailyProgressRepository: dailyProgressRepository,
         puzzleLoader: puzzleLoader,
+        onLaunchUrl: onLaunchUrl,
       ),
     );
     await tester.pumpAndSettle();
@@ -712,15 +714,46 @@ void main() {
       expect(toggledTheme.brightness, Brightness.dark);
       expect(find.byTooltip('切换浅色模式'), findsOneWidget);
 
+      expect(find.byTooltip('帮助与关于'), findsOneWidget);
       await tester.tap(find.byKey(const Key('help_button')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('help_dialog')), findsOneWidget);
+      expect(find.text('帮助与关于'), findsOneWidget);
+      expect(find.text('词库说明与反馈'), findsOneWidget);
+      expect(find.textContaining('由 AI 完成'), findsOneWidget);
+      expect(find.textContaining('中文维基'), findsOneWidget);
+      expect(find.textContaining('CC BY-NC-SA 3.0'), findsOneWidget);
+      expect(find.textContaining('GitHub 提交 Issue'), findsOneWidget);
+      expect(find.textContaining('beta.kuang@gmail.com'), findsOneWidget);
 
       await tester.tap(find.text('明白了'));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('help_dialog')), findsNothing);
     },
   );
+
+  testWidgets('opens GitHub repository when tapping AppBar GitHub button', (
+    tester,
+  ) async {
+    final launchedUris = <Uri>[];
+    final puzzle = buildValidTestPuzzle(mode: GameMode.raids);
+    await pumpDesktopApp(
+      tester,
+      puzzle: puzzle,
+      onLaunchUrl: (uri) async {
+        launchedUris.add(uri);
+        return true;
+      },
+    );
+
+    expect(find.byTooltip('GitHub'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('github_button')));
+    await tester.pumpAndSettle();
+
+    expect(launchedUris, <Uri>[
+      Uri.parse('https://github.com/beta/ffxiv_crossword'),
+    ]);
+  });
 
   testWidgets(
     'loads today daily puzzle from PuzzleRepository without date switcher',
@@ -962,12 +995,14 @@ void main() {
         find.byKey(const Key('theme_toggle_button')),
       );
       final helpRect = tester.getRect(find.byKey(const Key('help_button')));
+      final githubRect = tester.getRect(find.byKey(const Key('github_button')));
       final submitRect = tester.getRect(find.byKey(const Key('submit_button')));
 
       expect(streakRect.right, lessThanOrEqualTo(clearRect.left));
       expect(clearRect.left, lessThan(themeRect.left));
       expect(themeRect.left, lessThan(helpRect.left));
-      expect(helpRect.left, lessThan(submitRect.left));
+      expect(helpRect.left, lessThan(githubRect.left));
+      expect(githubRect.left, lessThan(submitRect.left));
       expect((streakRect.center.dy - clearRect.center.dy).abs(), lessThan(8));
 
       // Switching to a random mode hides the daily streak badge.

@@ -29,6 +29,7 @@ class FfxivCrosswordApp extends StatefulWidget {
     this.dailyProgressRepository,
     this.puzzleLoader,
     this.initialThemeMode = ThemeMode.light,
+    this.onLaunchUrl,
   });
 
   final CrosswordPuzzle? initialPuzzle;
@@ -37,6 +38,7 @@ class FfxivCrosswordApp extends StatefulWidget {
   final DailyProgressRepository? dailyProgressRepository;
   final PuzzleLoader? puzzleLoader;
   final ThemeMode initialThemeMode;
+  final Future<bool> Function(Uri url)? onLaunchUrl;
 
   @override
   State<FfxivCrosswordApp> createState() => _FfxivCrosswordAppState();
@@ -78,6 +80,7 @@ class _FfxivCrosswordAppState extends State<FfxivCrosswordApp> {
         puzzleLoader: widget.puzzleLoader,
         themeMode: _themeMode,
         onToggleTheme: _toggleThemeMode,
+        onLaunchUrl: widget.onLaunchUrl,
       ),
     );
   }
