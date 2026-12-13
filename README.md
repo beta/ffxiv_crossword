@@ -8,6 +8,12 @@
 
 </div>
 
+![Made with Flutter](https://img.shields.io/badge/made_with-Flutter-blue?logo=flutter) [![Netlify Status](https://api.netlify.com/api/v1/badges/497f2d34-7830-482a-ab36-99327fe9a8ed/deploy-status)](https://app.netlify.com/projects/ffxivcrossword/deploys)
+
+## 开始游玩
+
+https://xivcrossword.betakuang.me/
+
 ## 项目介绍
 
 - **题材与词库**：以《最终幻想 14》为主题的简体中文填字游戏，内置涵盖地区、角色、职业、技能、副本、首领、世界观等 21 个分类的约 800 条官方简体中文词库。
