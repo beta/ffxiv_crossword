@@ -1129,7 +1129,7 @@
     {
       "id": "npc_045",
       "answer": "希尔达",
-      "clue": "伊修加德精灵族与人族混血的火枪队领袖，外号猎犬",
+      "clue": "伊修加德精灵族与人族混血的火枪队领袖，之后加入伊修加德警备团",
       "category": "npc_names",
       "difficulty": "medium",
       "tags": [
@@ -1362,7 +1362,7 @@
     {
       "id": "npc_065",
       "answer": "芙朵拉",
-      "clue": "曾率领髑髅连队效忠帝国、后获人工超越之力的阿拉米格女性",
+      "clue": "曾率领骷髅连队效忠帝国、后获人工超越之力的阿拉米格女性",
       "category": "npc_names",
       "difficulty": "medium",
       "tags": [
@@ -1374,7 +1374,7 @@
     {
       "id": "npc_066",
       "answer": "夜露",
-      "clue": "曾被任命为多玛代理总督、身世坎坷的女子，后化为夜神",
+      "clue": "曾被任命为多玛代理总督、身世坎坷的女子，后化为夜神月读",
       "category": "npc_names",
       "difficulty": "easy",
       "tags": [
@@ -1388,7 +1388,7 @@
       "answer": "朝阳",
       "clue": "夜露的义弟，以和平使者身份前往多玛的帝国全权大使",
       "category": "npc_names",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "tags": [
         "多玛",
         "加雷马帝国"
@@ -1420,7 +1420,7 @@
     {
       "id": "npc_070",
       "answer": "夕雾",
-      "clue": "来自多玛忍村的女忍者，擅长隐秘行动与双刀术",
+      "clue": "出身翠水乡的女忍者，擅长隐秘行动与使用双剑",
       "category": "npc_names",
       "difficulty": "easy",
       "tags": [
@@ -1464,7 +1464,7 @@
     {
       "id": "npc_074",
       "answer": "瓦尔桑",
-      "clue": "拉札罕总督府的太守，实为七大天龙之一弗栗多的化身",
+      "clue": "拉札罕总督，实为七大天龙之一弗栗多的化身",
       "category": "npc_names",
       "difficulty": "medium",
       "tags": [
@@ -1499,7 +1499,7 @@
     {
       "id": "npc_077",
       "answer": "古鲁加加",
-      "clue": "双头玛穆加族的图莱尤拉初代连王，以武勇与智慧统一大陆",
+      "clue": "双头辉鳞族的图莱尤拉初代连王，以武勇与智慧统一大陆",
       "category": "npc_names",
       "difficulty": "medium",
       "tags": [
@@ -1510,7 +1510,7 @@
     {
       "id": "npc_078",
       "answer": "巴库加加",
-      "clue": "拥有双头的玛穆加族战士，王位继承仪式的竞争者之一",
+      "clue": "拥有双头的辉鳞族战士，王位继承仪式的竞争者之一",
       "category": "npc_names",
       "difficulty": "medium",
       "tags": [
@@ -1556,7 +1556,7 @@
     {
       "id": "npc_082",
       "answer": "菲奥乌儿",
-      "clue": "伊尔美格的仙子族伙伴，称呼光之战士为可爱的枝桠",
+      "clue": "伊尔美格的仙子族伙伴，称呼光之战士为可爱的小树苗",
       "category": "npc_names",
       "difficulty": "easy",
       "tags": [
@@ -1580,7 +1580,7 @@
     {
       "id": "npc_084",
       "answer": "兰吉特",
-      "clue": "效力于游末邦、精通武术并追捕光之巫女的游末邦老将",
+      "clue": "精通武术并追捕光之巫女的游末邦军大将军",
       "category": "npc_names",
       "difficulty": "medium",
       "tags": [
@@ -1591,7 +1591,7 @@
     {
       "id": "npc_085",
       "answer": "鲁纳尔",
-      "clue": "第一世界拉凯提卡大森林夜之民中的硌狮族青年，敬仰雅修特拉",
+      "clue": "第一世界拉凯提卡大森林中的硌狮族夜之民导师，敬仰雅·修特拉",
       "category": "npc_names",
       "difficulty": "medium",
       "tags": [
@@ -1628,7 +1628,7 @@
     {
       "id": "npc_088",
       "answer": "高贝扎",
-      "clue": "虚无界身披黑甲的领袖，企图打破世界壁垒返回原初世界",
+      "clue": "虚无界身披黑甲的领袖，企图打破世界壁垒进攻原初世界",
       "category": "npc_names",
       "difficulty": "medium",
       "tags": [
@@ -1660,7 +1660,7 @@
     {
       "id": "npc_091",
       "answer": "吉尔伽美什",
-      "clue": "穿越次元寻找名剑的豪爽收藏家，常在大桥上与玩家交锋",
+      "clue": "寻找名剑的豪爽收藏家，常在大桥上与玩家交锋",
       "category": "npc_names",
       "difficulty": "easy",
       "tags": [
@@ -1682,7 +1682,7 @@
     {
       "id": "npc_093",
       "answer": "熙洛阿里亚珀",
-      "clue": "田园郡孤儿院的猫魅族负责人，首个登场的每周老主顾",
+      "clue": "田园郡孤儿院的猫魅族负责人，首个登场的老主顾对象",
       "category": "npc_names",
       "difficulty": "medium",
       "tags": [
@@ -1694,7 +1694,7 @@
     {
       "id": "npc_094",
       "answer": "梅娜格",
-      "clue": "神拳痕的阿拉米格解放军军需官兼老主顾交易对象",
+      "clue": "神拳痕的阿拉米格解放军领导者之一，老主顾交易对象",
       "category": "npc_names",
       "difficulty": "medium",
       "tags": [
@@ -1706,19 +1706,19 @@
     {
       "id": "npc_095",
       "answer": "亚德基拉",
-      "clue": "田园郡戴着头盔的哥布林商人，负责收藏品老主顾交易",
+      "clue": "田园郡戴着波奇头套的老主顾交易对象，崖畔亭的老板",
       "category": "npc_names",
       "difficulty": "hard",
       "tags": [
         "田园郡",
-        "哥布林族",
+        "敖龙族",
         "老主顾"
       ]
     },
     {
       "id": "npc_096",
       "answer": "凯希尔",
-      "clue": "游末邦树梢层蜂箱夜总会的经营者兼老主顾",
+      "clue": "游末邦蜂箱夜总会的猫魅族老主顾",
       "category": "npc_names",
       "difficulty": "hard",
       "tags": [
@@ -1730,7 +1730,7 @@
     {
       "id": "npc_097",
       "answer": "艾尔图",
-      "clue": "天穹街中渴望亲手创作工艺品的白龙老主顾",
+      "clue": "天穹街中渴望亲手创作工艺品的龙族老主顾",
       "category": "npc_names",
       "difficulty": "hard",
       "tags": [
@@ -1753,7 +1753,7 @@
     {
       "id": "npc_099",
       "answer": "尼托维凯",
-      "clue": "夏劳尼荒野萨卡图拉尔铁路公司的技师兼老主顾",
+      "clue": "夏劳尼荒野萨卡图拉尔铁路公司的司机兼老主顾",
       "category": "npc_names",
       "difficulty": "hard",
       "tags": [
@@ -1764,7 +1764,7 @@
     {
       "id": "job_001",
       "answer": "剑术师",
-      "clue": "乌尔达哈1级可选的防护基础职业，可转职为骑士",
+      "clue": "乌尔达哈 1 级可选的防护基础职业，可转职为骑士",
       "category": "jobs_classes",
       "difficulty": "easy",
       "tags": [
@@ -1776,7 +1776,7 @@
     {
       "id": "job_002",
       "answer": "斧术师",
-      "clue": "利姆萨罗敏萨1级可选的防护基础职业，可转职为战士",
+      "clue": "利姆萨罗敏萨 1 级可选的防护基础职业，可转职为战士",
       "category": "jobs_classes",
       "difficulty": "easy",
       "tags": [
@@ -1810,7 +1810,7 @@
     {
       "id": "job_005",
       "answer": "暗黑骑士",
-      "clue": "3.0在伊修加德解锁、挥舞双手大剑的防护特职",
+      "clue": "3.0 在伊修加德解锁、挥舞双手大剑的防护特职",
       "category": "jobs_classes",
       "difficulty": "easy",
       "tags": [
@@ -1822,7 +1822,7 @@
     {
       "id": "job_006",
       "answer": "绝枪战士",
-      "clue": "5.0在格里达尼亚解锁、使用枪刃的防护特职",
+      "clue": "5.0 在格里达尼亚解锁、使用枪刃的防护特职",
       "category": "jobs_classes",
       "difficulty": "easy",
       "tags": [
@@ -1834,7 +1834,7 @@
     {
       "id": "job_007",
       "answer": "格斗家",
-      "clue": "乌尔达哈1级可选的近战基础职业，可转职为武僧",
+      "clue": "乌尔达哈 1 级可选的近战基础职业，可转职为武僧",
       "category": "jobs_classes",
       "difficulty": "easy",
       "tags": [
@@ -1846,7 +1846,7 @@
     {
       "id": "job_008",
       "answer": "枪术师",
-      "clue": "格里达尼亚1级可选的近战基础职业，可转职为龙骑士",
+      "clue": "格里达尼亚 1 级可选的近战基础职业，可转职为龙骑士",
       "category": "jobs_classes",
       "difficulty": "easy",
       "tags": [
@@ -1903,7 +1903,7 @@
     {
       "id": "job_013",
       "answer": "武士",
-      "clue": "4.0在乌尔达哈解锁、使用太刀与居合斩的东方近战特职",
+      "clue": "4.0 在乌尔达哈解锁、使用太刀与居合斩的东方近战特职",
       "category": "jobs_classes",
       "difficulty": "easy",
       "tags": [
@@ -1915,7 +1915,7 @@
     {
       "id": "job_014",
       "answer": "钐镰客",
-      "clue": "6.0在乌尔达哈解锁、挥舞双手镰刀并借用妖异之力的近战特职",
+      "clue": "6.0 在乌尔达哈解锁、挥舞双手镰刀并借用妖异之力的近战特职",
       "category": "jobs_classes",
       "difficulty": "easy",
       "tags": [
@@ -1927,7 +1927,7 @@
     {
       "id": "job_015",
       "answer": "蝰蛇剑士",
-      "clue": "7.0在乌尔达哈解锁、使用可组合双剑的近战特职",
+      "clue": "7.0 在乌尔达哈解锁、使用可组合双剑的近战特职",
       "category": "jobs_classes",
       "difficulty": "easy",
       "tags": [
@@ -1939,7 +1939,7 @@
     {
       "id": "job_016",
       "answer": "驯兽师",
-      "clue": "在格里达尼亚解锁的近战设限特职",
+      "clue": "在格里达尼亚解锁的近战设限特职，可以捕获魔兽并召唤作战",
       "category": "jobs_classes",
       "difficulty": "medium",
       "tags": [
@@ -1951,7 +1951,7 @@
     {
       "id": "job_017",
       "answer": "弓箭手",
-      "clue": "格里达尼亚1级可选的远程物理基础职业，可转职为吟游诗人",
+      "clue": "格里达尼亚 1 级可选的远程物理基础职业，可转职为吟游诗人",
       "category": "jobs_classes",
       "difficulty": "easy",
       "tags": [
@@ -1974,7 +1974,7 @@
     {
       "id": "job_019",
       "answer": "机工士",
-      "clue": "3.0在伊修加德解锁、使用枪械与魔导机械的远程物理特职",
+      "clue": "3.0 在伊修加德解锁、使用枪械与魔导机械的远程物理特职",
       "category": "jobs_classes",
       "difficulty": "easy",
       "tags": [
@@ -1986,7 +1986,7 @@
     {
       "id": "job_020",
       "answer": "舞者",
-      "clue": "5.0在利姆萨罗敏萨解锁、投掷环刃并以舞步强化舞伴的特职",
+      "clue": "5.0 在利姆萨罗敏萨解锁、投掷环刃并以舞步强化舞伴的特职",
       "category": "jobs_classes",
       "difficulty": "easy",
       "tags": [
@@ -1998,7 +1998,7 @@
     {
       "id": "job_021",
       "answer": "咒术师",
-      "clue": "乌尔达哈1级可选的魔法基础职业，可转职为黑魔法师",
+      "clue": "乌尔达哈 1 级可选的魔法基础职业，可转职为黑魔法师",
       "category": "jobs_classes",
       "difficulty": "easy",
       "tags": [
@@ -2010,7 +2010,7 @@
     {
       "id": "job_022",
       "answer": "秘术师",
-      "clue": "利姆萨罗敏萨1级可选的基础职业，可同时转职为召唤师与学者",
+      "clue": "利姆萨罗敏萨 1 级可选的基础职业，可同时转职为召唤师与学者",
       "category": "jobs_classes",
       "difficulty": "easy",
       "tags": [
@@ -2046,7 +2046,7 @@
     {
       "id": "job_025",
       "answer": "赤魔法师",
-      "clue": "4.0在乌尔达哈解锁、融合黑白魔法与近战刺剑的魔法特职",
+      "clue": "4.0 在乌尔达哈解锁、融合黑白魔法与近战刺剑的魔法特职",
       "category": "jobs_classes",
       "difficulty": "easy",
       "tags": [
@@ -2058,7 +2058,7 @@
     {
       "id": "job_026",
       "answer": "绘灵法师",
-      "clue": "7.0在格里达尼亚解锁、挥动画笔将画作具现化的魔法特职",
+      "clue": "7.0 在格里达尼亚解锁、挥动画笔将画作具现化的魔法特职",
       "category": "jobs_classes",
       "difficulty": "easy",
       "tags": [
@@ -2082,7 +2082,7 @@
     {
       "id": "job_028",
       "answer": "幻术师",
-      "clue": "格里达尼亚1级可选的治疗基础职业，可转职为白魔法师",
+      "clue": "格里达尼亚 1 级可选的治疗基础职业，可转职为白魔法师",
       "category": "jobs_classes",
       "difficulty": "easy",
       "tags": [
@@ -2116,7 +2116,7 @@
     {
       "id": "job_031",
       "answer": "占星术士",
-      "clue": "3.0在伊修加德解锁、观星抽卡为队友增益的治疗特职",
+      "clue": "3.0 在伊修加德解锁、观星抽卡为队友增益的治疗特职",
       "category": "jobs_classes",
       "difficulty": "easy",
       "tags": [
@@ -2128,7 +2128,7 @@
     {
       "id": "job_032",
       "answer": "贤者",
-      "clue": "6.0在利姆萨罗敏萨解锁、操控四枚贤具的萨雷安治疗特职",
+      "clue": "6.0 在利姆萨罗敏萨解锁、操控四枚贤具的萨雷安治疗特职",
       "category": "jobs_classes",
       "difficulty": "easy",
       "tags": [
@@ -2331,7 +2331,7 @@
     {
       "id": "act_002",
       "answer": "铜墙铁盾",
-      "clue": "防护职业1级极限技，为全队提供20%减伤",
+      "clue": "防护职业 1 级极限技，为全队提供 20% 减伤",
       "category": "actions_skills",
       "difficulty": "medium",
       "tags": [
@@ -2342,7 +2342,7 @@
     {
       "id": "act_003",
       "answer": "坚守要塞",
-      "clue": "防护职业2级极限技，为全队提供40%减伤",
+      "clue": "防护职业 2 级极限技，为全队提供 40% 减伤",
       "category": "actions_skills",
       "difficulty": "medium",
       "tags": [
@@ -2353,7 +2353,7 @@
     {
       "id": "act_004",
       "answer": "终极堡垒",
-      "clue": "骑士专属3级防护极限技，展开巨大光翼屏障",
+      "clue": "骑士专属 3 级防护极限技，展开巨大光翼屏障",
       "category": "actions_skills",
       "difficulty": "easy",
       "tags": [
@@ -2365,7 +2365,7 @@
     {
       "id": "act_005",
       "answer": "原初大地",
-      "clue": "战士专属3级防护极限技，唤起岩壁守护队友",
+      "clue": "战士专属 3 级防护极限技，唤起岩壁守护队友",
       "category": "actions_skills",
       "difficulty": "medium",
       "tags": [
@@ -2377,7 +2377,7 @@
     {
       "id": "act_006",
       "answer": "暗黑之力",
-      "clue": "暗黑骑士专属3级防护极限技，展开暗影结界",
+      "clue": "暗黑骑士专属 3 级防护极限技，展开暗影结界",
       "category": "actions_skills",
       "difficulty": "medium",
       "tags": [
@@ -2389,7 +2389,7 @@
     {
       "id": "act_007",
       "answer": "灵魂之青",
-      "clue": "绝枪战士专属3级防护极限技，释放苍蓝能量屏障",
+      "clue": "绝枪战士专属 3 级防护极限技，释放苍蓝能量屏障",
       "category": "actions_skills",
       "difficulty": "medium",
       "tags": [
@@ -2401,7 +2401,7 @@
     {
       "id": "act_008",
       "answer": "勇猛烈斩",
-      "clue": "近战职业1级单体物理极限技",
+      "clue": "近战职业 1 级单体物理极限技",
       "category": "actions_skills",
       "difficulty": "medium",
       "tags": [
@@ -2412,7 +2412,7 @@
     {
       "id": "act_009",
       "answer": "刀光剑舞",
-      "clue": "近战职业2级单体物理极限技",
+      "clue": "近战职业 2 级单体物理极限技",
       "category": "actions_skills",
       "difficulty": "medium",
       "tags": [
@@ -2423,7 +2423,7 @@
     {
       "id": "act_010",
       "answer": "最终天堂",
-      "clue": "武僧专属3级近战极限技，以猛烈重拳击溃强敌",
+      "clue": "武僧专属 3 级近战极限技，以猛烈重拳击溃强敌",
       "category": "actions_skills",
       "difficulty": "easy",
       "tags": [
@@ -2435,7 +2435,7 @@
     {
       "id": "act_011",
       "answer": "苍穹龙炎",
-      "clue": "龙骑士专属3级近战极限技，召唤巨龙虚影俯冲敌阵",
+      "clue": "龙骑士专属 3 级近战极限技，召唤巨龙虚影俯冲敌阵",
       "category": "actions_skills",
       "difficulty": "easy",
       "tags": [
@@ -2447,7 +2447,7 @@
     {
       "id": "act_012",
       "answer": "月遁血祭",
-      "clue": "忍者专属3级近战极限技，在满月幻影下连续斩击",
+      "clue": "忍者专属 3 级近战极限技，在满月幻影下连续斩击",
       "category": "actions_skills",
       "difficulty": "medium",
       "tags": [
@@ -2459,7 +2459,7 @@
     {
       "id": "act_013",
       "answer": "生者必灭",
-      "clue": "武士专属3级近战极限技，一闪斩断万物的居合绝技",
+      "clue": "武士专属 3 级近战极限技，一闪斩断万物的居合绝技",
       "category": "actions_skills",
       "difficulty": "easy",
       "tags": [
@@ -2471,7 +2471,7 @@
     {
       "id": "act_014",
       "answer": "终结时刻",
-      "clue": "钐镰客专属3级近战极限技，挥动巨镰收割灵魂",
+      "clue": "钐镰客专属 3 级近战极限技，挥动巨镰收割灵魂",
       "category": "actions_skills",
       "difficulty": "medium",
       "tags": [
@@ -2483,7 +2483,7 @@
     {
       "id": "act_015",
       "answer": "吞世巨蛇",
-      "clue": "蝰蛇剑士专属3级近战极限技，双刃合击如巨蟒噬敌",
+      "clue": "蝰蛇剑士专属 3 级近战极限技，双刃合击如巨蟒噬敌",
       "category": "actions_skills",
       "difficulty": "medium",
       "tags": [
@@ -2495,7 +2495,7 @@
     {
       "id": "act_016",
       "answer": "冲天怒射",
-      "clue": "远程物理职业1级直线范围极限技",
+      "clue": "远程物理职业 1 级直线范围极限技",
       "category": "actions_skills",
       "difficulty": "medium",
       "tags": [
@@ -2506,7 +2506,7 @@
     {
       "id": "act_017",
       "answer": "亡命暴徒",
-      "clue": "远程物理职业2级直线范围极限技",
+      "clue": "远程物理职业 2 级直线范围极限技",
       "category": "actions_skills",
       "difficulty": "medium",
       "tags": [
@@ -2517,7 +2517,7 @@
     {
       "id": "act_018",
       "answer": "射手天箭",
-      "clue": "吟游诗人专属3级远程物理极限技，射出贯穿天际的光箭",
+      "clue": "吟游诗人专属 3 级远程物理极限技，射出贯穿天际的光箭",
       "category": "actions_skills",
       "difficulty": "medium",
       "tags": [
@@ -2529,7 +2529,7 @@
     {
       "id": "act_019",
       "answer": "卫星光束",
-      "clue": "机工士专属3级远程物理极限技，引导高空光束轰击直线目标",
+      "clue": "机工士专属 3 级远程物理极限技，引导高空光束轰击直线目标",
       "category": "actions_skills",
       "difficulty": "easy",
       "tags": [
@@ -2541,7 +2541,7 @@
     {
       "id": "act_020",
       "answer": "红舞华莲",
-      "clue": "舞者专属3级远程物理极限技，绽放绯红花瓣风暴",
+      "clue": "舞者专属 3 级远程物理极限技，绽放绯红花瓣风暴",
       "category": "actions_skills",
       "difficulty": "medium",
       "tags": [
@@ -2553,7 +2553,7 @@
     {
       "id": "act_021",
       "answer": "苍穹破碎",
-      "clue": "远程魔法职业1级圆形范围极限技",
+      "clue": "远程魔法职业 1 级圆形范围极限技",
       "category": "actions_skills",
       "difficulty": "medium",
       "tags": [
@@ -2564,7 +2564,7 @@
     {
       "id": "act_022",
       "answer": "星体风暴",
-      "clue": "远程魔法职业2级圆形范围极限技",
+      "clue": "远程魔法职业 2 级圆形范围极限技",
       "category": "actions_skills",
       "difficulty": "medium",
       "tags": [
@@ -2575,7 +2575,7 @@
     {
       "id": "act_023",
       "answer": "陨石流星",
-      "clue": "黑魔法师专属3级魔法极限技，召唤巨大陨石轰击全场",
+      "clue": "黑魔法师专属 3 级魔法极限技，召唤巨大陨石轰击全场",
       "category": "actions_skills",
       "difficulty": "easy",
       "tags": [
@@ -2587,7 +2587,7 @@
     {
       "id": "act_024",
       "answer": "万亿核爆",
-      "clue": "召唤师专属3级魔法极限技，降下毁灭性的龙神光柱",
+      "clue": "召唤师专属 3 级魔法极限技，降下毁灭性的龙神光柱",
       "category": "actions_skills",
       "difficulty": "easy",
       "tags": [
@@ -2600,7 +2600,7 @@
     {
       "id": "act_025",
       "answer": "赤红灾变",
-      "clue": "赤魔法师专属3级魔法极限技，以炫目红光席卷敌群",
+      "clue": "赤魔法师专属 3 级魔法极限技，以炫目红光席卷敌群",
       "category": "actions_skills",
       "difficulty": "easy",
       "tags": [
@@ -2612,7 +2612,7 @@
     {
       "id": "act_026",
       "answer": "赋彩幻想",
-      "clue": "绘灵法师专属3级魔法极限技，以缤纷颜料重塑战场",
+      "clue": "绘灵法师专属 3 级魔法极限技，以缤纷颜料重塑战场",
       "category": "actions_skills",
       "difficulty": "medium",
       "tags": [
@@ -2624,7 +2624,7 @@
     {
       "id": "act_027",
       "answer": "治愈微风",
-      "clue": "治疗职业1级群体恢复极限技，恢复全队25%体力",
+      "clue": "治疗职业 1 级群体恢复极限技，恢复全队 25% 体力",
       "category": "actions_skills",
       "difficulty": "medium",
       "tags": [
@@ -2635,7 +2635,7 @@
     {
       "id": "act_028",
       "answer": "大地气息",
-      "clue": "治疗职业2级群体恢复极限技，恢复全队60%体力",
+      "clue": "治疗职业 2 级群体恢复极限技，恢复全队 60% 体力",
       "category": "actions_skills",
       "difficulty": "medium",
       "tags": [
@@ -2646,7 +2646,7 @@
     {
       "id": "act_029",
       "answer": "生命鼓动",
-      "clue": "白魔法师专属3级治疗极限技，全员满血并复活倒地队友",
+      "clue": "白魔法师专属 3 级治疗极限技，全员满血并复活倒地队友",
       "category": "actions_skills",
       "difficulty": "easy",
       "tags": [
@@ -2658,7 +2658,7 @@
     {
       "id": "act_030",
       "answer": "天使之羽",
-      "clue": "学者专属3级治疗极限技，降下圣洁羽翼复活全队",
+      "clue": "学者专属 3 级治疗极限技，降下圣洁羽翼复活全队",
       "category": "actions_skills",
       "difficulty": "medium",
       "tags": [
@@ -2670,7 +2670,7 @@
     {
       "id": "act_031",
       "answer": "星天开门",
-      "clue": "占星术士专属3级治疗极限技，开启星门复苏全员",
+      "clue": "占星术士专属 3 级治疗极限技，开启星门复苏全员",
       "category": "actions_skills",
       "difficulty": "easy",
       "tags": [
@@ -2682,7 +2682,7 @@
     {
       "id": "act_032",
       "answer": "术道恒久",
-      "clue": "贤者专属3级治疗极限技，展开宏大法阵挽救团队",
+      "clue": "贤者专属 3 级治疗极限技，展开宏大法阵挽救团队",
       "category": "actions_skills",
       "difficulty": "medium",
       "tags": [
@@ -2760,7 +2760,7 @@
     {
       "id": "act_039",
       "answer": "疾风迅雷",
-      "clue": "武僧提升攻击速度的标志性战斗特性",
+      "clue": "武僧 1 级特性，提升自身攻击与复唱速度",
       "category": "actions_skills",
       "difficulty": "medium",
       "tags": [
