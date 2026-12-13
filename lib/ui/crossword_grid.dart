@@ -25,6 +25,8 @@ class CrosswordGrid extends StatefulWidget {
     super.key,
     required this.controller,
     required this.inputFocusNode,
+    this.enableDirectInput = true,
+    this.onCellTap,
   });
 
   final CrosswordController controller;
@@ -32,6 +34,14 @@ class CrosswordGrid extends StatefulWidget {
   /// Focus node attached to the grid's hidden IME-capable text field so outer
   /// controls (such as clue clicks) can return keyboard focus to the board.
   final FocusNode inputFocusNode;
+
+  /// Whether direct keyboard and hidden-field IME input is enabled on the grid.
+  /// Disabled on mobile platforms where input is routed through an explicit
+  /// entry text box instead.
+  final bool enableDirectInput;
+
+  /// Optional callback invoked after a playable cell is tapped and selected.
+  final ValueChanged<GridPoint>? onCellTap;
 
   @override
   State<CrosswordGrid> createState() => _CrosswordGridState();
@@ -44,16 +54,21 @@ class _CrosswordGridState extends State<CrosswordGrid> {
   @override
   void initState() {
     super.initState();
-    widget.inputFocusNode.onKeyEvent = _handleKeyEvent;
+    if (widget.enableDirectInput) {
+      widget.inputFocusNode.onKeyEvent = _handleKeyEvent;
+    }
     _textController.addListener(_handleTextChange);
   }
 
   @override
   void didUpdateWidget(covariant CrosswordGrid oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.inputFocusNode != widget.inputFocusNode) {
+    if (oldWidget.inputFocusNode != widget.inputFocusNode ||
+        oldWidget.enableDirectInput != widget.enableDirectInput) {
       oldWidget.inputFocusNode.onKeyEvent = null;
-      widget.inputFocusNode.onKeyEvent = _handleKeyEvent;
+      widget.inputFocusNode.onKeyEvent = widget.enableDirectInput
+          ? _handleKeyEvent
+          : null;
     }
   }
 
@@ -149,7 +164,10 @@ class _CrosswordGridState extends State<CrosswordGrid> {
 
   void _onCellTapped(GridPoint point) {
     widget.controller.selectCell(point);
-    widget.inputFocusNode.requestFocus();
+    if (widget.enableDirectInput) {
+      widget.inputFocusNode.requestFocus();
+    }
+    widget.onCellTap?.call(point);
   }
 
   @override
@@ -211,36 +229,37 @@ class _CrosswordGridState extends State<CrosswordGrid> {
               ),
               child: Stack(
                 children: <Widget>[
-                  // Anchor the invisible TextField to the active cell so
-                  // desktop/web OS IME candidate popups appear near the cursor.
-                  Positioned(
-                    left: selected.col * cellSize,
-                    top: selected.row * cellSize,
-                    width: cellSize,
-                    height: cellSize,
-                    child: IgnorePointer(
-                      child: Opacity(
-                        opacity: 0.0,
-                        child: TextField(
-                          key: crosswordTextInputKey,
-                          controller: _textController,
-                          focusNode: widget.inputFocusNode,
-                          autofocus: true,
-                          readOnly: widget.controller.isLocked,
-                          autocorrect: false,
-                          enableSuggestions: false,
-                          enableInteractiveSelection: false,
-                          showCursor: false,
-                          maxLines: 1,
-                          decoration: const InputDecoration(
-                            border: InputBorder.none,
-                            isCollapsed: true,
-                            contentPadding: EdgeInsets.zero,
+                  if (widget.enableDirectInput)
+                    // Anchor the invisible TextField to the active cell so
+                    // desktop/web OS IME candidate popups appear near the cursor.
+                    Positioned(
+                      left: selected.col * cellSize,
+                      top: selected.row * cellSize,
+                      width: cellSize,
+                      height: cellSize,
+                      child: IgnorePointer(
+                        child: Opacity(
+                          opacity: 0.0,
+                          child: TextField(
+                            key: crosswordTextInputKey,
+                            controller: _textController,
+                            focusNode: widget.inputFocusNode,
+                            autofocus: true,
+                            readOnly: widget.controller.isLocked,
+                            autocorrect: false,
+                            enableSuggestions: false,
+                            enableInteractiveSelection: false,
+                            showCursor: false,
+                            maxLines: 1,
+                            decoration: const InputDecoration(
+                              border: InputBorder.none,
+                              isCollapsed: true,
+                              contentPadding: EdgeInsets.zero,
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
                   Column(
                     mainAxisSize: MainAxisSize.min,
                     children: List<Widget>.generate(puzzle.height, (row) {

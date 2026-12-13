@@ -5,6 +5,7 @@ library;
 
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -21,6 +22,19 @@ import 'ui_labels.dart';
 /// Responsive breakpoint separating wide desktop split layout from compact
 /// stacked layout.
 const double _wideLayoutBreakpoint = 900.0;
+
+/// Widget keys for the mobile fixed-length entry input bar shown below the
+/// active clue banner on mobile platforms.
+const Key mobileEntryInputBarKey = Key('mobile_entry_input_bar');
+const Key mobileEntryTextInputKey = Key('mobile_entry_text_input');
+const Key mobileEntryApplyButtonKey = Key('mobile_entry_apply_button');
+const Key mobileEntryCloseButtonKey = Key('mobile_entry_close_button');
+
+/// Returns true when [platform] represents a mobile OS (Android or iOS),
+/// including mobile web browsers where Flutter maps the browser's user agent
+/// to [TargetPlatform.android] or [TargetPlatform.iOS].
+bool isMobileTargetPlatform(TargetPlatform platform) =>
+    platform == TargetPlatform.android || platform == TargetPlatform.iOS;
 
 final Uri _githubRepoUri = Uri.parse('https://github.com/beta/ffxiv_crossword');
 
@@ -72,11 +86,19 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
   late final DailyProgressRepository _dailyProgress;
   CrosswordController? _controller;
   final FocusNode _inputFocusNode = FocusNode(debugLabel: 'CrosswordGridInput');
+  final TextEditingController _mobileTextController = TextEditingController();
+  final FocusNode _mobileInputFocusNode = FocusNode(
+    debugLabel: 'MobileEntryInput',
+  );
   final Stopwatch _elapsedStopwatch = Stopwatch();
 
   Object? _loadError;
   bool _isLoading = false;
+  bool _isMobileInputVisible = false;
   int _loadRequestId = 0;
+
+  bool get _isMobilePlatform =>
+      isMobileTargetPlatform(Theme.of(context).platform);
 
   bool _shouldRestoreCompletedDaily(CrosswordPuzzle puzzle) =>
       puzzle.mode.isDaily && _dailyProgress.isTodayCompleted;
@@ -121,6 +143,7 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
         !controller.isLocked) {
       controller.restoreSolved();
       _elapsedStopwatch.stop();
+      _isMobileInputVisible = false;
     }
     setState(() {});
   }
@@ -130,15 +153,64 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
     _elapsedStopwatch.stop();
     _controller?.dispose();
     _inputFocusNode.dispose();
+    _mobileTextController.dispose();
+    _mobileInputFocusNode.dispose();
     super.dispose();
   }
 
   void _requestGridFocus() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) {
+      if (mounted && !_isMobilePlatform) {
         _inputFocusNode.requestFocus();
       }
     });
+  }
+
+  void _syncMobileInputToActiveEntry() {
+    final entry = _controller?.activeEntry;
+    if (entry == null) return;
+    final prefix = _controller!.entryInputPrefix(entry);
+    _mobileTextController.value = TextEditingValue(
+      text: prefix,
+      selection: TextSelection.collapsed(offset: prefix.length),
+    );
+  }
+
+  void _handleMobileCellTap(GridPoint _) {
+    final controller = _controller;
+    if (controller == null ||
+        controller.isLocked ||
+        controller.activeEntry == null) {
+      return;
+    }
+    _syncMobileInputToActiveEntry();
+    if (!_isMobileInputVisible) {
+      setState(() {
+        _isMobileInputVisible = true;
+      });
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _isMobileInputVisible) {
+        _mobileInputFocusNode.requestFocus();
+      }
+    });
+  }
+
+  void _applyMobileInput() {
+    final controller = _controller;
+    if (controller == null || controller.isLocked) return;
+    controller.setActiveEntryText(_mobileTextController.text);
+    _closeMobileInput();
+  }
+
+  void _closeMobileInput() {
+    _mobileInputFocusNode.unfocus();
+    _mobileTextController.clear();
+    if (_isMobileInputVisible) {
+      setState(() {
+        _isMobileInputVisible = false;
+      });
+    }
   }
 
   void _applyLoadedPuzzle(CrosswordPuzzle puzzle) {
@@ -155,6 +227,9 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
     }
     _loadError = null;
     _isLoading = false;
+    _isMobileInputVisible = false;
+    _mobileTextController.clear();
+    _mobileInputFocusNode.unfocus();
     setState(() {});
     _requestGridFocus();
   }
@@ -313,6 +388,7 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
 
     if (confirmed == true && mounted) {
       controller.clearAll();
+      _closeMobileInput();
       _elapsedStopwatch
         ..reset()
         ..start();
@@ -324,6 +400,7 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
     final controller = _controller;
     if (controller == null || controller.isLocked) return;
 
+    _closeMobileInput();
     final result = controller.submit();
     if (result.isSolved) {
       _elapsedStopwatch.stop();
@@ -501,7 +578,13 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
 
   void _onSelectClueEntry(PlacedEntry entry) {
     _controller?.selectEntry(entry);
-    _inputFocusNode.requestFocus();
+    if (_isMobilePlatform) {
+      if (_isMobileInputVisible) {
+        _syncMobileInputToActiveEntry();
+      }
+    } else {
+      _inputFocusNode.requestFocus();
+    }
   }
 
   static String _formatElapsed(Duration duration) {
@@ -644,9 +727,11 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
           ),
           body: LayoutBuilder(
             builder: (context, constraints) {
+              final isMobile = _isMobilePlatform;
               final isWide = constraints.maxWidth >= _wideLayoutBreakpoint;
               final showShortcutsFooter =
-                  !isCompactBar && constraints.maxHeight >= 520;
+                  !isMobile && !isCompactBar && constraints.maxHeight >= 520;
+              final activeEntry = controller.activeEntry;
 
               final boardSection = Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -656,17 +741,46 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
                     isCompact: isCompactBar,
                     onPrevious: () {
                       controller.moveToNextEntry(reverse: true);
-                      _inputFocusNode.requestFocus();
+                      if (isMobile) {
+                        if (_isMobileInputVisible) {
+                          _syncMobileInputToActiveEntry();
+                        }
+                      } else {
+                        _inputFocusNode.requestFocus();
+                      }
                     },
                     onNext: () {
                       controller.moveToNextEntry();
-                      _inputFocusNode.requestFocus();
+                      if (isMobile) {
+                        if (_isMobileInputVisible) {
+                          _syncMobileInputToActiveEntry();
+                        }
+                      } else {
+                        _inputFocusNode.requestFocus();
+                      }
                     },
                     onToggleDirection: () {
                       controller.toggleDirection();
-                      _inputFocusNode.requestFocus();
+                      if (isMobile) {
+                        if (_isMobileInputVisible) {
+                          _syncMobileInputToActiveEntry();
+                        }
+                      } else {
+                        _inputFocusNode.requestFocus();
+                      }
                     },
                   ),
+                  if (isMobile &&
+                      _isMobileInputVisible &&
+                      !controller.isLocked &&
+                      activeEntry != null)
+                    _MobileEntryInputBar(
+                      entry: activeEntry,
+                      textController: _mobileTextController,
+                      focusNode: _mobileInputFocusNode,
+                      onApply: _applyMobileInput,
+                      onClose: _closeMobileInput,
+                    ),
                   if (session.lastSubmission != null)
                     _SubmissionBanner(
                       result: session.lastSubmission!,
@@ -676,6 +790,8 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
                     child: CrosswordGrid(
                       controller: controller,
                       inputFocusNode: _inputFocusNode,
+                      enableDirectInput: !isMobile,
+                      onCellTap: isMobile ? _handleMobileCellTap : null,
                     ),
                   ),
                   if (showShortcutsFooter) const _ShortcutHintsBar(),
@@ -1283,6 +1399,108 @@ class _MetaPill extends StatelessWidget {
           fontWeight: FontWeight.w600,
           color: color,
         ),
+      ),
+    );
+  }
+}
+
+class _MobileEntryInputBar extends StatelessWidget {
+  const _MobileEntryInputBar({
+    required this.entry,
+    required this.textController,
+    required this.focusNode,
+    required this.onApply,
+    required this.onClose,
+  });
+
+  final PlacedEntry entry;
+  final TextEditingController textController;
+  final FocusNode focusNode;
+  final VoidCallback onApply;
+  final VoidCallback onClose;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final colors = FfxivCrosswordColors.of(context);
+
+    return Container(
+      key: mobileEntryInputBarKey,
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerLowest,
+        border: Border(bottom: BorderSide(color: scheme.outlineVariant)),
+      ),
+      child: Row(
+        children: <Widget>[
+          Expanded(
+            child: ValueListenableBuilder<TextEditingValue>(
+              valueListenable: textController,
+              builder: (context, value, _) {
+                final charCount = value.text.characters.length;
+                return TextField(
+                  key: mobileEntryTextInputKey,
+                  controller: textController,
+                  focusNode: focusNode,
+                  maxLength: entry.length,
+                  // Allow CJK IME composition (e.g. Pinyin) to exceed the
+                  // final character limit until the Hanzi are committed.
+                  maxLengthEnforcement:
+                      MaxLengthEnforcement.truncateAfterCompositionEnds,
+                  buildCounter: (
+                    _, {
+                    required currentLength,
+                    required isFocused,
+                    required maxLength,
+                  }) => null,
+                  textInputAction: TextInputAction.done,
+                  onSubmitted: (_) => onApply(),
+                  autocorrect: false,
+                  maxLines: 1,
+                  decoration: InputDecoration(
+                    isDense: true,
+                    filled: true,
+                    fillColor: scheme.surface,
+                    hintText: '输入 ${entry.length} 字答案',
+                    suffixText: '$charCount/${entry.length}字',
+                    suffixStyle: Theme.of(context).textTheme.labelMedium
+                        ?.copyWith(
+                          color: charCount == entry.length
+                              ? colors.aetheryteAccent
+                              : scheme.onSurfaceVariant,
+                          fontWeight: FontWeight.w600,
+                        ),
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 9,
+                    ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(width: 8),
+          FilledButton(
+            key: mobileEntryApplyButtonKey,
+            onPressed: onApply,
+            style: FilledButton.styleFrom(
+              visualDensity: VisualDensity.compact,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            ),
+            child: const Text('填入'),
+          ),
+          const SizedBox(width: 2),
+          IconButton(
+            key: mobileEntryCloseButtonKey,
+            tooltip: '收起输入',
+            onPressed: onClose,
+            icon: const Icon(Icons.close, size: 20),
+            visualDensity: VisualDensity.compact,
+          ),
+        ],
       ),
     );
   }

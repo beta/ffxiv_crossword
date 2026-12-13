@@ -219,5 +219,37 @@ void main() {
       controller.moveToNextEntry();
       expect(controller.activeEntry, puzzle.acrossEntries[2]);
     });
+
+    test('setActiveEntryText replaces active entry cells and respects fixed length', () {
+      final puzzle = buildValidTestPuzzle();
+      final controller = CrosswordController(puzzle);
+      final entry = puzzle.acrossEntries.first;
+
+      // Writes normalized text up to entry.length and truncates overflow.
+      final exactFill = List<String>.filled(entry.length, '光').join();
+      controller.setActiveEntryText(' $exactFill·多余字');
+      expect(controller.entryInputPrefix(entry), exactFill);
+      expect(controller.selectedCell, entry.end);
+
+      // Replacing with shorter text clears trailing cells.
+      controller.setActiveEntryText('ab');
+      expect(controller.session.inputAt(entry.cellAt(0)), 'A');
+      expect(controller.session.inputAt(entry.cellAt(1)), 'B');
+      expect(controller.session.inputAt(entry.cellAt(2)), isNull);
+      expect(controller.entryInputPrefix(entry), 'AB');
+      expect(controller.selectedCell, entry.cellAt(2));
+
+      // Replacing with empty string clears all cells of the active entry.
+      controller.setActiveEntryText('');
+      for (final cell in entry.cells) {
+        expect(controller.session.inputAt(cell), isNull);
+      }
+      expect(controller.entryInputPrefix(entry), '');
+      expect(controller.selectedCell, entry.start);
+
+      // Leading gap stops entryInputPrefix at index 0.
+      controller.session.setInput(entry.cellAt(1), '之');
+      expect(controller.entryInputPrefix(entry), '');
+    });
   });
 }
