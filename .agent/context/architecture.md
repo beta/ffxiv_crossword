@@ -41,8 +41,9 @@ ffxiv_crossword/
 │   ├── data/                         # Bundled asset invariant and PuzzleRepository tests
 │   └── ui/                           # Controller unit tests and interactive widget tests for lib/ui/
 ├── tool/
-│   ├── common_zh_chars.txt   # GB2312 Level-1 common Simplified Chinese character set (3,755 chars)
-│   └── subset_fonts.dart     # Reproducible font subsetting script using Flutter SDK font-subset
+│   ├── gb2312_chars.txt      # Preserved GB2312 Level-1 + Level-2 baseline Simplified Chinese character set (6,763 chars)
+│   ├── common_zh_chars.txt   # Generated union of gb2312_chars.txt plus all CJK ideographs from lexicon, puzzles, and UI
+│   └── subset_fonts.dart     # Rebuilds common_zh_chars.txt and subsets MiSans fonts using Flutter SDK font-subset
 ├── macos/ web/ windows/              # Target platform runners
 ├── analysis_options.yaml             # Dart analyzer configuration
 └── pubspec.yaml                      # Package manifest

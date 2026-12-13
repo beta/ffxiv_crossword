@@ -1,13 +1,21 @@
-/// Subsets local MiSans static TTF weights for bundling in Flutter Web
+/// Rebuilds `tool/common_zh_chars.txt` from the GB2312 baseline plus project
+/// data and subsets local MiSans static TTF weights for bundling in Flutter Web
 /// (CanvasKit) and desktop fallbacks.
 ///
 /// Usage:
-///   dart run tool/subset_fonts.dart [--source-dir <dir>] [--output-dir <dir>] [--font-subset <path>]
+///   dart run tool/subset_fonts.dart [options]
 ///
-/// Reads `MiSans-Regular.ttf` and `MiSans-Bold.ttf` from `--source-dir`
-/// (defaults to the repository root `.`) and writes subsetted fonts into
-/// `assets/fonts/` using the Flutter SDK's bundled `font-subset` (HarfBuzz)
-/// binary.
+/// By default, this script:
+///   1. Rebuilds `tool/common_zh_chars.txt` as the deduplicated union of the
+///      preserved GB2312 Level-1 + Level-2 baseline (`tool/gb2312_chars.txt`)
+///      and all CJK ideographs found in `assets/lexicon.json`,
+///      `assets/daily_puzzles.json`, and `lib/**/*.dart`.
+///   2. Subsets `MiSans-Regular.ttf` and `MiSans-Bold.ttf` from `--source-dir`
+///      (defaults to the repository root `.`) into `assets/fonts/` using the
+///      Flutter SDK's bundled `font-subset` (HarfBuzz) binary.
+///
+/// Pass `--chars-only` to rebuild `tool/common_zh_chars.txt` without running
+/// `font-subset`.
 library;
 
 import 'dart:convert';
@@ -15,7 +23,9 @@ import 'dart:io';
 
 const String _defaultSourceDir = '.';
 const String _defaultOutputDir = 'assets/fonts';
-const String _commonZhCharsPath = 'tool/common_zh_chars.txt';
+const String _defaultBaseZhCharsPath = 'tool/gb2312_chars.txt';
+const String _defaultCommonZhCharsPath = 'tool/common_zh_chars.txt';
+const int _charsPerLine = 64;
 
 const List<String> _fontFileNames = <String>[
   'MiSans-Regular.ttf',
@@ -78,19 +88,53 @@ class _CliOptions {
     this.sourceDir = _defaultSourceDir,
     this.fontSubsetPath,
     this.outputDir = _defaultOutputDir,
+    this.baseCharsPath = _defaultBaseZhCharsPath,
+    this.commonCharsPath = _defaultCommonZhCharsPath,
+    this.charsOnly = false,
     this.showHelp = false,
   });
 
   final String sourceDir;
   final String? fontSubsetPath;
   final String outputDir;
+  final String baseCharsPath;
+  final String commonCharsPath;
+  final bool charsOnly;
   final bool showHelp;
+}
+
+class _RebuildResult {
+  const _RebuildResult({
+    required this.baselineCount,
+    required this.extraProjectCount,
+    required this.totalCount,
+  });
+
+  final int baselineCount;
+  final int extraProjectCount;
+  final int totalCount;
 }
 
 Future<void> main(List<String> args) async {
   final options = _parseArgs(args);
   if (options.showHelp) {
     _printUsage();
+    return;
+  }
+
+  final projectFiles = _collectProjectFiles();
+  final rebuildResult = _rebuildCommonZhChars(
+    baseCharsFile: File(options.baseCharsPath),
+    outputCharsFile: File(options.commonCharsPath),
+    projectFiles: projectFiles,
+  );
+  stdout.writeln(
+    'Updated ${options.commonCharsPath}: ${rebuildResult.totalCount} unique '
+    'characters (${rebuildResult.baselineCount} baseline + '
+    '${rebuildResult.extraProjectCount} extra from lexicon/puzzles/UI).',
+  );
+
+  if (options.charsOnly) {
     return;
   }
 
@@ -110,20 +154,15 @@ Future<void> main(List<String> args) async {
   }
 
   // Require every non-control character referenced by game data and Dart UI.
-  _addFileCodePoints(File('assets/lexicon.json'), requiredCodePoints);
-  _addFileCodePoints(File('assets/daily_puzzles.json'), requiredCodePoints);
-  final libDir = Directory('lib');
-  if (libDir.existsSync()) {
-    for (final entity in libDir.listSync(recursive: true)) {
-      if (entity is File && entity.path.endsWith('.dart')) {
-        _addFileCodePoints(entity, requiredCodePoints);
-      }
-    }
+  for (final file in projectFiles) {
+    _addFileCodePoints(file, requiredCodePoints);
   }
 
-  // Include GB2312 Level-1 common Simplified Chinese characters and fullwidth
-  // ASCII / CJK punctuation as optional codepoints for player IME input.
-  final commonCharsFile = File(_commonZhCharsPath);
+  // Include the rebuilt common Simplified Chinese character set (GB2312
+  // Level-1 + Level-2 baseline plus any extra project ideographs) and
+  // fullwidth ASCII / CJK punctuation as optional codepoints for player IME
+  // input.
+  final commonCharsFile = File(options.commonCharsPath);
   if (commonCharsFile.existsSync()) {
     _addFileCodePoints(commonCharsFile, optionalCodePoints);
   }
@@ -169,10 +208,101 @@ Future<void> main(List<String> args) async {
   }
 }
 
+List<File> _collectProjectFiles() {
+  final files = <File>[];
+  for (final path in const <String>[
+    'assets/lexicon.json',
+    'assets/daily_puzzles.json',
+  ]) {
+    final file = File(path);
+    if (file.existsSync()) {
+      files.add(file);
+    }
+  }
+
+  final libDir = Directory('lib');
+  if (libDir.existsSync()) {
+    final dartFiles =
+        libDir
+            .listSync(recursive: true)
+            .whereType<File>()
+            .where((file) => file.path.endsWith('.dart'))
+            .toList()
+          ..sort((a, b) => a.path.compareTo(b.path));
+    files.addAll(dartFiles);
+  }
+  return files;
+}
+
+_RebuildResult _rebuildCommonZhChars({
+  required File baseCharsFile,
+  required File outputCharsFile,
+  required List<File> projectFiles,
+}) {
+  if (!baseCharsFile.existsSync()) {
+    throw StateError(
+      'Missing baseline character file: ${baseCharsFile.path}. '
+      'Pass --base-chars <path> to specify a valid baseline file.',
+    );
+  }
+
+  // Preserve baseline ordering so diffs stay minimal when extra characters are
+  // appended from lexicon updates.
+  final orderedCodePoints = <int>[];
+  final seen = <int>{};
+  for (final cp in baseCharsFile.readAsStringSync(encoding: utf8).runes) {
+    if (cp > 0x0020 && seen.add(cp)) {
+      orderedCodePoints.add(cp);
+    }
+  }
+  final baselineCount = orderedCodePoints.length;
+
+  final extraProjectCodePoints = <int>{};
+  for (final file in projectFiles) {
+    for (final cp in file.readAsStringSync(encoding: utf8).runes) {
+      if (_isCjkIdeograph(cp) && !seen.contains(cp)) {
+        extraProjectCodePoints.add(cp);
+      }
+    }
+  }
+
+  final extraSorted = extraProjectCodePoints.toList()..sort();
+  orderedCodePoints.addAll(extraSorted);
+
+  final buffer = StringBuffer();
+  for (var i = 0; i < orderedCodePoints.length; i += _charsPerLine) {
+    final end = (i + _charsPerLine < orderedCodePoints.length)
+        ? i + _charsPerLine
+        : orderedCodePoints.length;
+    buffer.writeln(String.fromCharCodes(orderedCodePoints.sublist(i, end)));
+  }
+
+  if (!outputCharsFile.parent.existsSync()) {
+    outputCharsFile.parent.createSync(recursive: true);
+  }
+  outputCharsFile.writeAsStringSync(buffer.toString(), encoding: utf8);
+
+  return _RebuildResult(
+    baselineCount: baselineCount,
+    extraProjectCount: extraSorted.length,
+    totalCount: orderedCodePoints.length,
+  );
+}
+
+bool _isCjkIdeograph(int cp) {
+  return (cp >= 0x3400 && cp <= 0x4DBF) || // CJK Extension A
+      (cp >= 0x4E00 && cp <= 0x9FFF) || // CJK Unified Ideographs
+      (cp >= 0xF900 && cp <= 0xFAFF) || // CJK Compatibility Ideographs
+      (cp >= 0x20000 && cp <= 0x323AF); // CJK Extensions B-G
+}
+
 _CliOptions _parseArgs(List<String> args) {
   var sourceDir = _defaultSourceDir;
   String? fontSubsetPath;
   var outputDir = _defaultOutputDir;
+  var baseCharsPath = _defaultBaseZhCharsPath;
+  var commonCharsPath = _defaultCommonZhCharsPath;
+  var charsOnly = false;
   var showHelp = false;
 
   for (var i = 0; i < args.length; i++) {
@@ -180,12 +310,18 @@ _CliOptions _parseArgs(List<String> args) {
       case '-h':
       case '--help':
         showHelp = true;
+      case '--chars-only':
+        charsOnly = true;
       case '--source-dir':
         sourceDir = _requireArgValue(args, ++i, '--source-dir');
       case '--font-subset':
         fontSubsetPath = _requireArgValue(args, ++i, '--font-subset');
       case '--output-dir':
         outputDir = _requireArgValue(args, ++i, '--output-dir');
+      case '--base-chars':
+        baseCharsPath = _requireArgValue(args, ++i, '--base-chars');
+      case '--common-chars':
+        commonCharsPath = _requireArgValue(args, ++i, '--common-chars');
       default:
         throw ArgumentError('Unknown option: ${args[i]}');
     }
@@ -195,6 +331,9 @@ _CliOptions _parseArgs(List<String> args) {
     sourceDir: sourceDir,
     fontSubsetPath: fontSubsetPath,
     outputDir: outputDir,
+    baseCharsPath: baseCharsPath,
+    commonCharsPath: commonCharsPath,
+    charsOnly: charsOnly,
     showHelp: showHelp,
   );
 }
@@ -208,18 +347,23 @@ String _requireArgValue(List<String> args, int index, String flag) {
 
 void _printUsage() {
   stdout.writeln('''
-Subset MiSans TTF files for FFXIV Crossword.
+Rebuild tool/common_zh_chars.txt and subset MiSans TTF files for FFXIV Crossword.
 
 Usage:
   dart run tool/subset_fonts.dart [options]
 
 Options:
-  --source-dir <dir>    Directory containing MiSans-Regular.ttf and
-                        MiSans-Bold.ttf (default: $_defaultSourceDir)
-  --output-dir <dir>    Output directory for subsetted fonts
-                        (default: $_defaultOutputDir)
-  --font-subset <path>  Explicit path to Flutter SDK font-subset executable
-  -h, --help            Show this usage message
+  --chars-only            Only rebuild common_zh_chars.txt without subsetting fonts
+  --base-chars <path>     Preserved common Simplified Chinese baseline file
+                          (default: $_defaultBaseZhCharsPath)
+  --common-chars <path>   Generated common character list path
+                          (default: $_defaultCommonZhCharsPath)
+  --source-dir <dir>      Directory containing MiSans-Regular.ttf and
+                          MiSans-Bold.ttf (default: $_defaultSourceDir)
+  --output-dir <dir>      Output directory for subsetted fonts
+                          (default: $_defaultOutputDir)
+  --font-subset <path>    Explicit path to Flutter SDK font-subset executable
+  -h, --help              Show this usage message
 ''');
 }
 
