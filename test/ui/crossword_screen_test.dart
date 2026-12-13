@@ -988,22 +988,26 @@ void main() {
 
       // Streak badge sits to the left of all right-side AppBar buttons.
       final streakRect = tester.getRect(streakFinder);
-      final clearRect = tester.getRect(
-        find.byKey(const Key('clear_all_button')),
-      );
       final themeRect = tester.getRect(
         find.byKey(const Key('theme_toggle_button')),
       );
-      final helpRect = tester.getRect(find.byKey(const Key('help_button')));
       final githubRect = tester.getRect(find.byKey(const Key('github_button')));
+      final helpRect = tester.getRect(find.byKey(const Key('help_button')));
+      final dividerRect = tester.getRect(
+        find.byKey(const Key('actions_divider')),
+      );
+      final clearRect = tester.getRect(
+        find.byKey(const Key('clear_all_button')),
+      );
       final submitRect = tester.getRect(find.byKey(const Key('submit_button')));
 
-      expect(streakRect.right, lessThanOrEqualTo(clearRect.left));
-      expect(clearRect.left, lessThan(themeRect.left));
-      expect(themeRect.left, lessThan(helpRect.left));
-      expect(helpRect.left, lessThan(githubRect.left));
-      expect(githubRect.left, lessThan(submitRect.left));
-      expect((streakRect.center.dy - clearRect.center.dy).abs(), lessThan(8));
+      expect(streakRect.right, lessThanOrEqualTo(themeRect.left));
+      expect(themeRect.left, lessThan(githubRect.left));
+      expect(githubRect.left, lessThan(helpRect.left));
+      expect(helpRect.right, lessThanOrEqualTo(dividerRect.left));
+      expect(dividerRect.right, lessThanOrEqualTo(clearRect.left));
+      expect(clearRect.left, lessThan(submitRect.left));
+      expect((streakRect.center.dy - themeRect.center.dy).abs(), lessThan(8));
 
       // Switching to a random mode hides the daily streak badge.
       await tester.tap(find.byKey(const Key('random_mode_selector_button')));

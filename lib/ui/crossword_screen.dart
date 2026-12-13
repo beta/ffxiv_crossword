@@ -738,12 +738,6 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
         ),
         const SizedBox(width: 6),
       ],
-      IconButton(
-        key: const Key('clear_all_button'),
-        tooltip: '清空',
-        onPressed: isLocked ? null : _confirmClearAll,
-        icon: const Icon(Icons.delete_outline, size: 20),
-      ),
       if (widget.onToggleTheme != null)
         IconButton(
           key: const Key('theme_toggle_button'),
@@ -760,16 +754,27 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
           ),
         ),
       IconButton(
+        key: const Key('github_button'),
+        tooltip: 'GitHub',
+        onPressed: _openGithubRepo,
+        icon: const _GithubIcon(size: 19),
+      ),
+      IconButton(
         key: const Key('help_button'),
         tooltip: '帮助与关于',
         onPressed: _showHelpDialog,
         icon: const Icon(Icons.help_outline, size: 20),
       ),
+      const SizedBox(
+        key: Key('actions_divider'),
+        height: 20,
+        child: VerticalDivider(width: 12, thickness: 1),
+      ),
       IconButton(
-        key: const Key('github_button'),
-        tooltip: 'GitHub',
-        onPressed: _openGithubRepo,
-        icon: const _GithubIcon(size: 19),
+        key: const Key('clear_all_button'),
+        tooltip: '清空',
+        onPressed: isLocked ? null : _confirmClearAll,
+        icon: const Icon(Icons.delete_outline, size: 20),
       ),
       const SizedBox(width: 4),
       IconButton.filled(
