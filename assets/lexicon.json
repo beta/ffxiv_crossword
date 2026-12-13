@@ -254,13 +254,6 @@
       "difficulty": "easy"
     },
     {
-      "id": "loc_043",
-      "answer": "苍茫洋",
-      "clue": "阿尔迪纳德次大陆西方的广阔海洋",
-      "category": "regions_locations",
-      "difficulty": "hard"
-    },
-    {
       "id": "loc_045",
       "answer": "图莱尤拉",
       "clue": "图拉尔大陆上统合多族的联合王国首都",
@@ -313,13 +306,6 @@
       "id": "loc_052",
       "answer": "叹息海",
       "clue": "原初世界月球表面由兔兔族整备的广阔区域",
-      "category": "regions_locations",
-      "difficulty": "easy"
-    },
-    {
-      "id": "loc_053",
-      "answer": "星外天域",
-      "clue": "6.0 版本中探索宇宙尽头与各星体文明的庞大区域",
       "category": "regions_locations",
       "difficulty": "easy"
     },
