@@ -4591,7 +4591,7 @@
     {
       "id": "sys_005",
       "answer": "美容师",
-      "clue": "花费2000金币即可随时更改发型、妆容与发色的NPC服务",
+      "clue": "花费 2000 金币即可随时更改发型、妆容与发色的 NPC 服务",
       "category": "gameplay_systems",
       "difficulty": "easy",
       "tags": [
@@ -4601,7 +4601,7 @@
     {
       "id": "sys_006",
       "answer": "风脉泉",
-      "clue": "3.0起在野外收集共鸣以解锁该区域坐骑飞行的要素",
+      "clue": "3.0 起在野外收集共鸣以解锁该区域坐骑飞行的要素",
       "category": "gameplay_systems",
       "difficulty": "easy",
       "tags": [
@@ -4646,7 +4646,7 @@
     {
       "id": "sys_010",
       "answer": "跨界传送",
-      "clue": "利用三大主城以太之光前往同一大区内其他服务器的功能",
+      "clue": "利用三大主城以太之光前往大区内其他服务器的功能",
       "category": "gameplay_systems",
       "difficulty": "easy",
       "tags": [
@@ -4667,7 +4667,7 @@
     {
       "id": "sys_012",
       "answer": "临危受命",
-      "clue": "在野外地图随机爆发、所有玩家可随时加入的动态事件",
+      "clue": "在野外地图随机出现、所有玩家可随时加入的动态事件",
       "category": "gameplay_systems",
       "difficulty": "easy",
       "tags": [
@@ -4678,7 +4678,7 @@
     {
       "id": "sys_013",
       "answer": "怪物狩猎",
-      "clue": "追踪并讨伐各地B、A、S级恶名精英以换取徽章的玩法",
+      "clue": "追踪并讨伐各地 B、A、S 级恶名精英以获取奖励的玩法",
       "category": "gameplay_systems",
       "difficulty": "easy",
       "tags": [
@@ -4700,7 +4700,7 @@
     {
       "id": "sys_015",
       "answer": "幻巧拼图",
-      "clue": "每周挑战幻巧战后翻牌寻找狐狸与剑图案换取奖励的玩法",
+      "clue": "每周挑战特定副本后翻牌寻找狐狸与剑图案换取奖励的玩法",
       "category": "gameplay_systems",
       "difficulty": "medium",
       "tags": [
@@ -4711,7 +4711,7 @@
     {
       "id": "sys_016",
       "answer": "冒险者分队",
-      "clue": "在所属国防联军兵营招募并培养NPC队员出征副本的系统",
+      "clue": "在所属国防联军兵营招募并培养 NPC 队员出征副本的系统",
       "category": "gameplay_systems",
       "difficulty": "medium",
       "tags": [
@@ -4722,7 +4722,7 @@
     {
       "id": "sys_017",
       "answer": "剧情辅助器",
-      "clue": "允许单人玩家携带剧情NPC队友通关主线4人迷宫的系统",
+      "clue": "允许单人玩家携带剧情 NPC 队友通关主线副本的系统",
       "category": "gameplay_systems",
       "difficulty": "easy",
       "tags": [
@@ -4733,7 +4733,7 @@
     {
       "id": "sys_018",
       "answer": "亲信战友",
-      "clue": "5.0起支持培养拂晓成员等NPC等级并一同攻略副本的系统",
+      "clue": "5.0 起支持培养拂晓成员等 NPC 等级并一同攻略副本的系统",
       "category": "gameplay_systems",
       "difficulty": "easy",
       "tags": [
@@ -4756,7 +4756,7 @@
     {
       "id": "sys_020",
       "answer": "斗兽奇弈",
-      "clue": "结合策略与棋盘对战的PvE挑战玩法",
+      "clue": "用于驯兽师的结合策略与棋盘对战的 PvE 挑战玩法",
       "category": "gameplay_systems",
       "difficulty": "hard",
       "tags": [
@@ -4766,7 +4766,7 @@
     {
       "id": "sys_021",
       "answer": "讨伐笔记",
-      "clue": "记录各基础职业与联军需击杀指定野外魔物清单的笔记本",
+      "clue": "记录各基础职业与三大军队要求击杀的野外魔物清单的笔记本",
       "category": "gameplay_systems",
       "difficulty": "easy",
       "tags": [
@@ -4798,7 +4798,7 @@
     {
       "id": "sys_024",
       "answer": "乐器演奏",
-      "clue": "吟游诗人达到30级后解锁、可自由弹奏竖琴钢琴等乐器的功能",
+      "clue": "吟游诗人达到 30 级后解锁、可自由弹奏竖琴钢琴等乐器的功能",
       "category": "gameplay_systems",
       "difficulty": "easy",
       "tags": [
@@ -4809,7 +4809,7 @@
     {
       "id": "sys_025",
       "answer": "集体动作",
-      "clue": "内置高自由度摄影棚模式，支持打光、滤镜与暂停动作拍照",
+      "clue": "支持打光、滤镜与暂停动作等功能的内置拍照模式",
       "category": "gameplay_systems",
       "difficulty": "easy",
       "tags": [
@@ -4819,8 +4819,8 @@
     },
     {
       "id": "sys_026",
-      "answer": "定型文翻译系统",
-      "clue": "内置多语言自动翻译短语库，方便跨语种玩家无障碍沟通",
+      "answer": "定型文",
+      "clue": "内置多语言自动翻译短语库，方便跨语种玩家无障碍沟通的系统",
       "category": "gameplay_systems",
       "difficulty": "medium",
       "tags": [
@@ -4862,7 +4862,7 @@
     {
       "id": "sys_030",
       "answer": "星里路标",
-      "clue": "PvP系列赛季经验进度条，累积对战经验即可解锁限定奖励",
+      "clue": "PvP 系列赛季经验进度条，累积对战经验即可解锁限定奖励",
       "category": "gameplay_systems",
       "difficulty": "medium",
       "tags": [
@@ -4915,7 +4915,7 @@
     {
       "id": "fac_002",
       "answer": "黑涡团",
-      "clue": "利姆萨罗敏萨的大国防联军，由提督梅尔维布统帅",
+      "clue": "利姆萨·罗敏萨的大国防联军，由提督梅尔维布统帅",
       "category": "factions_organizations",
       "difficulty": "easy",
       "tags": [
@@ -5038,7 +5038,7 @@
     {
       "id": "fac_013",
       "answer": "黄衫队",
-      "clue": "负责维持利姆萨罗敏萨及拉诺西亚治安的城邦警备队",
+      "clue": "负责维持利姆萨·罗敏萨及拉诺西亚治安的城邦警备队",
       "category": "factions_organizations",
       "difficulty": "medium",
       "tags": [
@@ -5050,7 +5050,7 @@
     {
       "id": "fac_014",
       "answer": "海雄旅团",
-      "clue": "曾成功讨伐土神与利维亚桑的传奇老牌冒险者佣兵团",
+      "clue": "曾成功讨伐泰坦与利维亚桑的传奇冒险者佣兵团",
       "category": "factions_organizations",
       "difficulty": "medium",
       "tags": [
@@ -5087,7 +5087,7 @@
       "answer": "元灵评议会",
       "clue": "由角尊组成、传达黑衣森林元灵意志的最高机构",
       "category": "factions_organizations",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "tags": [
         "格里达尼亚",
         "黑衣森林",
@@ -5168,7 +5168,7 @@
     {
       "id": "fac_024",
       "answer": "哲学家议会",
-      "clue": "旧萨雷安由99名学者组成的最高决策与立法机构",
+      "clue": "旧萨雷安由 99 名学者组成的最高决策与立法机构",
       "category": "factions_organizations",
       "difficulty": "medium",
       "tags": [
@@ -5223,7 +5223,7 @@
     {
       "id": "fac_029",
       "answer": "水晶义勇队",
-      "clue": "阿尔菲诺曾在2.x期间组建、后遭渗透解散的跨国武装组织",
+      "clue": "阿尔菲诺曾在 2.x 期间组建、后遭渗透解散的跨国武装组织",
       "category": "factions_organizations",
       "difficulty": "medium",
       "tags": [
@@ -5281,7 +5281,7 @@
       "answer": "圣寇伊纳克财团",
       "clue": "扎根摩杜纳、专门发掘与研究古代亚拉戈遗迹的调查团",
       "category": "factions_organizations",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "tags": [
         "摩杜纳",
         "亚拉戈帝国"
@@ -5520,7 +5520,7 @@
     {
       "id": "race_016",
       "answer": "敖龙族",
-      "clue": "来自东方奥萨德、生有双角与鳞片的3.0新增玩家种族",
+      "clue": "来自东方奥萨德、生有双角与鳞片的 3.0 新增玩家种族",
       "category": "races_allied_societies",
       "difficulty": "easy",
       "tags": [
@@ -5556,7 +5556,7 @@
     {
       "id": "race_019",
       "answer": "硌狮族",
-      "clue": "来自伊尔萨巴德、外貌似狮豹且体格健硕的5.0玩家种族",
+      "clue": "来自伊尔萨巴德、外貌似狮豹且体格健硕的 5.0 玩家种族",
       "category": "races_allied_societies",
       "difficulty": "easy",
       "tags": [
@@ -5590,7 +5590,7 @@
     {
       "id": "race_022",
       "answer": "维埃拉族",
-      "clue": "出身奥萨德密林、长有修长兔耳的5.0新增玩家种族",
+      "clue": "出身奥萨德密林、长有修长兔耳的 5.0 新增玩家种族",
       "category": "races_allied_societies",
       "difficulty": "easy",
       "tags": [
@@ -6069,7 +6069,7 @@
     {
       "id": "lore_016",
       "answer": "光之加护",
-      "clue": "由光之神赐予受选英雄、能抵御以太腐蚀的神秘祝福",
+      "clue": "由母水晶赐予受选英雄、能抵御以太腐蚀的神秘祝福",
       "category": "lore_the_twelve",
       "difficulty": "easy",
       "tags": [
@@ -6128,7 +6128,7 @@
     {
       "id": "lore_021",
       "answer": "银泪湖上空战",
-      "clue": "加雷马帝国旗舰阿格里俄斯号与幻龙同归于尽的1.0大战",
+      "clue": "加雷马帝国旗舰阿格里俄斯号与幻龙同归于尽的大战",
       "category": "lore_the_twelve",
       "difficulty": "medium",
       "tags": [
@@ -6206,7 +6206,7 @@
     {
       "id": "lore_028",
       "answer": "白圣石",
-      "clue": "源自古代科技、能够吸收以太并彻底消灭无影的珍贵神器",
+      "clue": "由穆恩布瑞达发明的、能够吸收以太并封印无影灵魂的魔器",
       "category": "lore_the_twelve",
       "difficulty": "medium",
       "tags": [
@@ -6226,18 +6226,6 @@
       ]
     },
     {
-      "id": "lore_030",
-      "answer": "锁死病",
-      "clue": "第一世界居民接触过量光以太后逐渐化作食罪灵的不治之症",
-      "category": "lore_the_twelve",
-      "difficulty": "hard",
-      "tags": [
-        "食罪灵",
-        "光之泛滥",
-        "第一世界"
-      ]
-    },
-    {
       "id": "lore_031",
       "answer": "诸神黄昏号魔导船",
       "clue": "萨雷安集结全星力量建造、飞向宇宙尽头的星际飞船",
@@ -6252,7 +6240,7 @@
     {
       "id": "lore_032",
       "answer": "雷转质",
-      "clue": "7.0新生亚历山德里亚赖以驱动一切科技的核心雷属性资源",
+      "clue": "新生亚历山德里亚赖以驱动一切科技的核心雷属性资源",
       "category": "lore_the_twelve",
       "difficulty": "medium",
       "tags": [
@@ -6300,7 +6288,7 @@
       "answer": "奥秘卡占卜",
       "clue": "伊修加德占星术士借由六张星座卡牌引动命运之力的体系",
       "category": "lore_the_twelve",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "tags": [
         "占星术士",
         "伊修加德"
@@ -6311,7 +6299,7 @@
       "answer": "十二神秘石",
       "clue": "散布在艾欧泽亚各地、铭刻着守护神徽记的古老石碑",
       "category": "lore_the_twelve",
-      "difficulty": "hard",
+      "difficulty": "medium",
       "tags": [
         "艾欧泽亚十二神"
       ]
@@ -6319,7 +6307,7 @@
     {
       "id": "lore_038",
       "answer": "红叶战争",
-      "clue": "加雷马帝国东侵并最终吞并多玛的惨烈侵略战争",
+      "clue": "第六星历阿拉米格侵略格里达尼亚、导致两个城邦关系长期紧张的大规模战争",
       "category": "lore_the_twelve",
       "difficulty": "hard",
       "tags": [
@@ -6330,7 +6318,7 @@
     {
       "id": "lore_039",
       "answer": "时空狭缝",
-      "clue": "欧米茄为筛选宇宙最强者而创造的次元夹缝空间",
+      "clue": "欧米茄的藏身之处，为筛选宇宙最强者而创造的空间",
       "category": "lore_the_twelve",
       "difficulty": "medium",
       "tags": [
@@ -6352,7 +6340,7 @@
     {
       "id": "mnt_002",
       "answer": "魔导装甲",
-      "clue": "2.0主线通关奖励，源自加雷马帝国的经典机械双足坐骑",
+      "clue": "2.0 主线通关奖励，源自加雷马帝国的经典机械双足坐骑",
       "category": "mounts_minions",
       "difficulty": "easy",
       "tags": [
@@ -6433,22 +6421,9 @@
       ]
     },
     {
-      "id": "mnt_009",
-      "answer": "哥布林战车",
-      "clue": "亚历山大零式机神城启动之章掉落的机械履带坐骑",
-      "category": "mounts_minions",
-      "difficulty": "medium",
-      "tags": [
-        "亚历山大零式机神城",
-        "亚历山大机神城",
-        "亚历山大",
-        "哥布林族"
-      ]
-    },
-    {
       "id": "mnt_010",
       "answer": "阿里达乌斯",
-      "clue": "亚历山大零式机神城天动之章掉落的浮空齿轮坐骑",
+      "clue": "亚历山大零式机神城天动之章掉落的浮空机械坐骑",
       "category": "mounts_minions",
       "difficulty": "hard",
       "tags": [
@@ -6460,7 +6435,7 @@
     {
       "id": "mnt_011",
       "answer": "半灵奥兹玛",
-      "clue": "通关禁地优雷卡巴尔德西昂兵武塔的成就球体变形坐骑",
+      "clue": "通关禁地优雷卡巴尔德西昂兵武塔获得的球体变形坐骑",
       "category": "mounts_minions",
       "difficulty": "medium",
       "tags": [
@@ -6470,20 +6445,9 @@
       ]
     },
     {
-      "id": "mnt_012",
-      "answer": "渡渡鸟",
-      "clue": "在深层迷宫天之御柱鉴定埋藏宝藏获取的圆润大鸟坐骑",
-      "category": "mounts_minions",
-      "difficulty": "medium",
-      "tags": [
-        "深层迷宫",
-        "坐骑系统"
-      ]
-    },
-    {
       "id": "mnt_013",
       "answer": "阿尔戈斯",
-      "clue": "晓月之终途主线奖励、来自古代世界的雪白圣犬坐骑",
+      "clue": "晓月之终途主线奖励、来自古代世界的金色圣犬坐骑",
       "category": "mounts_minions",
       "difficulty": "easy",
       "tags": [
@@ -6495,7 +6459,7 @@
     {
       "id": "mnt_014",
       "answer": "托加尔",
-      "clue": "最终幻想十六联动任务奖励的忠犬巨狼坐骑",
+      "clue": "最终幻想 16 联动任务奖励的巨狼坐骑",
       "category": "mounts_minions",
       "difficulty": "medium",
       "tags": [
@@ -6507,7 +6471,7 @@
     {
       "id": "mnt_015",
       "answer": "阿马罗",
-      "clue": "全部战斗职业达到80级成就奖励的第一世界有翼坐骑",
+      "clue": "全部战斗职业达到 80 级成就奖励的第一世界有翼坐骑",
       "category": "mounts_minions",
       "difficulty": "medium",
       "tags": [
@@ -6531,7 +6495,7 @@
     {
       "id": "mnt_017",
       "answer": "天阳马阿斯特洛珀",
-      "clue": "完成2000次指导者随机任务成就奖励的华丽双人飞马坐骑",
+      "clue": "完成 2000 次指导者随机任务成就奖励的华丽双人飞马坐骑",
       "category": "mounts_minions",
       "difficulty": "hard",
       "tags": [
@@ -6542,7 +6506,7 @@
     {
       "id": "mnt_018",
       "answer": "芬里尔",
-      "clue": "在金碟游乐场花费100万金碟币兑换的寒冰银狼坐骑",
+      "clue": "在金碟游乐场花费 100 万金碟币兑换的寒冰银狼坐骑",
       "category": "mounts_minions",
       "difficulty": "easy",
       "tags": [
@@ -6554,7 +6518,7 @@
     {
       "id": "mnt_019",
       "answer": "帝王仙人刺",
-      "clue": "在金碟游乐场花费200万金碟币兑换的戴王冠巨型植物坐骑",
+      "clue": "在金碟游乐场花费 200 万金碟币兑换的戴王冠巨型植物坐骑",
       "category": "mounts_minions",
       "difficulty": "easy",
       "tags": [
@@ -6566,7 +6530,7 @@
     {
       "id": "mnt_020",
       "answer": "黑杰克号",
-      "clue": "在金碟游乐场花费400万金碟币兑换的豪华多人飞空艇坐骑",
+      "clue": "在金碟游乐场花费 400 万金碟币兑换的豪华多人飞空艇坐骑",
       "category": "mounts_minions",
       "difficulty": "medium",
       "tags": [
@@ -6578,7 +6542,7 @@
     {
       "id": "mnt_021",
       "answer": "精金龟",
-      "clue": "花费20万金碟币兑换、升空后会高速旋转喷火的巨龟坐骑",
+      "clue": "花费 20 万金碟币兑换、升空后会高速旋转喷火的巨龟坐骑",
       "category": "mounts_minions",
       "difficulty": "easy",
       "tags": [
@@ -6659,7 +6623,7 @@
     {
       "id": "mnt_028",
       "answer": "迷你阿尔法",
-      "clue": "完成欧米茄时空狭缝剧情后可获得的迷你陆行鸟玩偶宠物",
+      "clue": "完成欧米茄时空狭缝剧情后可获得的陆行鸟玩偶宠物",
       "category": "mounts_minions",
       "difficulty": "easy",
       "tags": [
@@ -6671,25 +6635,13 @@
     {
       "id": "mnt_029",
       "answer": "发条双塔尼亚",
-      "clue": "金碟游乐场萌宠之王相关成就奖励的迷你巨龙宠物",
+      "clue": "金碟游乐场萌宠之王相关成就奖励的、戴有拘束环的双足巨龙宠物",
       "category": "mounts_minions",
       "difficulty": "medium",
       "tags": [
         "金碟游乐场",
         "萌宠之王",
         "巴哈姆特大迷宫"
-      ]
-    },
-    {
-      "id": "mnt_030",
-      "answer": "企鹅王子",
-      "clue": "金碟游乐场萌宠之王锦标赛成就奖励的圆润海鸟宠物",
-      "category": "mounts_minions",
-      "difficulty": "medium",
-      "tags": [
-        "金碟游乐场",
-        "萌宠之王",
-        "宠物系统"
       ]
     },
     {
@@ -6705,7 +6657,7 @@
     {
       "id": "mnt_032",
       "answer": "豆豆柴",
-      "clue": "红莲之狂潮副本掉落、后来更成为国服大区名的人气柴犬宠物",
+      "clue": "柴犬幼犬、成为国服大区名的人气宠物",
       "category": "mounts_minions",
       "difficulty": "easy",
       "tags": [
@@ -6716,7 +6668,7 @@
     {
       "id": "mnt_033",
       "answer": "大河狸",
-      "clue": "暗影之逆焰伊尔美格传说能将人同化的神秘啮齿类宠物",
+      "clue": "伊尔美格传说中能将人同化的神秘啮齿类宠物",
       "category": "mounts_minions",
       "difficulty": "medium",
       "tags": [
@@ -6774,7 +6726,7 @@
     {
       "id": "mnt_038",
       "answer": "小异亚",
-      "clue": "晓月之终途月球与星外天域登场的漂浮幽灵状精神体宠物",
+      "clue": "星外天域登场的漂浮幽灵状精神体宠物，可以用于触发 S 级恶名精英",
       "category": "mounts_minions",
       "difficulty": "medium",
       "tags": [
@@ -6826,7 +6778,7 @@
     {
       "id": "evt_005",
       "answer": "金碟嘉年华",
-      "clue": "每年五至六月举办、游乐场奖励提升至1.5倍的狂欢活动",
+      "clue": "每年五至六月举办、游乐场奖励提升至 1.5 倍的狂欢活动",
       "category": "seasonal_events",
       "difficulty": "easy",
       "tags": [
@@ -6880,7 +6832,7 @@
     {
       "id": "evt_010",
       "answer": "雷光降世",
-      "clue": "与最终幻想十三雷光归来展开的经典限时联动活动",
+      "clue": "与最终幻想 13 雷光归来展开的经典限时联动活动",
       "category": "seasonal_events",
       "difficulty": "medium",
       "tags": [
@@ -6891,7 +6843,7 @@
     {
       "id": "evt_011",
       "answer": "献给英雄的夜曲",
-      "clue": "与最终幻想十五展开的联动活动，可获取四人敞篷跑车坐骑",
+      "clue": "与最终幻想 15 展开的联动活动，可获取四人敞篷跑车坐骑",
       "category": "seasonal_events",
       "difficulty": "medium",
       "tags": [
@@ -6902,7 +6854,7 @@
     {
       "id": "evt_012",
       "answer": "纵使前路狱火焰毒",
-      "clue": "与最终幻想十六展开的联动活动，可获取巨狼伙伴坐骑",
+      "clue": "与最终幻想 16 展开的联动活动，可获取巨狼伙伴坐骑",
       "category": "seasonal_events",
       "difficulty": "medium",
       "tags": [
@@ -6914,7 +6866,7 @@
     {
       "id": "evt_013",
       "answer": "魔光键影",
-      "clue": "与最终幻想七联动并常驻于金碟游乐场的音乐节奏玩法",
+      "clue": "与最终幻想 7 联动，在金碟游乐场游玩的打字玩法",
       "category": "seasonal_events",
       "difficulty": "medium",
       "tags": [
@@ -6967,7 +6919,7 @@
     {
       "id": "cur_005",
       "answer": "亚拉戈诗学神典石",
-      "clue": "自2.4版本起常驻、用于兑换50至90级过渡装备的战斗代币",
+      "clue": "自 2.4 版本起常驻、用于兑换 50 至 90 级过渡装备的战斗代币",
       "category": "currencies_items",
       "difficulty": "easy",
       "tags": [
@@ -6976,20 +6928,9 @@
       ]
     },
     {
-      "id": "cur_006",
-      "answer": "亚拉戈数理神典石",
-      "clue": "7.2版本登场的100级高品级装备兑换战斗代币",
-      "category": "currencies_items",
-      "difficulty": "medium",
-      "tags": [
-        "神典石",
-        "亚拉戈帝国"
-      ]
-    },
-    {
       "id": "cur_007",
       "answer": "亚拉戈记忆神典石",
-      "clue": "7.4版本登场的每周限量获取高阶战斗代币",
+      "clue": "7.4 版本登场的每周限量获取高阶战斗代币",
       "category": "currencies_items",
       "difficulty": "medium",
       "tags": [
@@ -7000,7 +6941,7 @@
     {
       "id": "cur_008",
       "answer": "亚拉戈天道神典石",
-      "clue": "7.05版本登场的100级初期周限战斗代币",
+      "clue": "7.05 版本登场的 100 级初期周限战斗代币",
       "category": "currencies_items",
       "difficulty": "medium",
       "tags": [
@@ -7011,7 +6952,7 @@
     {
       "id": "cur_009",
       "answer": "狼印战绩",
-      "clue": "参与水晶冲突与纷争前线等PvP玩法获得的经典对战货币",
+      "clue": "参与水晶冲突与纷争前线等 PvP 玩法获得的经典对战货币",
       "category": "currencies_items",
       "difficulty": "easy",
       "tags": [
@@ -7022,7 +6963,7 @@
     {
       "id": "cur_010",
       "answer": "战利水晶",
-      "clue": "通过星里路标与PvP赛季获取、可在狼狱兑换外观的晶体货币",
+      "clue": "通过星里路标与 PvP 赛季获取、可在狼狱兑换外观的晶体货币",
       "category": "currencies_items",
       "difficulty": "easy",
       "tags": [
@@ -7033,7 +6974,7 @@
     {
       "id": "cur_011",
       "answer": "同盟徽章",
-      "clue": "完成2.0区域怪物狩猎与假面狂欢获取的狩猎代币",
+      "clue": "完成 2.0 区域怪物狩猎与假面狂欢获取的狩猎代币",
       "category": "currencies_items",
       "difficulty": "easy",
       "tags": [
@@ -7044,7 +6985,7 @@
     {
       "id": "cur_012",
       "answer": "兵团徽章",
-      "clue": "完成3.0与4.0区域怪物狩猎获取的狩猎代币",
+      "clue": "完成 3.0 与 4.0 区域怪物狩猎获取的狩猎代币",
       "category": "currencies_items",
       "difficulty": "medium",
       "tags": [
@@ -7054,7 +6995,7 @@
     {
       "id": "cur_013",
       "answer": "双色宝石",
-      "clue": "5.0及以后版本完成野外临危受命获取的广域交易代币",
+      "clue": "5.0 及以后版本完成野外临危受命获取的广域交易代币",
       "category": "currencies_items",
       "difficulty": "easy",
       "tags": [
@@ -7077,7 +7018,7 @@
     {
       "id": "cur_015",
       "answer": "巧手橙票",
-      "clue": "7.0起能工巧匠满级交纳高阶收藏品获得的高级制作工票",
+      "clue": "7.0 起能工巧匠满级交纳高阶收藏品获得的高级制作工票",
       "category": "currencies_items",
       "difficulty": "medium",
       "tags": [
@@ -7100,7 +7041,7 @@
     {
       "id": "cur_017",
       "answer": "大地橙票",
-      "clue": "7.0起大地使者满级交纳高阶采集收藏品获得的高级工票",
+      "clue": "7.0 起大地使者满级交纳高阶采集收藏品获得的高级工票",
       "category": "currencies_items",
       "difficulty": "medium",
       "tags": [
@@ -7122,7 +7063,7 @@
     {
       "id": "cur_019",
       "answer": "幻巧叶",
-      "clue": "通过每周幻巧拼图翻牌获取、可在田园郡兑换坐骑宠物的树叶",
+      "clue": "通过每周幻巧拼图翻牌获取、可在田园郡兑换坐骑宠物的货币",
       "category": "currencies_items",
       "difficulty": "medium",
       "tags": [
@@ -7133,7 +7074,7 @@
     {
       "id": "cur_020",
       "answer": "成就币",
-      "clue": "累积成就点数后在格里达尼亚瀑布NPC处领取并兑换奖励的硬币",
+      "clue": "累积成就点数后在格里达尼亚瀑布 NPC 处领取并兑换奖励的硬币",
       "category": "currencies_items",
       "difficulty": "easy",
       "tags": [
@@ -7164,7 +7105,7 @@
     {
       "id": "cur_023",
       "answer": "宇宙信用点",
-      "clue": "7.x宇宙探索中通过探索任务与联合工程获取的通用代币",
+      "clue": "7.x 宇宙探索中通过探索任务与联合工程获取的通用代币",
       "category": "currencies_items",
       "difficulty": "medium",
       "tags": [
@@ -7195,7 +7136,7 @@
     {
       "id": "cur_026",
       "answer": "不死鸟之尾",
-      "clue": "允许非治疗职业在非战斗状态下复活倒地队友的经典消耗品",
+      "clue": "允许非治疗职业在非战斗状态下复活倒地队友的消耗品",
       "category": "currencies_items",
       "difficulty": "easy",
       "tags": [
@@ -7227,7 +7168,7 @@
     {
       "id": "cur_029",
       "answer": "金属亮片",
-      "clue": "5.1版本新增、对全部老主顾钓鱼委托均有效的万能鱼饵",
+      "clue": "5.1 版本新增、对全部老主顾钓鱼委托均有效的万能鱼饵",
       "category": "currencies_items",
       "difficulty": "hard",
       "tags": [
@@ -7238,22 +7179,11 @@
     {
       "id": "cur_030",
       "answer": "惰性晶簇",
-      "clue": "可在主城兑换高阶战斗或生产采集魔晶石的通用晶簇道具",
+      "clue": "可用于兑换战斗或生产采集魔晶石的通用晶簇道具",
       "category": "currencies_items",
       "difficulty": "medium",
       "tags": [
         "魔晶石"
-      ]
-    },
-    {
-      "id": "cur_031",
-      "answer": "详细地图",
-      "clue": "使用后可永久提升对应野外区域坐骑地面移动速度的道具",
-      "category": "currencies_items",
-      "difficulty": "medium",
-      "tags": [
-        "野外探索",
-        "坐骑系统"
       ]
     },
     {
@@ -7294,7 +7224,7 @@
       "answer": "斗志昂扬",
       "clue": "纷争前线中击败或助攻敌人累积、最高五档提升攻防的战意状态",
       "category": "statuses_mechanics",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "tags": [
         "纷争前线",
         "PvP",
@@ -7316,7 +7246,7 @@
     {
       "id": "stat_006",
       "answer": "公共复唱时间",
-      "clue": "战技与魔法共享的基础冷却间隔，初始标准为2.5秒",
+      "clue": "战技与魔法共享的基础冷却间隔，初始标准为 2.5 秒，通常被称为 GCD",
       "category": "statuses_mechanics",
       "difficulty": "easy",
       "tags": [
@@ -7324,39 +7254,9 @@
       ]
     },
     {
-      "id": "stat_007",
-      "answer": "分摊攻击",
-      "clue": "头顶出现四向聚拢箭头预兆、需多名队友集合共同承受的伤害",
-      "category": "statuses_mechanics",
-      "difficulty": "easy",
-      "tags": [
-        "副本机制"
-      ]
-    },
-    {
       "id": "stat_008",
       "answer": "距离衰减攻击",
       "clue": "地面出现向外扩散波纹预兆、远离落点越远伤害越低的攻击",
-      "category": "statuses_mechanics",
-      "difficulty": "easy",
-      "tags": [
-        "副本机制"
-      ]
-    },
-    {
-      "id": "stat_009",
-      "answer": "踩塔机制",
-      "clue": "场地上竖起发光光柱预兆、需要指定人数站入承伤的副本机制",
-      "category": "statuses_mechanics",
-      "difficulty": "easy",
-      "tags": [
-        "副本机制"
-      ]
-    },
-    {
-      "id": "stat_010",
-      "answer": "视线攻击",
-      "clue": "目标身上出现巨大红色魔眼预兆、背对施法者即可规避的机制",
       "category": "statuses_mechanics",
       "difficulty": "easy",
       "tags": [
@@ -7396,7 +7296,7 @@
     {
       "id": "stat_014",
       "answer": "直击",
-      "clue": "触发时造成固定25%额外伤害、自然出现在进攻职业装备的副属性",
+      "clue": "触发时造成固定 25% 额外伤害的战斗副属性",
       "category": "statuses_mechanics",
       "difficulty": "easy",
       "tags": [
@@ -7536,7 +7436,7 @@
     {
       "id": "stat_027",
       "answer": "青磷水能量",
-      "clue": "烈羽争锋中双方小队收集至50点即可召唤机动兵器的能源",
+      "clue": "烈羽争锋中双方小队收集至 50 点即可召唤机动兵器的能源",
       "category": "statuses_mechanics",
       "difficulty": "medium",
       "tags": [
@@ -7547,7 +7447,7 @@
     {
       "id": "hous_001",
       "answer": "海雾村",
-      "clue": "位于拉诺西亚、面朝碧海沙滩的利姆萨罗敏萨冒险者住宅区",
+      "clue": "位于拉诺西亚、面朝碧海沙滩的利姆萨·罗敏萨冒险者住宅区",
       "category": "housing",
       "difficulty": "easy",
       "tags": [
@@ -7571,7 +7471,7 @@
     {
       "id": "hous_003",
       "answer": "高脚孤丘",
-      "clue": "位于西萨纳兰、带有中心泳池的乌尔达哈冒险者住宅区",
+      "clue": "位于西萨纳兰的乌尔达哈冒险者住宅区",
       "category": "housing",
       "difficulty": "easy",
       "tags": [
@@ -7594,7 +7494,7 @@
     {
       "id": "hous_005",
       "answer": "穹顶皓天",
-      "clue": "6.1开放于伊修加德、银装素裹的雪国冒险者住宅区",
+      "clue": "6.1 开放于伊修加德、银装素裹的雪国冒险者住宅区",
       "category": "housing",
       "difficulty": "easy",
       "tags": [
@@ -7745,16 +7645,6 @@
       ]
     },
     {
-      "id": "hous_018",
-      "answer": "自动拆除系统",
-      "clue": "房屋连续45天无人进入时自动回收土地的房产流转机制",
-      "category": "housing",
-      "difficulty": "easy",
-      "tags": [
-        "房屋系统"
-      ]
-    },
-    {
       "id": "hous_019",
       "answer": "房产证书",
       "clue": "购得空地后建造房屋所需的凭证，分木制、混合制与石制",
@@ -7778,7 +7668,7 @@
     {
       "id": "hous_021",
       "answer": "部队潜水艇",
-      "clue": "4.2版本起在部队工房合造、用于探索深海航线的部队载具",
+      "clue": "4.2 版本起在部队工房合造、用于探索深海航线的部队载具",
       "category": "housing",
       "difficulty": "medium",
       "tags": [
@@ -7789,7 +7679,7 @@
     {
       "id": "hous_022",
       "answer": "部队飞空艇",
-      "clue": "3.0版本起在部队工房合造、用于探索云海航线的部队载具",
+      "clue": "3.0 版本起在部队工房合造、用于探索云海航线的部队载具",
       "category": "housing",
       "difficulty": "medium",
       "tags": [
@@ -7800,7 +7690,7 @@
     {
       "id": "eqp_001",
       "answer": "武具投影",
-      "clue": "2.2实装、在不改变装备原有属性的前提下替换外观的功能",
+      "clue": "2.2 实装、在不改变装备原有属性的前提下替换外观的功能",
       "category": "equipment_glamour",
       "difficulty": "easy",
       "tags": [
@@ -7833,7 +7723,7 @@
     {
       "id": "eqp_004",
       "answer": "投影台",
-      "clue": "位于各大主城旅馆、拥有800格容量的外观装备收纳柜",
+      "clue": "位于各大主城旅馆、拥有 800 格容量的外观装备收纳柜",
       "category": "equipment_glamour",
       "difficulty": "easy",
       "tags": [
@@ -7845,7 +7735,7 @@
     {
       "id": "eqp_005",
       "answer": "投影模板",
-      "clue": "预设全身外观搭配方案并可在休息区一键免费换装的模板",
+      "clue": "预设全身外观搭配方案并可在休息区一键换装的模板",
       "category": "equipment_glamour",
       "difficulty": "easy",
       "tags": [
@@ -7856,20 +7746,9 @@
     {
       "id": "eqp_006",
       "answer": "套装幻影化",
-      "clue": "7.1新增功能，可将整套时装装备压缩收纳为投影台中的1格",
+      "clue": "7.1 新增功能，可将整套时装装备压缩收纳为投影台中的 1 格",
       "category": "equipment_glamour",
       "difficulty": "medium",
-      "tags": [
-        "武具投影",
-        "外观系统"
-      ]
-    },
-    {
-      "id": "eqp_007",
-      "answer": "皇帝的新衣",
-      "clue": "完成武具投影后续任务后解锁的完全透明隐形外观系列装备",
-      "category": "equipment_glamour",
-      "difficulty": "easy",
       "tags": [
         "武具投影",
         "外观系统"
@@ -7909,7 +7788,7 @@
     {
       "id": "eqp_011",
       "answer": "精制魔晶石",
-      "clue": "当装备精炼度达到100%时将其降至1%并提取晶石的操作",
+      "clue": "当装备精炼度达到 100% 时将其降至 1% 并提取晶石的操作",
       "category": "equipment_glamour",
       "difficulty": "medium",
       "tags": [
@@ -8056,7 +7935,7 @@
     {
       "id": "qst_001",
       "answer": "重生之境",
-      "clue": "最终幻想14的2.0大版本标题，讲述第七灵灾五年后的新篇章",
+      "clue": "最终幻想 14 的 2.0 大版本标题，讲述第七灵灾五年后的新篇章",
       "category": "quests_chronicles",
       "difficulty": "easy",
       "tags": [
@@ -8067,7 +7946,7 @@
     {
       "id": "qst_002",
       "answer": "苍穹之禁城",
-      "clue": "3.0大版本资料片标题，舞台设于伊修加德与龙堡云海",
+      "clue": "3.0 大版本资料片标题，舞台设于伊修加德与龙堡云海",
       "category": "quests_chronicles",
       "difficulty": "easy",
       "tags": [
@@ -8079,7 +7958,7 @@
     {
       "id": "qst_003",
       "answer": "红莲之狂潮",
-      "clue": "4.0大版本资料片标题，讲述解放阿拉米格与多玛的战役",
+      "clue": "4.0 大版本资料片标题，讲述解放阿拉米格与多玛的战役",
       "category": "quests_chronicles",
       "difficulty": "easy",
       "tags": [
@@ -8091,7 +7970,7 @@
     {
       "id": "qst_004",
       "answer": "暗影之逆焰",
-      "clue": "5.0大版本资料片标题，光之战士化身暗之战士拯救第一世界",
+      "clue": "5.0 大版本资料片标题，光之战士化身暗之战士拯救第一世界",
       "category": "quests_chronicles",
       "difficulty": "easy",
       "tags": [
@@ -8102,7 +7981,7 @@
     {
       "id": "qst_005",
       "answer": "晓月之终途",
-      "clue": "6.0大版本资料片标题，为海德林与佐迪亚克篇章画上句号",
+      "clue": "6.0 大版本资料片标题，为海德林与佐迪亚克篇章画上句号",
       "category": "quests_chronicles",
       "difficulty": "easy",
       "tags": [
@@ -8115,7 +7994,7 @@
     {
       "id": "qst_006",
       "answer": "金曦之遗辉",
-      "clue": "7.0大版本资料片标题，开启跨越苍茫洋探索图拉尔的新旅程",
+      "clue": "7.0 大版本资料片标题，开启跨越苍茫洋探索图拉尔的新旅程",
       "category": "quests_chronicles",
       "difficulty": "easy",
       "tags": [
@@ -8126,7 +8005,7 @@
     {
       "id": "qst_007",
       "answer": "遗留之境",
-      "clue": "游戏最初1.0旧版本的官方回溯称谓，以卫月坠落告终",
+      "clue": "游戏最初 1.0 旧版本的官方回溯称谓，以卫月坠落告终",
       "category": "quests_chronicles",
       "difficulty": "medium",
       "tags": [
@@ -8168,7 +8047,7 @@
     {
       "id": "qst_011",
       "answer": "玛哈之影",
-      "clue": "3.0版本围绕空贼团与古代魔法都市展开的24人编年史任务线",
+      "clue": "3.0 版本围绕空贼团与古代魔法都市展开的 24 人编年史任务线",
       "category": "quests_chronicles",
       "difficulty": "medium",
       "tags": [
@@ -8180,7 +8059,7 @@
     {
       "id": "qst_012",
       "answer": "重返伊瓦利斯",
-      "clue": "4.0版本联动经典战棋作品的24人团队编年史任务系列",
+      "clue": "4.0 版本联动经典战棋作品的 24 人团队编年史任务系列",
       "category": "quests_chronicles",
       "difficulty": "medium",
       "tags": [
@@ -8192,7 +8071,7 @@
     {
       "id": "qst_013",
       "answer": "四圣兽奇谭",
-      "clue": "4.0版本围绕红玉海瑞兽白虎、朱雀与青龙展开的讨伐任务线",
+      "clue": "4.0 版本围绕红玉海瑞兽白虎、朱雀与青龙展开的讨伐任务线",
       "category": "quests_chronicles",
       "difficulty": "medium",
       "tags": [
@@ -8204,7 +8083,7 @@
     {
       "id": "qst_014",
       "answer": "寄叶异闻暗黑天启",
-      "clue": "5.0版本与尼尔自动人形联动的24人团队编年史任务系列",
+      "clue": "5.0 版本与尼尔自动人形联动的 24 人团队编年史任务系列",
       "category": "quests_chronicles",
       "difficulty": "medium",
       "tags": [
@@ -8216,7 +8095,7 @@
     {
       "id": "qst_015",
       "answer": "维尔利特战役",
-      "clue": "5.0版本对抗加雷马神兵系列与拯救孤儿的讨伐编年史任务线",
+      "clue": "5.0 版本对抗加雷马神兵系列的讨伐编年史任务线",
       "category": "quests_chronicles",
       "difficulty": "medium",
       "tags": [
@@ -8228,7 +8107,7 @@
     {
       "id": "qst_016",
       "answer": "艾欧泽亚神话",
-      "clue": "6.0版本深入神域拜访并试炼十二神的24人团队编年史任务线",
+      "clue": "6.0 版本深入神域拜访并试炼十二神的 24 人团队编年史任务线",
       "category": "quests_chronicles",
       "difficulty": "easy",
       "tags": [
@@ -8241,7 +8120,7 @@
     {
       "id": "qst_017",
       "answer": "瓦纳迪尔的回响",
-      "clue": "7.0版本与最终幻想十一联动的24人团队编年史任务系列",
+      "clue": "7.0 版本与最终幻想 11 联动的 24 人团队编年史任务系列",
       "category": "quests_chronicles",
       "difficulty": "medium",
       "tags": [
@@ -8309,7 +8188,7 @@
     {
       "id": "crf_005",
       "answer": "老主顾交易",
-      "clue": "每周限交12次收藏品以提升特定NPC信赖度并赚取工票的玩法",
+      "clue": "每周限交 12 次收藏品以提升特定 NPC 信赖度并赚取工票的玩法",
       "category": "crafting_gathering",
       "difficulty": "easy",
       "tags": [
@@ -8322,7 +8201,7 @@
     {
       "id": "crf_006",
       "answer": "重建伊修加德",
-      "clue": "5.x版本由全服能工巧匠与大地使者协作修复天穹街的大型玩法",
+      "clue": "5.x 版本由全服能工巧匠与大地使者协作修复天穹街的大型玩法",
       "category": "crafting_gathering",
       "difficulty": "easy",
       "tags": [
@@ -8345,8 +8224,8 @@
     },
     {
       "id": "crf_008",
-      "answer": "云冠群岛",
-      "clue": "5.21起改建为专供大地使者采集重建资材的浮空岛屿副本",
+      "answer": "天上福地云冠群岛",
+      "clue": "5.21 起改建为专供大地使者采集重建资材的浮空岛屿副本",
       "category": "crafting_gathering",
       "difficulty": "easy",
       "tags": [
@@ -8357,7 +8236,7 @@
     {
       "id": "crf_009",
       "answer": "天钢工具",
-      "clue": "5.x版本与伊修加德重建同期推出的可升级制作采集主手系列",
+      "clue": "5.x 版本与伊修加德重建同期推出的可升级制作采集主手系列",
       "category": "crafting_gathering",
       "difficulty": "medium",
       "tags": [
@@ -8404,7 +8283,7 @@
     {
       "id": "crf_013",
       "answer": "宇宙探索",
-      "clue": "7.2版本起面向生产采集职业开放的星际基地建设大型玩法",
+      "clue": "7.2 版本起面向生产采集职业开放的星际基地建设大型玩法",
       "category": "crafting_gathering",
       "difficulty": "easy",
       "tags": [
@@ -8416,7 +8295,7 @@
     {
       "id": "crf_014",
       "answer": "憧憬湾",
-      "clue": "7.2宇宙探索首个据点，位于原初世界月球叹息海的基地整备区",
+      "clue": "7.2 宇宙探索首个据点，位于原初世界月球叹息海的基地整备区",
       "category": "crafting_gathering",
       "difficulty": "medium",
       "tags": [
@@ -8428,7 +8307,7 @@
     {
       "id": "crf_015",
       "answer": "法恩娜行星",
-      "clue": "7.3宇宙探索开放的玻璃之星探索计划目标星球",
+      "clue": "7.3 宇宙探索开放的玻璃之星探索计划目标星球",
       "category": "crafting_gathering",
       "difficulty": "hard",
       "tags": [
@@ -8533,7 +8412,7 @@
     {
       "id": "soc_006",
       "answer": "部队特效",
-      "clue": "由公会开启并持续24小时、提供经验或传送优惠的全员增益",
+      "clue": "由公会开启并持续 24 小时、提供经验或传送优惠的全员增益",
       "category": "social_community",
       "difficulty": "easy",
       "tags": [
@@ -8681,17 +8560,6 @@
       ]
     },
     {
-      "id": "soc_020",
-      "answer": "优待服务器",
-      "clue": "享有90级前经验翻倍并赠送陆行鸟羽毛奖励的新手扶持区服",
-      "category": "social_community",
-      "difficulty": "easy",
-      "tags": [
-        "国服服务器",
-        "新手引导"
-      ]
-    },
-    {
       "id": "gs_001",
       "answer": "金碟游乐场",
       "clue": "由戈德伯特创办于南萨纳兰的大型休闲娱乐综合设施",
@@ -8726,7 +8594,7 @@
     {
       "id": "gs_004",
       "answer": "九宫幻卡",
-      "clue": "源自最终幻想八、在金碟与世界各地NPC对战收集的卡牌游戏",
+      "clue": "源自最终幻想八、在金碟与世界各地 NPC 对战收集的卡牌游戏",
       "category": "gold_saucer",
       "difficulty": "easy",
       "tags": [
@@ -8737,7 +8605,7 @@
     {
       "id": "gs_005",
       "answer": "萌宠之王",
-      "clue": "金碟游乐场3.1实装、派出已收集宠物进行策略攻防的对战玩法",
+      "clue": "金碟游乐场 3.1 实装、派出已收集宠物进行策略攻防的对战玩法",
       "category": "gold_saucer",
       "difficulty": "easy",
       "tags": [
@@ -8749,7 +8617,7 @@
     {
       "id": "gs_006",
       "answer": "多玛方城战",
-      "clue": "金碟游乐场4.5实装、采用日式麻将规则的四人桌游玩法",
+      "clue": "金碟游乐场 4.5 实装、采用日式麻将规则的四人桌游玩法",
       "category": "gold_saucer",
       "difficulty": "easy",
       "tags": [
@@ -8794,7 +8662,7 @@
     {
       "id": "gs_010",
       "answer": "机遇临门",
-      "clue": "金碟游乐场每小时整点、20分与40分准时开启的限时多人活动",
+      "clue": "金碟游乐场每小时整点、20 分与 40 分准时开启的限时多人活动",
       "category": "gold_saucer",
       "difficulty": "easy",
       "tags": [
@@ -8895,7 +8763,7 @@
     {
       "id": "bts_001",
       "answer": "吉田直树",
-      "clue": "自2010年底起担任最终幻想14制作人兼导演，主导游戏重生的核心人物",
+      "clue": "自 2010 年底起担任最终幻想 14 制作人兼导演，主导游戏重生的核心人物",
       "category": "behind_the_scenes",
       "difficulty": "easy",
       "tags": [
@@ -8905,7 +8773,7 @@
     {
       "id": "bts_002",
       "answer": "祖坚正庆",
-      "clue": "最终幻想14音响导演兼核心作曲家，创作了绝大部分经典配乐",
+      "clue": "最终幻想 14 音响导演兼核心作曲家，创作了绝大部分经典配乐",
       "category": "behind_the_scenes",
       "difficulty": "easy",
       "tags": [
@@ -8916,7 +8784,7 @@
     {
       "id": "bts_003",
       "answer": "植松伸夫",
-      "clue": "系列传奇作曲家，负责1.0配乐及2.0至4.0三部资料片主题曲",
+      "clue": "系列传奇作曲家，负责 1.0 配乐及 2.0 至 4.0 三部资料片主题曲",
       "category": "behind_the_scenes",
       "difficulty": "medium",
       "tags": [
@@ -8929,7 +8797,7 @@
       "answer": "石川夏子",
       "clue": "暗影之逆焰与晓月之终途首席剧情设计师，亦执笔暗黑骑士职业任务",
       "category": "behind_the_scenes",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "tags": [
         "开发团队",
         "剧情编剧",
@@ -8950,9 +8818,9 @@
     {
       "id": "bts_010",
       "answer": "令狐孤寂",
-      "clue": "英文本地化导演KojiFox的中文译名，兼任多首副本战歌作词与主唱",
+      "clue": "英文本地化导演 Koji Fox 的中文译名，兼任多首副本战歌作词与主唱",
       "category": "behind_the_scenes",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "tags": [
         "开发团队",
         "配乐作曲"
@@ -8963,7 +8831,7 @@
       "answer": "室内俊夫",
       "clue": "常与吉田直树同台主持官方制作人来信直播的全球社区制作人",
       "category": "behind_the_scenes",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "tags": [
         "开发团队"
       ]
@@ -8971,7 +8839,7 @@
     {
       "id": "bts_020",
       "answer": "光之回忆录",
-      "clue": "最终幻想14官方不定期连载的各版本角色短篇小说合集总称",
+      "clue": "最终幻想 14 官方不定期连载的各版本角色短篇小说合集总称",
       "category": "behind_the_scenes",
       "difficulty": "medium",
       "tags": [
