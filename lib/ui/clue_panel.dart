@@ -15,6 +15,9 @@ import 'ui_labels.dart';
 Key clueItemKey(PlacedEntry entry) =>
     Key('clue_item_${entry.direction.key}_${entry.number}');
 
+/// Widget key for the collapse/expand toggle button in tabbed [CluePanel] mode.
+const Key cluePanelToggleButtonKey = Key('clue_panel_toggle_button');
+
 /// Displays Across and Down clue lists in either a side-by-side/stacked split
 /// layout (wide desktop/web) or a tabbed layout (narrow windows).
 class CluePanel extends StatefulWidget {
@@ -23,6 +26,8 @@ class CluePanel extends StatefulWidget {
     required this.controller,
     required this.onSelectEntry,
     required this.useTabs,
+    this.isCollapsed = false,
+    this.onToggleCollapsed,
   });
 
   final CrosswordController controller;
@@ -31,6 +36,12 @@ class CluePanel extends StatefulWidget {
   /// When true, renders a TabBar switching between Across and Down lists.
   /// When false, renders both sections simultaneously in a vertical split.
   final bool useTabs;
+
+  /// When true in tabbed mode, minimizes the panel to only the tab header row.
+  final bool isCollapsed;
+
+  /// Callback invoked when the user toggles the collapsed state in tabbed mode.
+  final VoidCallback? onToggleCollapsed;
 
   @override
   State<CluePanel> createState() => _CluePanelState();
@@ -66,6 +77,12 @@ class _CluePanelState extends State<CluePanel>
       _lastPuzzle = widget.controller.puzzle;
       _lastSelectionVersion = -1;
       _pendingTabScrollEntry = null;
+    }
+    if (oldWidget.isCollapsed && !widget.isCollapsed && widget.useTabs) {
+      final activeEntry = widget.controller.activeEntry;
+      if (activeEntry != null) {
+        _scheduleScrollToEntries(<PlacedEntry>[activeEntry]);
+      }
     }
   }
 
@@ -171,38 +188,83 @@ class _CluePanelState extends State<CluePanel>
         final activeEntry = widget.controller.activeEntry;
 
         if (widget.useTabs) {
+          final scheme = Theme.of(context).colorScheme;
           return Column(
+            mainAxisSize: widget.isCollapsed
+                ? MainAxisSize.min
+                : MainAxisSize.max,
             children: <Widget>[
-              TabBar(
-                controller: _tabController,
-                tabs: <Widget>[
-                  Tab(
-                    text:
-                        '${directionLabel(Direction.across)} (${puzzle.acrossEntries.length})',
-                  ),
-                  Tab(
-                    text:
-                        '${directionLabel(Direction.down)} (${puzzle.downEntries.length})',
-                  ),
-                ],
-              ),
-              Expanded(
-                child: TabBarView(
-                  controller: _tabController,
+              Container(
+                decoration: BoxDecoration(
+                  color: scheme.surfaceContainerLow,
+                  border: widget.isCollapsed
+                      ? null
+                      : Border(
+                          bottom: BorderSide(color: scheme.outlineVariant),
+                        ),
+                ),
+                child: Row(
                   children: <Widget>[
-                    _buildClueList(
-                      puzzle.acrossEntries,
-                      activeEntry,
-                      _acrossScrollController,
+                    Expanded(
+                      child: TabBar(
+                        controller: _tabController,
+                        dividerColor: Colors.transparent,
+                        onTap: (_) {
+                          if (widget.isCollapsed) {
+                            widget.onToggleCollapsed?.call();
+                          }
+                        },
+                        tabs: <Widget>[
+                          Tab(
+                            height: 40,
+                            text:
+                                '${directionLabel(Direction.across)} (${puzzle.acrossEntries.length})',
+                          ),
+                          Tab(
+                            height: 40,
+                            text:
+                                '${directionLabel(Direction.down)} (${puzzle.downEntries.length})',
+                          ),
+                        ],
+                      ),
                     ),
-                    _buildClueList(
-                      puzzle.downEntries,
-                      activeEntry,
-                      _downScrollController,
-                    ),
+                    if (widget.onToggleCollapsed != null)
+                      Padding(
+                        padding: const EdgeInsets.only(right: 4),
+                        child: IconButton(
+                          key: cluePanelToggleButtonKey,
+                          tooltip: widget.isCollapsed ? '展开线索面板' : '隐藏线索面板',
+                          onPressed: widget.onToggleCollapsed,
+                          icon: Icon(
+                            widget.isCollapsed
+                                ? Icons.keyboard_arrow_up
+                                : Icons.keyboard_arrow_down,
+                            size: 20,
+                          ),
+                          visualDensity: VisualDensity.compact,
+                        ),
+                      ),
                   ],
                 ),
               ),
+              if (!widget.isCollapsed)
+                Expanded(
+                  child: TabBarView(
+                    controller: _tabController,
+                    children: <Widget>[
+                      _buildClueList(
+                        puzzle.acrossEntries,
+                        activeEntry,
+                        _acrossScrollController,
+                      ),
+                      _buildClueList(
+                        puzzle.downEntries,
+                        activeEntry,
+                        _downScrollController,
+                      ),
+                    ],
+                  ),
+                ),
             ],
           );
         }

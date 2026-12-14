@@ -1181,10 +1181,17 @@ void main() {
   });
 
   testWidgets(
-    'uses fixed-length input box below clue banner on mobile instead of direct grid input',
+    'docks clue banner at bottom on mobile and floats input bar above soft keyboard',
     (tester) async {
       final puzzle = buildValidTestPuzzle(mode: GameMode.raids);
-      await pumpMobileApp(tester, puzzle: puzzle, platform: TargetPlatform.iOS);
+      const surfaceSize = Size(390, 844);
+      await pumpMobileApp(
+        tester,
+        puzzle: puzzle,
+        platform: TargetPlatform.iOS,
+        surfaceSize: surfaceSize,
+      );
+      addTearDown(tester.view.resetViewInsets);
 
       final firstAcross = puzzle.acrossEntries.first;
       final firstDown = puzzle.downEntries.first;
@@ -1193,9 +1200,21 @@ void main() {
       // mobile input bar hidden until a cell is tapped.
       expect(find.byKey(crosswordTextInputKey), findsNothing);
       expect(find.byKey(mobileEntryInputBarKey), findsNothing);
+      expect(find.byKey(mobileBottomDockKey), findsOneWidget);
+
+      // Active clue banner is docked at the bottom below the grid and clue panel.
+      final initialGridRect = tester.getRect(find.byType(CrosswordGrid));
+      final initialBannerRect = tester.getRect(
+        find.byKey(const Key('active_clue_banner')),
+      );
+      expect(
+        initialBannerRect.top,
+        greaterThanOrEqualTo(initialGridRect.bottom - 1.0),
+      );
+      expect(initialBannerRect.bottom, closeTo(surfaceSize.height, 1.0));
 
       // Tapping a playable cell reveals the fixed-length text box directly
-      // below the active clue banner.
+      // below the bottom-docked active clue banner.
       await tester.tap(
         find.byKey(crosswordCellKey(firstAcross.row, firstAcross.col)),
       );
@@ -1214,6 +1233,37 @@ void main() {
       );
       final inputBarRect = tester.getRect(find.byKey(mobileEntryInputBarKey));
       expect(inputBarRect.top, greaterThanOrEqualTo(bannerRect.bottom - 1.0));
+      expect(inputBarRect.bottom, closeTo(surfaceSize.height, 1.0));
+
+      // Simulate the OS soft keyboard appearing (300px tall): both the bottom
+      // clue banner and input bar float up directly above the keyboard.
+      const keyboardHeight = 300.0;
+      tester.view.viewInsets = const FakeViewPadding(bottom: keyboardHeight);
+      await tester.pumpAndSettle();
+
+      final raisedGridRect = tester.getRect(find.byType(CrosswordGrid));
+      final raisedBannerRect = tester.getRect(
+        find.byKey(const Key('active_clue_banner')),
+      );
+      final raisedInputBarRect = tester.getRect(
+        find.byKey(mobileEntryInputBarKey),
+      );
+      expect(
+        raisedInputBarRect.bottom,
+        closeTo(surfaceSize.height - keyboardHeight, 1.0),
+      );
+      expect(
+        raisedInputBarRect.top,
+        greaterThanOrEqualTo(raisedBannerRect.bottom - 1.0),
+      );
+      expect(
+        raisedBannerRect.top,
+        greaterThanOrEqualTo(raisedGridRect.bottom - 1.0),
+      );
+
+      // Dismiss simulated keyboard before continuing interactions.
+      tester.view.resetViewInsets();
+      await tester.pumpAndSettle();
 
       final textField = tester.widget<TextField>(
         find.byKey(mobileEntryTextInputKey),
@@ -1233,8 +1283,10 @@ void main() {
       await tester.tap(find.byKey(mobileEntryApplyButtonKey));
       await tester.pumpAndSettle();
 
-      // Input bar closes and all characters appear in their respective cells.
+      // Input bar closes, clue panel returns, and all characters appear in
+      // their respective cells.
       expect(find.byKey(mobileEntryInputBarKey), findsNothing);
+      expect(find.byType(CluePanel), findsOneWidget);
       for (var i = 0; i < firstAcross.length; i++) {
         final cell = firstAcross.cellAt(i);
         expect(
@@ -1270,6 +1322,124 @@ void main() {
       await tester.tap(find.byKey(mobileEntryCloseButtonKey));
       await tester.pumpAndSettle();
       expect(find.byKey(mobileEntryInputBarKey), findsNothing);
+      expect(find.byType(CluePanel), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'collapses and expands bottom clue panel to tab row in narrow desktop viewports',
+    (tester) async {
+      final puzzle = buildValidTestPuzzle(mode: GameMode.raids);
+      await pumpDesktopApp(
+        tester,
+        puzzle: puzzle,
+        surfaceSize: const Size(700, 720),
+      );
+
+      final firstAcross = puzzle.acrossEntries.first;
+      final toggleFinder = find.byKey(cluePanelToggleButtonKey);
+      expect(toggleFinder, findsOneWidget);
+      expect(find.byKey(clueItemKey(firstAcross)), findsOneWidget);
+
+      // Toggle button sits to the right of both Across and Down tabs.
+      final downTabRect = tester.getRect(find.text('纵向 (10)'));
+      final toggleRect = tester.getRect(toggleFinder);
+      expect(toggleRect.left, greaterThanOrEqualTo(downTabRect.right - 1.0));
+
+      final expandedPanelHeight = tester.getSize(find.byType(CluePanel)).height;
+
+      // Collapse panel -> clue list disappears and only the tab row remains.
+      await tester.tap(toggleFinder);
+      await tester.pumpAndSettle();
+      expect(find.byKey(clueItemKey(firstAcross)), findsNothing);
+      expect(find.text('横向 (10)'), findsOneWidget);
+      expect(find.text('纵向 (10)'), findsOneWidget);
+
+      final collapsedPanelHeight = tester
+          .getSize(find.byType(CluePanel))
+          .height;
+      expect(collapsedPanelHeight, lessThan(expandedPanelHeight));
+      expect(collapsedPanelHeight, lessThanOrEqualTo(52.0));
+
+      // Tapping a tab while collapsed expands the panel again.
+      await tester.tap(find.text('纵向 (10)'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(clueItemKey(puzzle.downEntries.first)), findsOneWidget);
+
+      // Collapse again and expand via the toggle button.
+      await tester.tap(toggleFinder);
+      await tester.pumpAndSettle();
+      expect(find.byKey(clueItemKey(puzzle.downEntries.first)), findsNothing);
+
+      await tester.tap(toggleFinder);
+      await tester.pumpAndSettle();
+      expect(find.byKey(clueItemKey(puzzle.downEntries.first)), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'auto-hides narrow clue panel when random or daily puzzle is completed',
+    (tester) async {
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      final randomPuzzle = buildValidTestPuzzle(mode: GameMode.raids);
+      final dailyPuzzle = buildValidTestPuzzle(
+        mode: GameMode.dailyRoulette,
+        date: '2026-12-11',
+      );
+      final progressRepo = DailyProgressRepository(
+        clock: () => DateTime(2026, 12, 11),
+      );
+
+      await pumpDesktopApp(
+        tester,
+        puzzle: randomPuzzle,
+        dailyProgressRepository: progressRepo,
+        surfaceSize: const Size(700, 760),
+        puzzleLoader: (mode, {int? seed}) =>
+            mode.isDaily ? dailyPuzzle : buildValidTestPuzzle(mode: mode),
+      );
+
+      final firstAcross = randomPuzzle.acrossEntries.first;
+      expect(find.byKey(clueItemKey(firstAcross)), findsOneWidget);
+
+      // Complete and submit the random puzzle -> clue panel auto-collapses.
+      await fillAllAnswers(tester, randomPuzzle);
+      await tester.tap(find.byKey(const Key('submit_button')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('duty_complete_dialog')), findsOneWidget);
+
+      await tester.tap(find.text('查看盘面'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(clueItemKey(firstAcross)), findsNothing);
+      expect(find.text('横向 (10)'), findsOneWidget);
+
+      // Starting a new random puzzle expands the clue panel again.
+      await tester.tap(find.byKey(const Key('new_puzzle_button')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('确认换题'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(clueItemKey(firstAcross)), findsOneWidget);
+
+      // Switch to Daily Roulette, complete and submit -> clue panel auto-collapses.
+      await tester.tap(find.byKey(const Key('daily_mode_button')));
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(clueItemKey(dailyPuzzle.acrossEntries.first)),
+        findsOneWidget,
+      );
+
+      await fillAllAnswers(tester, dailyPuzzle);
+      await tester.tap(find.byKey(const Key('submit_button')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('duty_complete_dialog')), findsOneWidget);
+
+      await tester.tap(find.text('查看盘面'));
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(clueItemKey(dailyPuzzle.acrossEntries.first)),
+        findsNothing,
+      );
+      expect(find.text('横向 (10)'), findsOneWidget);
     },
   );
 
@@ -1280,6 +1450,7 @@ void main() {
     await pumpDesktopApp(tester, puzzle: puzzle);
 
     expect(find.byKey(crosswordTextInputKey), findsOneWidget);
+    expect(find.byKey(cluePanelToggleButtonKey), findsNothing);
     await tester.tap(find.byKey(crosswordCellKey(0, 0)));
     await tester.pumpAndSettle();
     expect(find.byKey(mobileEntryInputBarKey), findsNothing);

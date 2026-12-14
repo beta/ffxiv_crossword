@@ -23,8 +23,9 @@ import 'ui_labels.dart';
 /// stacked layout.
 const double _wideLayoutBreakpoint = 900.0;
 
-/// Widget keys for the mobile fixed-length entry input bar shown below the
-/// active clue banner on mobile platforms.
+/// Widget keys for the mobile bottom dock and fixed-length entry input bar
+/// shown on mobile platforms.
+const Key mobileBottomDockKey = Key('mobile_bottom_dock');
 const Key mobileEntryInputBarKey = Key('mobile_entry_input_bar');
 const Key mobileEntryTextInputKey = Key('mobile_entry_text_input');
 const Key mobileEntryApplyButtonKey = Key('mobile_entry_apply_button');
@@ -95,6 +96,7 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
   Object? _loadError;
   bool _isLoading = false;
   bool _isMobileInputVisible = false;
+  bool _isCluePanelCollapsed = false;
   int _loadRequestId = 0;
 
   bool get _isMobilePlatform =>
@@ -115,6 +117,7 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
     if (initial != null) {
       final restored = _shouldRestoreCompletedDaily(initial);
       _controller = CrosswordController(initial, restoredSolved: restored);
+      _isCluePanelCollapsed = restored;
       if (!restored) {
         _elapsedStopwatch.start();
       }
@@ -122,6 +125,7 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
       final puzzle = _repository.loadPuzzleSync(widget.initialMode);
       final restored = _shouldRestoreCompletedDaily(puzzle);
       _controller = CrosswordController(puzzle, restoredSolved: restored);
+      _isCluePanelCollapsed = restored;
       if (!restored) {
         _elapsedStopwatch.start();
       }
@@ -144,6 +148,7 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
       controller.restoreSolved();
       _elapsedStopwatch.stop();
       _isMobileInputVisible = false;
+      _isCluePanelCollapsed = true;
     }
     setState(() {});
   }
@@ -213,6 +218,13 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
     }
   }
 
+  void _toggleCluePanelCollapsed() {
+    setState(() {
+      _isCluePanelCollapsed = !_isCluePanelCollapsed;
+    });
+    _requestGridFocus();
+  }
+
   void _applyLoadedPuzzle(CrosswordPuzzle puzzle) {
     final restored = _shouldRestoreCompletedDaily(puzzle);
     final existing = _controller;
@@ -228,6 +240,7 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
     _loadError = null;
     _isLoading = false;
     _isMobileInputVisible = false;
+    _isCluePanelCollapsed = restored;
     _mobileTextController.clear();
     _mobileInputFocusNode.unfocus();
     setState(() {});
@@ -404,12 +417,13 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
     final result = controller.submit();
     if (result.isSolved) {
       _elapsedStopwatch.stop();
+      _isCluePanelCollapsed = true;
       if (controller.puzzle.mode.isDaily) {
         controller.lockInput();
         await _dailyProgress.markTodayCompleted();
         if (!mounted) return;
-        setState(() {});
       }
+      setState(() {});
       await _showDutyCompleteDialog(controller.puzzle, result);
       return;
     }
@@ -732,55 +746,52 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
               final showShortcutsFooter =
                   !isMobile && !isCompactBar && constraints.maxHeight >= 520;
               final activeEntry = controller.activeEntry;
+              final showMobileInput =
+                  isMobile &&
+                  _isMobileInputVisible &&
+                  !controller.isLocked &&
+                  activeEntry != null;
+
+              final activeClueBanner = _ActiveClueBanner(
+                controller: controller,
+                isCompact: isCompactBar,
+                isBottomDocked: isMobile,
+                onPrevious: () {
+                  controller.moveToNextEntry(reverse: true);
+                  if (isMobile) {
+                    if (_isMobileInputVisible) {
+                      _syncMobileInputToActiveEntry();
+                    }
+                  } else {
+                    _inputFocusNode.requestFocus();
+                  }
+                },
+                onNext: () {
+                  controller.moveToNextEntry();
+                  if (isMobile) {
+                    if (_isMobileInputVisible) {
+                      _syncMobileInputToActiveEntry();
+                    }
+                  } else {
+                    _inputFocusNode.requestFocus();
+                  }
+                },
+                onToggleDirection: () {
+                  controller.toggleDirection();
+                  if (isMobile) {
+                    if (_isMobileInputVisible) {
+                      _syncMobileInputToActiveEntry();
+                    }
+                  } else {
+                    _inputFocusNode.requestFocus();
+                  }
+                },
+              );
 
               final boardSection = Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
-                  _ActiveClueBanner(
-                    controller: controller,
-                    isCompact: isCompactBar,
-                    onPrevious: () {
-                      controller.moveToNextEntry(reverse: true);
-                      if (isMobile) {
-                        if (_isMobileInputVisible) {
-                          _syncMobileInputToActiveEntry();
-                        }
-                      } else {
-                        _inputFocusNode.requestFocus();
-                      }
-                    },
-                    onNext: () {
-                      controller.moveToNextEntry();
-                      if (isMobile) {
-                        if (_isMobileInputVisible) {
-                          _syncMobileInputToActiveEntry();
-                        }
-                      } else {
-                        _inputFocusNode.requestFocus();
-                      }
-                    },
-                    onToggleDirection: () {
-                      controller.toggleDirection();
-                      if (isMobile) {
-                        if (_isMobileInputVisible) {
-                          _syncMobileInputToActiveEntry();
-                        }
-                      } else {
-                        _inputFocusNode.requestFocus();
-                      }
-                    },
-                  ),
-                  if (isMobile &&
-                      _isMobileInputVisible &&
-                      !controller.isLocked &&
-                      activeEntry != null)
-                    _MobileEntryInputBar(
-                      entry: activeEntry,
-                      textController: _mobileTextController,
-                      focusNode: _mobileInputFocusNode,
-                      onApply: _applyMobileInput,
-                      onClose: _closeMobileInput,
-                    ),
+                  if (!isMobile) activeClueBanner,
                   if (session.lastSubmission != null)
                     _SubmissionBanner(
                       result: session.lastSubmission!,
@@ -798,12 +809,13 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
                 ],
               );
 
+              final Widget mainContent;
               if (isWide) {
                 final clueWidth = (constraints.maxWidth * 0.34).clamp(
                   330.0,
                   430.0,
                 );
-                return Row(
+                mainContent = Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
                     Expanded(child: boardSection),
@@ -818,19 +830,74 @@ class _CrosswordScreenState extends State<CrosswordScreen> {
                     ),
                   ],
                 );
+              } else {
+                // Temporarily hide the stacked clue panel while the mobile
+                // input bar is open so the grid retains maximum height above
+                // the floating input bar and soft keyboard.
+                final showCluePanel = !showMobileInput;
+                final cluePanelExpanded =
+                    showCluePanel && !_isCluePanelCollapsed;
+                mainContent = Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    Expanded(
+                      flex: cluePanelExpanded ? 3 : 1,
+                      child: boardSection,
+                    ),
+                    if (showCluePanel) ...<Widget>[
+                      const Divider(height: 1),
+                      // Keep a stable Flexible wrapper so CluePanel preserves
+                      // its TabController index and scroll positions when
+                      // toggling between collapsed and expanded states.
+                      Flexible(
+                        flex: _isCluePanelCollapsed ? 0 : 2,
+                        fit: _isCluePanelCollapsed
+                            ? FlexFit.loose
+                            : FlexFit.tight,
+                        child: CluePanel(
+                          controller: controller,
+                          onSelectEntry: _onSelectClueEntry,
+                          useTabs: true,
+                          isCollapsed: _isCluePanelCollapsed,
+                          onToggleCollapsed: _toggleCluePanelCollapsed,
+                        ),
+                      ),
+                    ],
+                  ],
+                );
               }
 
+              if (!isMobile) {
+                return mainContent;
+              }
+
+              final scheme = Theme.of(context).colorScheme;
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
-                  Expanded(flex: 3, child: boardSection),
-                  const Divider(height: 1),
-                  Expanded(
-                    flex: 2,
-                    child: CluePanel(
-                      controller: controller,
-                      onSelectEntry: _onSelectClueEntry,
-                      useTabs: true,
+                  Expanded(child: mainContent),
+                  Material(
+                    key: mobileBottomDockKey,
+                    color: showMobileInput
+                        ? scheme.surfaceContainerLowest
+                        : scheme.surfaceContainerLow,
+                    child: SafeArea(
+                      top: false,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: <Widget>[
+                          activeClueBanner,
+                          if (showMobileInput)
+                            _MobileEntryInputBar(
+                              entry: activeEntry,
+                              textController: _mobileTextController,
+                              focusNode: _mobileInputFocusNode,
+                              onApply: _applyMobileInput,
+                              onClose: _closeMobileInput,
+                            ),
+                        ],
+                      ),
                     ),
                   ),
                 ],
@@ -1233,6 +1300,7 @@ class _ActiveClueBanner extends StatelessWidget {
   const _ActiveClueBanner({
     required this.controller,
     required this.isCompact,
+    this.isBottomDocked = false,
     required this.onPrevious,
     required this.onNext,
     required this.onToggleDirection,
@@ -1240,6 +1308,7 @@ class _ActiveClueBanner extends StatelessWidget {
 
   final CrosswordController controller;
   final bool isCompact;
+  final bool isBottomDocked;
   final VoidCallback onPrevious;
   final VoidCallback onNext;
   final VoidCallback onToggleDirection;
@@ -1268,7 +1337,9 @@ class _ActiveClueBanner extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: scheme.surfaceContainerLow,
-        border: Border(bottom: BorderSide(color: scheme.outlineVariant)),
+        border: isBottomDocked
+            ? Border(top: BorderSide(color: scheme.outlineVariant))
+            : Border(bottom: BorderSide(color: scheme.outlineVariant)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1429,7 +1500,7 @@ class _MobileEntryInputBar extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
         color: scheme.surfaceContainerLowest,
-        border: Border(bottom: BorderSide(color: scheme.outlineVariant)),
+        border: Border(top: BorderSide(color: scheme.outlineVariant)),
       ),
       child: Row(
         children: <Widget>[
