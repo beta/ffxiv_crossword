@@ -233,80 +233,149 @@ void main() {
       },
     );
 
-    test(
-      'caps entries per category at 4 and avoids placing entries with shared tags',
-      () {
-        final base = buildRichChineseTestLexicon();
-        // Assign shared cluster tags to closely related entries that share
-        // characters and would otherwise intersect eagerly.
-        final taggedEntries = base.entries.map((entry) {
-          if (entry.answer.contains('亚历山大')) {
-            return LexiconEntry(
-              id: entry.id,
-              answer: entry.answer,
-              clue: entry.clue,
-              category: entry.category,
-              difficulty: entry.difficulty,
-              tags: const ['亚历山大机神城', '亚历山大'],
-            );
-          }
-          if (entry.answer.contains('巴哈姆特')) {
-            return LexiconEntry(
-              id: entry.id,
-              answer: entry.answer,
-              clue: entry.clue,
-              category: entry.category,
-              difficulty: entry.difficulty,
-              tags: const ['巴哈姆特大迷宫', '巴哈姆特'],
-            );
-          }
-          if (entry.answer.contains('水晶')) {
-            return LexiconEntry(
-              id: entry.id,
-              answer: entry.answer,
-              clue: entry.clue,
-              category: entry.category,
-              difficulty: entry.difficulty,
-              tags: const ['水晶塔'],
-            );
-          }
-          return entry;
-        }).toList();
-
-        final taggedLexicon = Lexicon(version: 1, entries: taggedEntries);
-
-        for (var seed = 1; seed <= 10; seed++) {
-          final puzzle = generator.generate(
-            lexicon: taggedLexicon,
-            mode: GameMode.raids,
-            seed: seed * 101,
-          );
-          expect(validator.validatePuzzle(puzzle).isValid, isTrue);
-
-          final categoryCounts = <LexiconCategory, int>{};
-          final seenTags = <String>{};
-          for (final entry in puzzle.entries) {
-            categoryCounts[entry.category] =
-                (categoryCounts[entry.category] ?? 0) + 1;
-            for (final tag in entry.tags) {
-              expect(
-                seenTags.add(tag),
-                isTrue,
-                reason:
-                    'seed=${seed * 101}: tag "$tag" repeated on ${entry.answer}',
-              );
-            }
-          }
-
-          for (final count in categoryCounts.values) {
-            expect(count, lessThanOrEqualTo(generator.maxEntriesPerCategory));
-          }
-          expect(
-            categoryCounts.length,
-            greaterThanOrEqualTo(10),
-            reason: 'Expected broad category coverage across the 20 entries.',
+    test('caps entries per category at 4 and avoids placing entries with shared tags', () {
+      final base = buildRichChineseTestLexicon();
+      // Assign shared cluster tags to closely related entries that share
+      // characters and would otherwise intersect eagerly.
+      final taggedEntries = base.entries.map((entry) {
+        if (entry.answer.contains('亚历山大')) {
+          return LexiconEntry(
+            id: entry.id,
+            answer: entry.answer,
+            clue: entry.clue,
+            category: entry.category,
+            difficulty: entry.difficulty,
+            tags: const ['亚历山大机神城', '亚历山大'],
           );
         }
+        if (entry.answer.contains('巴哈姆特')) {
+          return LexiconEntry(
+            id: entry.id,
+            answer: entry.answer,
+            clue: entry.clue,
+            category: entry.category,
+            difficulty: entry.difficulty,
+            tags: const ['巴哈姆特大迷宫', '巴哈姆特'],
+          );
+        }
+        if (entry.answer.contains('水晶')) {
+          return LexiconEntry(
+            id: entry.id,
+            answer: entry.answer,
+            clue: entry.clue,
+            category: entry.category,
+            difficulty: entry.difficulty,
+            tags: const ['水晶塔'],
+          );
+        }
+        return entry;
+      }).toList();
+
+      final taggedLexicon = Lexicon(version: 1, entries: taggedEntries);
+
+      for (var seed = 1; seed <= 10; seed++) {
+        final puzzle = generator.generate(
+          lexicon: taggedLexicon,
+          mode: GameMode.raids,
+          seed: seed * 101,
+        );
+        expect(validator.validatePuzzle(puzzle).isValid, isTrue);
+
+        final categoryCounts = <LexiconCategory, int>{};
+        final seenTags = <String>{};
+        for (final entry in puzzle.entries) {
+          categoryCounts[entry.category] =
+              (categoryCounts[entry.category] ?? 0) + 1;
+          for (final tag in entry.tags) {
+            expect(
+              seenTags.add(tag),
+              isTrue,
+              reason:
+                  'seed=${seed * 101}: tag "$tag" repeated on ${entry.answer}',
+            );
+          }
+        }
+
+        for (final count in categoryCounts.values) {
+          expect(count, lessThanOrEqualTo(generator.maxEntriesPerCategory));
+        }
+        expect(
+          categoryCounts.length,
+          greaterThanOrEqualTo(10),
+          reason: 'Expected broad category coverage across the 20 entries.',
+        );
+      }
+    });
+
+    test(
+      'can place a disjoint 4-entry cluster as a second connected component',
+      () {
+        final base = buildRichChineseTestLexicon();
+        // 4 entries sharing characters only among themselves (disjoint from
+        // base), with enough length/spacing to form a valid 2x2 crossing
+        // 4-entry second component without parallel adjacency.
+        const cluster = <LexiconEntry>[
+          LexiconEntry(
+            id: 'cluster_1',
+            answer: '未乙丙丁戊',
+            clue: '独立四词簇测试一',
+            category: LexiconCategory.bossNames,
+            difficulty: Difficulty.easy,
+          ),
+          LexiconEntry(
+            id: 'cluster_2',
+            answer: '未己庚辛壬',
+            clue: '独立四词簇测试二',
+            category: LexiconCategory.currenciesItems,
+            difficulty: Difficulty.easy,
+          ),
+          LexiconEntry(
+            id: 'cluster_3',
+            answer: '丙癸午丑寅',
+            clue: '独立四词簇测试三',
+            category: LexiconCategory.equipmentGlamour,
+            difficulty: Difficulty.easy,
+          ),
+          LexiconEntry(
+            id: 'cluster_4',
+            answer: '庚卯午辰巳',
+            clue: '独立四词簇测试四',
+            category: LexiconCategory.mountsMinions,
+            difficulty: Difficulty.easy,
+          ),
+        ];
+        final lexicon = Lexicon(
+          version: 1,
+          entries: [...base.entries, ...cluster],
+        );
+
+        final usageCounts = <String, int>{
+          for (final entry in base.entries) entry.id: 10,
+          for (final entry in cluster) entry.id: 0,
+        };
+
+        final puzzle = generator.generate(
+          lexicon: lexicon,
+          mode: GameMode.hallOfTheNovice,
+          seed: 20261214,
+          usageCounts: usageCounts,
+        );
+        final validation = validator.validatePuzzle(puzzle);
+        expect(
+          validation.isValid,
+          isTrue,
+          reason: 'Validation failed: ${validation.issues}',
+        );
+        final clusterIds = cluster.map((e) => e.id).toSet();
+        final placedClusterCount = puzzle.entries
+            .where((entry) => clusterIds.contains(entry.id))
+            .length;
+        expect(
+          placedClusterCount,
+          equals(cluster.length),
+          reason:
+              'Expected all 4 disjoint cluster entries to form component 2.',
+        );
       },
     );
   });

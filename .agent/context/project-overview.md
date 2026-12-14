@@ -30,7 +30,7 @@ Verified against `pubspec.yaml` and `.metadata`:
 - **Grid Mechanics:** Across and Down entries intersect on shared characters; playable cells render as empty boxes for the player to deduce and fill in.
 - **Clues:** Every entry provides a corresponding clue.
 - **Verification & Hints:** Submit-only verification (no per-cell/per-word live checking); no hint or reveal mechanics.
-- **Lexicon & Schema Specs:** See [`.agent/context/lexicon-spec.md`](lexicon-spec.md) for word bank rules and [`.agent/context/puzzle-schema.md`](puzzle-schema.md) for JSON schemas and grid invariants (max 25×25, single connected component).
+- **Lexicon & Schema Specs:** See [`.agent/context/lexicon-spec.md`](lexicon-spec.md) for word bank rules and [`.agent/context/puzzle-schema.md`](puzzle-schema.md) for JSON schemas and grid invariants (max 25×25, at most 2 connected components with at least 4 entries each).
 
 ## Game Modes & Difficulty Mixes
 

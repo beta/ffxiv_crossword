@@ -196,8 +196,7 @@ class PuzzleValidator {
           issues.add(
             ValidationIssue(
               code: ValidationCode.invalidTags,
-              message:
-                  'Lexicon entry "${entry.id}" has duplicate tag "$tag".',
+              message: 'Lexicon entry "${entry.id}" has duplicate tag "$tag".',
             ),
           );
         }
@@ -658,31 +657,56 @@ class PuzzleValidator {
       }
     }
 
-    final visited = <int>{0};
-    final queue = Queue<int>()..add(0);
+    final visited = <int>{};
+    final componentSizes = <int>[];
 
-    while (queue.isNotEmpty) {
-      final current = queue.removeFirst();
-      for (final point in puzzle.entries[current].cells) {
-        final neighbors = cellToEntries[point];
-        if (neighbors == null) continue;
-        for (final neighbor in neighbors) {
-          if (visited.add(neighbor)) {
-            queue.add(neighbor);
+    for (var i = 0; i < count; i++) {
+      if (!visited.add(i)) continue;
+      var componentSize = 0;
+      final queue = Queue<int>()..add(i);
+
+      while (queue.isNotEmpty) {
+        final current = queue.removeFirst();
+        componentSize++;
+        for (final point in puzzle.entries[current].cells) {
+          final neighbors = cellToEntries[point];
+          if (neighbors == null) continue;
+          for (final neighbor in neighbors) {
+            if (visited.add(neighbor)) {
+              queue.add(neighbor);
+            }
           }
         }
       }
+      componentSizes.add(componentSize);
     }
 
-    if (visited.length != count) {
+    if (componentSizes.length > GameMode.maxConnectedComponents) {
       issues.add(
         ValidationIssue(
           code: ValidationCode.disconnectedGrid,
           message:
-              'Puzzle entries do not form a single connected component '
-              '(${visited.length} of $count entries reachable from entry 0).',
+              'Puzzle entries form ${componentSizes.length} connected '
+              'components (maximum allowed is '
+              '${GameMode.maxConnectedComponents}).',
         ),
       );
+    }
+
+    if (count >= GameMode.minEntriesPerComponent) {
+      for (var i = 0; i < componentSizes.length; i++) {
+        if (componentSizes[i] < GameMode.minEntriesPerComponent) {
+          issues.add(
+            ValidationIssue(
+              code: ValidationCode.disconnectedGrid,
+              message:
+                  'Connected component $i has ${componentSizes[i]} '
+                  '${componentSizes[i] == 1 ? 'entry' : 'entries'} '
+                  '(minimum allowed is ${GameMode.minEntriesPerComponent}).',
+            ),
+          );
+        }
+      }
     }
   }
 

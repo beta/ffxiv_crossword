@@ -82,7 +82,7 @@ Applies identically to pre-authored Daily Roulette puzzles and runtime-generated
 
 1. **Composition:** Exactly 20 distinct answers (10 Across, 10 Down) matching the mode's `Easy:Medium:Hard` counts in `.agent/context/project-overview.md`.
 2. **Bounds:** Normalized tight bounding box with `width <= 25` and `height <= 25` (origin shifted so minimum occupied row and column are `0`).
-3. **Single Connected Component:** All 20 entries must form one connected graph through shared intersection cells.
+3. **Bounded Connectivity (Max 2 Components, Min 4 Entries Each):** All 20 entries must form at most 2 connected components through shared intersection cells, and each connected component must contain at least 4 entries.
 4. **Intersection Validity:** Overlapping Across and Down entries must have the identical character at every shared cell.
 5. **No Unintended Adjacency:**
    - The cells immediately before an entry's start and after its end along its direction must be empty or out-of-bounds.

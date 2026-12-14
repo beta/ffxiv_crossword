@@ -345,12 +345,12 @@ void main() {
       expect(result.hasCode(ValidationCode.intersectionMismatch), isFalse);
     });
 
-    test('rejects disconnected grid components', () {
-      // Split the valid 19x9 puzzle by shortening the bridging across entries
-      // at row 0 and row 2 so left half (cols 0..8) and right half (cols 10..18)
-      // become two disconnected islands.
+    test('accepts two connected grid components', () {
+      // Split the valid 19x9 puzzle by shortening the bridging across entry
+      // at row 0 so left half (cols 0..8) and right half (cols 10..18) form
+      // two connected components.
       final base = buildValidTestPuzzle();
-      final disconnected = base.entries.map((e) {
+      final twoComponents = base.entries.map((e) {
         if (e.direction == Direction.across && e.row == 0 && e.col == 0) {
           // Shorten from cols 0..10 to cols 0..8.
           return PlacedEntry(
@@ -371,7 +371,109 @@ void main() {
         CrosswordPuzzle(
           width: base.width,
           height: base.height,
-          entries: disconnected,
+          entries: twoComponents,
+          mode: base.mode,
+        ),
+      );
+      expect(
+        result.isValid,
+        isTrue,
+        reason: 'Unexpected issues: ${result.issues}',
+      );
+      expect(result.hasCode(ValidationCode.disconnectedGrid), isFalse);
+    });
+
+    test('rejects a connected component with fewer than 4 entries', () {
+      // Detach only col 18 (1 entry) from the remaining 19 entries so there are
+      // two components of sizes 19 and 1 (< GameMode.minEntriesPerComponent).
+      final base = buildValidTestPuzzle();
+      final undersized = base.entries.map((e) {
+        if (e.direction == Direction.across && e.row == 0 && e.col == 12) {
+          return PlacedEntry(
+            number: e.number,
+            direction: e.direction,
+            row: e.row,
+            col: e.col,
+            answer: e.answer.substring(0, 5),
+            clue: e.clue,
+            category: e.category,
+            difficulty: e.difficulty,
+          );
+        }
+        if (e.direction == Direction.across && e.col == 10) {
+          return PlacedEntry(
+            number: e.number,
+            direction: e.direction,
+            row: e.row,
+            col: e.col,
+            answer: e.answer.substring(0, 7),
+            clue: e.clue,
+            category: e.category,
+            difficulty: e.difficulty,
+          );
+        }
+        return e;
+      }).toList();
+
+      final result = validator.validatePuzzle(
+        CrosswordPuzzle(
+          width: base.width,
+          height: base.height,
+          entries: undersized,
+          mode: base.mode,
+        ),
+      );
+      expect(result.hasCode(ValidationCode.disconnectedGrid), isTrue);
+    });
+
+    test('rejects more than two connected grid components', () {
+      // Split into three components: cols 0..8, cols 10..16, and col 18.
+      final base = buildValidTestPuzzle();
+      final threeComponents = base.entries.map((e) {
+        if (e.direction == Direction.across && e.row == 0 && e.col == 0) {
+          return PlacedEntry(
+            number: e.number,
+            direction: e.direction,
+            row: e.row,
+            col: e.col,
+            answer: e.answer.substring(0, 9),
+            clue: e.clue,
+            category: e.category,
+            difficulty: e.difficulty,
+          );
+        }
+        if (e.direction == Direction.across && e.row == 0 && e.col == 12) {
+          return PlacedEntry(
+            number: e.number,
+            direction: e.direction,
+            row: e.row,
+            col: e.col,
+            answer: e.answer.substring(0, 5),
+            clue: e.clue,
+            category: e.category,
+            difficulty: e.difficulty,
+          );
+        }
+        if (e.direction == Direction.across && e.col == 10) {
+          return PlacedEntry(
+            number: e.number,
+            direction: e.direction,
+            row: e.row,
+            col: e.col,
+            answer: e.answer.substring(0, 7),
+            clue: e.clue,
+            category: e.category,
+            difficulty: e.difficulty,
+          );
+        }
+        return e;
+      }).toList();
+
+      final result = validator.validatePuzzle(
+        CrosswordPuzzle(
+          width: base.width,
+          height: base.height,
+          entries: threeComponents,
           mode: base.mode,
         ),
       );

@@ -123,6 +123,12 @@ enum GameMode {
   /// Maximum allowed grid width and height.
   static const int maxGridDimension = 25;
 
+  /// Maximum allowed connected components of placed entries.
+  static const int maxConnectedComponents = 2;
+
+  /// Minimum number of entries required in each connected component.
+  static const int minEntriesPerComponent = 4;
+
   /// Minimum normalized answer length in Unicode scalar values.
   static const int minAnswerLength = 2;
 

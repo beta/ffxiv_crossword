@@ -17,7 +17,8 @@ class PuzzleGenerationException implements Exception {
 }
 
 /// Seedable crossword generator producing valid 20-entry (10 Across, 10 Down)
-/// connected grids within 25x25 bounds for any random [GameMode].
+/// grids with up to [GameMode.maxConnectedComponents] connected components
+/// within 25x25 bounds for any random [GameMode].
 class PuzzleGenerator {
   const PuzzleGenerator({
     this.maxAttempts = 40,
@@ -75,44 +76,69 @@ class PuzzleGenerator {
     final rng = Random(resolvedSeed);
 
     final pool = _preparePool(lexicon, mode);
+    final inViableComponent = _buildViableComponentFlags(pool.entries);
     final excessUsageByIndex = usageCounts == null
         ? null
-        : _buildExcessUsageByIndex(pool.entries, usageCounts);
+        : _buildExcessUsageByIndex(
+            pool.entries,
+            inViableComponent,
+            usageCounts,
+          );
     final charIndex = _buildCharIndex(pool.entries, excessUsageByIndex);
     final charFrequency = _buildCharFrequency(pool.entries);
+    final connectivityByIndex = List<int>.generate(
+      pool.entries.length,
+      (i) => _connectivityScore(pool.entries[i], charFrequency),
+      growable: false,
+    );
+    final connectableByDifficulty = _buildRankedByDifficulty(
+      entries: pool.entries,
+      connectivityByIndex: connectivityByIndex,
+      inViableComponent: inViableComponent,
+      excessUsageByIndex: excessUsageByIndex,
+      preferLowConnectivity: false,
+    );
+    final lowUsageByDifficulty = excessUsageByIndex == null
+        ? null
+        : _buildRankedByDifficulty(
+            entries: pool.entries,
+            connectivityByIndex: connectivityByIndex,
+            inViableComponent: inViableComponent,
+            excessUsageByIndex: excessUsageByIndex,
+            preferLowConnectivity: true,
+          );
 
     // Pre-rank starter candidates so depth 0 begins with an eligible word that
-    // can cross other words (and is under-used when usageCounts is provided).
+    // belongs to a lexicon component large enough to reach
+    // GameMode.minEntriesPerComponent.
     final starterIndices = <int>[];
     for (var i = 0; i < pool.entries.length; i++) {
-      if (mode.countFor(pool.entries[i].entry.difficulty) > 0) {
+      if (mode.countFor(pool.entries[i].entry.difficulty) > 0 &&
+          inViableComponent[i]) {
         starterIndices.add(i);
       }
     }
+    if (starterIndices.isEmpty) {
+      throw PuzzleGenerationException(
+        'No lexicon component has at least '
+        '${GameMode.minEntriesPerComponent} connectable entries for '
+        '${mode.name}.',
+      );
+    }
     if (excessUsageByIndex != null) {
-      final connectable = starterIndices
-          .where((i) => _connectivityScore(pool.entries[i], charFrequency) > 0)
-          .toList();
-      if (connectable.isNotEmpty) {
-        starterIndices
-          ..clear()
-          ..addAll(connectable);
-      }
       starterIndices.sort((a, b) {
         final usageCmp = excessUsageByIndex[a].compareTo(excessUsageByIndex[b]);
         if (usageCmp != 0) return usageCmp;
-        final scoreCmp = _connectivityScore(
-          pool.entries[b],
-          charFrequency,
-        ).compareTo(_connectivityScore(pool.entries[a], charFrequency));
+        final scoreCmp = connectivityByIndex[b].compareTo(
+          connectivityByIndex[a],
+        );
         return scoreCmp != 0 ? scoreCmp : a.compareTo(b);
       });
     } else {
       starterIndices.sort((a, b) {
-        final scoreCmp = _connectivityScore(
-          pool.entries[b],
-          charFrequency,
-        ).compareTo(_connectivityScore(pool.entries[a], charFrequency));
+        final scoreCmp = connectivityByIndex[b].compareTo(
+          connectivityByIndex[a],
+        );
         return scoreCmp != 0 ? scoreCmp : a.compareTo(b);
       });
     }
@@ -167,6 +193,9 @@ class PuzzleGenerator {
         entries: pool.entries,
         charIndex: charIndex,
         charFrequency: charFrequency,
+        connectivityByIndex: connectivityByIndex,
+        connectableByDifficulty: connectableByDifficulty,
+        lowUsageByDifficulty: lowUsageByDifficulty,
         excessUsageByIndex: excessUsageByIndex,
         forbidTagOverlap: forbidTagOverlap,
         rng: rng,
@@ -234,10 +263,12 @@ class PuzzleGenerator {
   /// pools) do not distort difficulty balancing.
   List<int> _buildExcessUsageByIndex(
     List<_IndexedEntry> entries,
+    List<bool> inViableComponent,
     Map<String, int> usageCounts,
   ) {
     final minByDifficulty = <Difficulty, int>{};
     for (final indexed in entries) {
+      if (!inViableComponent[indexed.index]) continue;
       final count = usageCounts[indexed.entry.id] ?? 0;
       final diff = indexed.entry.difficulty;
       final currentMin = minByDifficulty[diff];
@@ -248,7 +279,7 @@ class PuzzleGenerator {
     return List<int>.generate(entries.length, (i) {
       final entry = entries[i].entry;
       final count = usageCounts[entry.id] ?? 0;
-      return count - (minByDifficulty[entry.difficulty] ?? 0);
+      return max(0, count - (minByDifficulty[entry.difficulty] ?? 0));
     }, growable: false);
   }
 
@@ -305,18 +336,108 @@ class PuzzleGenerator {
     return score;
   }
 
+  /// Marks each pool entry that belongs to a character-sharing component of
+  /// size at least [GameMode.minEntriesPerComponent].
+  List<bool> _buildViableComponentFlags(List<_IndexedEntry> entries) {
+    final n = entries.length;
+    final charToEntries = <String, List<int>>{};
+    for (var i = 0; i < n; i++) {
+      for (final char in entries[i].chars.toSet()) {
+        charToEntries.putIfAbsent(char, () => <int>[]).add(i);
+      }
+    }
+
+    final visited = List<bool>.filled(n, false);
+    final viable = List<bool>.filled(n, false);
+    final stack = <int>[];
+    final component = <int>[];
+
+    for (var i = 0; i < n; i++) {
+      if (visited[i]) continue;
+      visited[i] = true;
+      stack.add(i);
+      component.clear();
+      while (stack.isNotEmpty) {
+        final curr = stack.removeLast();
+        component.add(curr);
+        for (final char in entries[curr].chars) {
+          final neighbors = charToEntries[char];
+          if (neighbors == null) continue;
+          for (final next in neighbors) {
+            if (!visited[next]) {
+              visited[next] = true;
+              stack.add(next);
+            }
+          }
+        }
+      }
+      if (component.length >= GameMode.minEntriesPerComponent) {
+        for (final idx in component) {
+          viable[idx] = true;
+        }
+      }
+    }
+    return viable;
+  }
+
+  Map<Difficulty, List<_IndexedEntry>> _buildRankedByDifficulty({
+    required List<_IndexedEntry> entries,
+    required List<int> connectivityByIndex,
+    required List<bool> inViableComponent,
+    required List<int>? excessUsageByIndex,
+    required bool preferLowConnectivity,
+  }) {
+    final byDifficulty = <Difficulty, List<_IndexedEntry>>{
+      Difficulty.easy: <_IndexedEntry>[],
+      Difficulty.medium: <_IndexedEntry>[],
+      Difficulty.hard: <_IndexedEntry>[],
+    };
+    for (final indexed in entries) {
+      if (!inViableComponent[indexed.index]) continue;
+      byDifficulty[indexed.entry.difficulty]!.add(indexed);
+    }
+    for (final list in byDifficulty.values) {
+      list.sort((a, b) {
+        if (excessUsageByIndex != null) {
+          final usageCmp = excessUsageByIndex[a.index].compareTo(
+            excessUsageByIndex[b.index],
+          );
+          if (usageCmp != 0) return usageCmp;
+        }
+        final connCmp = preferLowConnectivity
+            ? connectivityByIndex[a.index].compareTo(
+                connectivityByIndex[b.index],
+              )
+            : connectivityByIndex[b.index].compareTo(
+                connectivityByIndex[a.index],
+              );
+        return connCmp != 0 ? connCmp : a.index.compareTo(b.index);
+      });
+    }
+    return byDifficulty;
+  }
+
   bool _search({
     required _SearchState state,
     required List<_IndexedEntry> entries,
     required Map<(Difficulty, String), List<_CharOccurrence>> charIndex,
     required Map<String, int> charFrequency,
+    required List<int> connectivityByIndex,
+    required Map<Difficulty, List<_IndexedEntry>> connectableByDifficulty,
+    required Map<Difficulty, List<_IndexedEntry>>? lowUsageByDifficulty,
     required List<int>? excessUsageByIndex,
     required bool forbidTagOverlap,
     required Random rng,
     required _SearchBudget budget,
   }) {
+    final comp = state.analyzeComponents();
     if (state.placements.length == GameMode.requiredEntryCount) {
-      return true;
+      return comp.count <= GameMode.maxConnectedComponents && comp.deficit == 0;
+    }
+    final remainingSlots =
+        GameMode.requiredEntryCount - state.placements.length;
+    if (comp.count > 1 && comp.deficit > remainingSlots) {
+      return false;
     }
     if (!budget.consume()) {
       return false;
@@ -324,8 +445,13 @@ class PuzzleGenerator {
 
     final candidates = _collectCandidates(
       state: state,
+      comp: comp,
+      remainingSlots: remainingSlots,
       charIndex: charIndex,
       charFrequency: charFrequency,
+      connectivityByIndex: connectivityByIndex,
+      connectableByDifficulty: connectableByDifficulty,
+      lowUsageByDifficulty: lowUsageByDifficulty,
       excessUsageByIndex: excessUsageByIndex,
       forbidTagOverlap: forbidTagOverlap,
       rng: rng,
@@ -369,6 +495,9 @@ class PuzzleGenerator {
         entries: entries,
         charIndex: charIndex,
         charFrequency: charFrequency,
+        connectivityByIndex: connectivityByIndex,
+        connectableByDifficulty: connectableByDifficulty,
+        lowUsageByDifficulty: lowUsageByDifficulty,
         excessUsageByIndex: excessUsageByIndex,
         forbidTagOverlap: forbidTagOverlap,
         rng: rng,
@@ -384,8 +513,13 @@ class PuzzleGenerator {
 
   List<_CandidatePlacement> _collectCandidates({
     required _SearchState state,
+    required _ComponentAnalysis comp,
+    required int remainingSlots,
     required Map<(Difficulty, String), List<_CharOccurrence>> charIndex,
     required Map<String, int> charFrequency,
+    required List<int> connectivityByIndex,
+    required Map<Difficulty, List<_IndexedEntry>> connectableByDifficulty,
+    required Map<Difficulty, List<_IndexedEntry>>? lowUsageByDifficulty,
     required List<int>? excessUsageByIndex,
     required bool forbidTagOverlap,
     required Random rng,
@@ -455,13 +589,17 @@ class PuzzleGenerator {
 
             final score = _evaluatePlacement(
               state: state,
+              comp: comp,
+              remainingSlots: remainingSlots,
               indexed: indexed,
               direction: direction,
               startRow: startRow,
               startCol: startCol,
               charFrequency: charFrequency,
+              connectivityScore: connectivityByIndex[indexed.index],
               excessUsage: excessUsageByIndex?[indexed.index] ?? 0,
               forbidTagOverlap: forbidTagOverlap,
+              allowDetached: false,
               rng: rng,
             );
             if (score != null) {
@@ -482,7 +620,304 @@ class PuzzleGenerator {
       }
     }
 
+    // A second connected component may only start once component 1 has at
+    // least [GameMode.minEntriesPerComponent] entries and enough remaining
+    // slots exist for component 2 to also reach that minimum.
+    final canStartSecondComponent =
+        comp.count < GameMode.maxConnectedComponents &&
+        state.placements.length >= GameMode.minEntriesPerComponent &&
+        remainingSlots >= GameMode.minEntriesPerComponent;
+    if (canStartSecondComponent) {
+      final rescueMode = candidates.isEmpty;
+      final proactiveWindow =
+          lowUsageByDifficulty != null && state.placements.length >= 8;
+      if (rescueMode || proactiveWindow) {
+        _collectDetachedCandidates(
+          state: state,
+          comp: comp,
+          remainingSlots: remainingSlots,
+          neededDifficulties: neededDifficulties,
+          rankedByDifficulty: rescueMode
+              ? connectableByDifficulty
+              : lowUsageByDifficulty!,
+          allowedDirections: allowedDirections,
+          charFrequency: charFrequency,
+          connectivityByIndex: connectivityByIndex,
+          excessUsageByIndex: excessUsageByIndex,
+          forbidTagOverlap: forbidTagOverlap,
+          rescueMode: rescueMode,
+          rng: rng,
+          outCandidates: candidates,
+        );
+      }
+    }
+
     return candidates;
+  }
+
+  void _collectDetachedCandidates({
+    required _SearchState state,
+    required _ComponentAnalysis comp,
+    required int remainingSlots,
+    required List<Difficulty> neededDifficulties,
+    required List<Direction> allowedDirections,
+    required Map<Difficulty, List<_IndexedEntry>> rankedByDifficulty,
+    required Map<String, int> charFrequency,
+    required List<int> connectivityByIndex,
+    required List<int>? excessUsageByIndex,
+    required bool forbidTagOverlap,
+    required bool rescueMode,
+    required Random rng,
+    required List<_CandidatePlacement> outCandidates,
+  }) {
+    final maxPerDifficulty = rescueMode ? 6 : 4;
+    for (final difficulty in neededDifficulties) {
+      final list = rankedByDifficulty[difficulty];
+      if (list == null || list.isEmpty) continue;
+
+      var added = 0;
+      if (rescueMode || excessUsageByIndex == null) {
+        final startOffset = list.length > maxPerDifficulty
+            ? rng.nextInt(min(list.length, maxPerDifficulty * 3))
+            : 0;
+        final scanLimit = min(list.length, maxPerDifficulty * 4);
+        for (
+          var step = 0;
+          step < scanLimit && added < maxPerDifficulty;
+          step++
+        ) {
+          final indexed = list[(startOffset + step) % list.length];
+          if (state.usedEntryIndices.contains(indexed.index)) continue;
+          if (state.categoryCount(indexed.entry.category) >=
+              maxEntriesPerCategory) {
+            continue;
+          }
+          if (forbidTagOverlap && state.hasOverlappingTag(indexed.entry)) {
+            continue;
+          }
+          final placement = _bestDetachedAcrossDirections(
+            state: state,
+            comp: comp,
+            remainingSlots: remainingSlots,
+            indexed: indexed,
+            allowedDirections: allowedDirections,
+            charFrequency: charFrequency,
+            connectivityScore: connectivityByIndex[indexed.index],
+            excessUsage: excessUsageByIndex?[indexed.index] ?? 0,
+            forbidTagOverlap: forbidTagOverlap,
+            rng: rng,
+          );
+          if (placement != null) {
+            outCandidates.add(placement);
+            added++;
+          }
+        }
+        continue;
+      }
+
+      // In proactive mode, strictly prioritize excessUsage == 0 before
+      // excessUsage == 1 so zero-excess entries lift the tier minimum quickly.
+      var cursor = 0;
+      for (
+        var targetExcess = 0;
+        targetExcess <= 1 && added < maxPerDifficulty;
+        targetExcess++
+      ) {
+        final groupStart = cursor;
+        while (cursor < list.length &&
+            excessUsageByIndex[list[cursor].index] == targetExcess) {
+          cursor++;
+        }
+        final groupLen = cursor - groupStart;
+        if (groupLen == 0) continue;
+
+        final startOffset = groupLen > maxPerDifficulty
+            ? rng.nextInt(groupLen)
+            : 0;
+        for (
+          var step = 0;
+          step < groupLen && added < maxPerDifficulty;
+          step++
+        ) {
+          final indexed = list[groupStart + ((startOffset + step) % groupLen)];
+          if (state.usedEntryIndices.contains(indexed.index)) continue;
+          if (state.categoryCount(indexed.entry.category) >=
+              maxEntriesPerCategory) {
+            continue;
+          }
+          if (forbidTagOverlap && state.hasOverlappingTag(indexed.entry)) {
+            continue;
+          }
+          final placement = _bestDetachedAcrossDirections(
+            state: state,
+            comp: comp,
+            remainingSlots: remainingSlots,
+            indexed: indexed,
+            allowedDirections: allowedDirections,
+            charFrequency: charFrequency,
+            connectivityScore: connectivityByIndex[indexed.index],
+            excessUsage: targetExcess,
+            forbidTagOverlap: forbidTagOverlap,
+            rng: rng,
+          );
+          if (placement != null) {
+            outCandidates.add(placement);
+            added++;
+          }
+        }
+      }
+    }
+  }
+
+  _CandidatePlacement? _bestDetachedAcrossDirections({
+    required _SearchState state,
+    required _ComponentAnalysis comp,
+    required int remainingSlots,
+    required _IndexedEntry indexed,
+    required List<Direction> allowedDirections,
+    required Map<String, int> charFrequency,
+    required int connectivityScore,
+    required int excessUsage,
+    required bool forbidTagOverlap,
+    required Random rng,
+  }) {
+    _CandidatePlacement? bestForEntry;
+    for (final direction in allowedDirections) {
+      final placement = _findBestDetachedPlacement(
+        state: state,
+        comp: comp,
+        remainingSlots: remainingSlots,
+        indexed: indexed,
+        direction: direction,
+        charFrequency: charFrequency,
+        connectivityScore: connectivityScore,
+        excessUsage: excessUsage,
+        forbidTagOverlap: forbidTagOverlap,
+        rng: rng,
+      );
+      if (placement != null &&
+          (bestForEntry == null || placement.score > bestForEntry.score)) {
+        bestForEntry = placement;
+      }
+    }
+    return bestForEntry;
+  }
+
+  _CandidatePlacement? _findBestDetachedPlacement({
+    required _SearchState state,
+    required _ComponentAnalysis comp,
+    required int remainingSlots,
+    required _IndexedEntry indexed,
+    required Direction direction,
+    required Map<String, int> charFrequency,
+    required int connectivityScore,
+    required int excessUsage,
+    required bool forbidTagOverlap,
+    required Random rng,
+  }) {
+    final len = indexed.chars.length;
+    final rowSpan = direction == Direction.down ? len - 1 : 0;
+    final colSpan = direction == Direction.across ? len - 1 : 0;
+
+    final minValidRow = max(
+      state.maxRow - GameMode.maxGridDimension + 1,
+      state.minRow - 2 - rowSpan,
+    );
+    final maxValidRow = min(
+      state.minRow + GameMode.maxGridDimension - 1 - rowSpan,
+      state.maxRow + 2,
+    );
+    final minValidCol = max(
+      state.maxCol - GameMode.maxGridDimension + 1,
+      state.minCol - 2 - colSpan,
+    );
+    final maxValidCol = min(
+      state.minCol + GameMode.maxGridDimension - 1 - colSpan,
+      state.maxCol + 2,
+    );
+    if (minValidRow > maxValidRow || minValidCol > maxValidCol) {
+      return null;
+    }
+
+    _CandidatePlacement? best;
+
+    void tryPos(int r, int c) {
+      if (r < minValidRow ||
+          r > maxValidRow ||
+          c < minValidCol ||
+          c > maxValidCol) {
+        return;
+      }
+      final score = _evaluatePlacement(
+        state: state,
+        comp: comp,
+        remainingSlots: remainingSlots,
+        indexed: indexed,
+        direction: direction,
+        startRow: r,
+        startCol: c,
+        charFrequency: charFrequency,
+        connectivityScore: connectivityScore,
+        excessUsage: excessUsage,
+        forbidTagOverlap: forbidTagOverlap,
+        allowDetached: true,
+        rng: rng,
+      );
+      if (score != null && (best == null || score > best!.score)) {
+        best = _CandidatePlacement(
+          indexed: indexed,
+          direction: direction,
+          row: r,
+          col: c,
+          score: score,
+        );
+      }
+    }
+
+    // Prefer compact border strips 2 cells outside the current bounding box so
+    // the second component has open space to grow to at least
+    // GameMode.minEntriesPerComponent entries without colliding with
+    // component 1.
+    final topRow = state.minRow - 2 - rowSpan;
+    final bottomRow = state.maxRow + 2;
+    final leftCol = state.minCol - 2 - colSpan;
+    final rightCol = state.maxCol + 2;
+
+    for (
+      var c = max(minValidCol, state.minCol);
+      c <= min(maxValidCol, state.maxCol);
+      c += 2
+    ) {
+      tryPos(topRow, c);
+      tryPos(bottomRow, c);
+    }
+    for (
+      var r = max(minValidRow, state.minRow);
+      r <= min(maxValidRow, state.maxRow);
+      r += 2
+    ) {
+      tryPos(r, leftCol);
+      tryPos(r, rightCol);
+    }
+    if (best != null) {
+      return best;
+    }
+
+    // Fall back to interior pockets when the bounding box is already near
+    // 25x25 and cannot expand outward.
+    final innerMinRow = max(minValidRow, state.minRow);
+    final innerMaxRow = min(maxValidRow, state.maxRow - rowSpan);
+    final innerMinCol = max(minValidCol, state.minCol);
+    final innerMaxCol = min(maxValidCol, state.maxCol - colSpan);
+    var innerFound = 0;
+    for (var r = innerMinRow; r <= innerMaxRow && innerFound < 3; r++) {
+      for (var c = innerMinCol; c <= innerMaxCol && innerFound < 3; c++) {
+        final prev = best;
+        tryPos(r, c);
+        if (best != prev) innerFound++;
+      }
+    }
+    return best;
   }
 
   /// Validates placing [indexed] at `(startRow, startCol)` in [direction]
@@ -490,13 +925,17 @@ class PuzzleGenerator {
   /// priority score, or `null` if invalid.
   double? _evaluatePlacement({
     required _SearchState state,
+    required _ComponentAnalysis comp,
+    required int remainingSlots,
     required _IndexedEntry indexed,
     required Direction direction,
     required int startRow,
     required int startCol,
     required Map<String, int> charFrequency,
+    required int connectivityScore,
     required int excessUsage,
     required bool forbidTagOverlap,
+    required bool allowDetached,
     required Random rng,
   }) {
     final categoryCount = state.categoryCount(indexed.entry.category);
@@ -570,7 +1009,25 @@ class PuzzleGenerator {
       }
     }
 
-    if (intersections == 0) return null;
+    if (intersections == 0 && !allowDetached) return null;
+
+    var undersizedComponentBonus = 0.0;
+    if (intersections > 0 && comp.count > 1 && comp.undersizedMask != 0) {
+      final touchesUndersized = state.intersectsMask(
+        direction: direction,
+        row: startRow,
+        col: startCol,
+        endRow: endRow,
+        endCol: endCol,
+        mask: comp.undersizedMask,
+      );
+      if (comp.deficit >= remainingSlots && !touchesUndersized) {
+        return null;
+      }
+      if (touchesUndersized) {
+        undersizedComponentBonus = 18.0;
+      }
+    }
 
     final oldHeight = state.maxRow - state.minRow + 1;
     final oldWidth = state.maxCol - state.minCol + 1;
@@ -609,6 +1066,13 @@ class PuzzleGenerator {
     // that starves connectable entries in that tier out of the branching factor.
     final usagePenalty = min(excessUsage, 4) * 5.0;
 
+    // Detached placements (starting a second component) carry a baseline
+    // penalty so connected placements remain preferred, while letting
+    // under-used low-connectivity entries seed a 4+ entry second component.
+    final detachedAdjustment = intersections == 0
+        ? (excessUsage == 0 ? (connectivityScore <= 8 ? 4.0 : -4.0) : -12.0)
+        : 0.0;
+
     return intersections * 12.0 -
         areaExpansion * 1.4 -
         aspectPenalty +
@@ -618,6 +1082,8 @@ class PuzzleGenerator {
         tagOverlapPenalty +
         addedOpenConnectivity * 0.35 -
         usagePenalty +
+        detachedAdjustment +
+        undersizedComponentBonus +
         rng.nextDouble() * 3.0;
   }
 
@@ -777,6 +1243,8 @@ class _SearchBudget {
   }
 }
 
+typedef _ComponentAnalysis = ({int count, int deficit, int undersizedMask});
+
 class _SearchState {
   _SearchState({required GameMode mode, required this.availableByDifficulty})
     : remainingNeed = <Difficulty, int>{
@@ -803,6 +1271,101 @@ class _SearchState {
   int maxCol = 0;
 
   int categoryCount(LexiconCategory category) => categoryCounts[category] ?? 0;
+
+  /// Analyzes the connected components among [placements], returning the
+  /// component count, the total entries still needed to bring every component
+  /// up to [GameMode.minEntriesPerComponent], and a bitmask of placements
+  /// belonging to currently undersized components.
+  _ComponentAnalysis analyzeComponents() {
+    final count = placements.length;
+    if (count == 0) {
+      return (count: 0, deficit: 0, undersizedMask: 0);
+    }
+    if (count == 1) {
+      return (
+        count: 1,
+        deficit: max(0, GameMode.minEntriesPerComponent - 1),
+        undersizedMask: 1,
+      );
+    }
+    var visited = 0;
+    var components = 0;
+    var deficit = 0;
+    var undersizedMask = 0;
+    for (var i = 0; i < count; i++) {
+      final startBit = 1 << i;
+      if ((visited & startBit) != 0) continue;
+      components++;
+      visited |= startBit;
+      var compMask = startBit;
+      var compSize = 1;
+      var frontier = startBit;
+      while (frontier != 0) {
+        final lsb = frontier & -frontier;
+        frontier ^= lsb;
+        final curr = lsb.bitLength - 1;
+        final a = placements[curr];
+        for (var j = 0; j < count; j++) {
+          final bit = 1 << j;
+          if ((visited & bit) != 0) continue;
+          if (_placementsIntersect(a, placements[j])) {
+            visited |= bit;
+            compMask |= bit;
+            compSize++;
+            frontier |= bit;
+          }
+        }
+      }
+      if (compSize < GameMode.minEntriesPerComponent) {
+        deficit += GameMode.minEntriesPerComponent - compSize;
+        undersizedMask |= compMask;
+      }
+    }
+    return (
+      count: components,
+      deficit: deficit,
+      undersizedMask: undersizedMask,
+    );
+  }
+
+  /// Returns true if the candidate segment intersects any placement in [mask].
+  bool intersectsMask({
+    required Direction direction,
+    required int row,
+    required int col,
+    required int endRow,
+    required int endCol,
+    required int mask,
+  }) {
+    var remaining = mask;
+    while (remaining != 0) {
+      final lsb = remaining & -remaining;
+      remaining ^= lsb;
+      final existing = placements[lsb.bitLength - 1];
+      if (existing.direction == direction) continue;
+      final intersects = direction == Direction.across
+          ? (existing.row <= row &&
+                row <= existing.endRow &&
+                col <= existing.col &&
+                existing.col <= endCol)
+          : (row <= existing.row &&
+                existing.row <= endRow &&
+                existing.col <= col &&
+                col <= existing.endCol);
+      if (intersects) return true;
+    }
+    return false;
+  }
+
+  static bool _placementsIntersect(_PendingPlacement a, _PendingPlacement b) {
+    if (a.direction == b.direction) return false;
+    final across = a.direction == Direction.across ? a : b;
+    final down = a.direction == Direction.down ? a : b;
+    return down.row <= across.row &&
+        across.row <= down.endRow &&
+        across.col <= down.col &&
+        down.col <= across.endCol;
+  }
 
   bool hasOverlappingTag(LexiconEntry entry) {
     for (final tag in entry.tags) {
