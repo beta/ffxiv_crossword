@@ -388,7 +388,7 @@ class _ClueRow extends StatelessWidget {
                   children: <InlineSpan>[
                     TextSpan(text: entry.clue),
                     TextSpan(
-                      text: ' (${entry.length}字)',
+                      text: ' (${entry.length} 字)',
                       style: TextStyle(
                         fontSize: 12,
                         color: scheme.onSurfaceVariant,

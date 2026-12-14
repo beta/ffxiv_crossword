@@ -1325,7 +1325,7 @@ class _ActiveClueBanner extends StatelessWidget {
                           ),
                         ),
                       ),
-                      TextSpan(text: '${entry.clue}（${entry.length}字）'),
+                      TextSpan(text: '${entry.clue}（${entry.length} 字）'),
                       WidgetSpan(
                         alignment: PlaceholderAlignment.middle,
                         child: Padding(
@@ -1462,7 +1462,7 @@ class _MobileEntryInputBar extends StatelessWidget {
                     filled: true,
                     fillColor: scheme.surface,
                     hintText: '输入 ${entry.length} 字答案',
-                    suffixText: '$charCount/${entry.length}字',
+                    suffixText: '$charCount/${entry.length} 字',
                     suffixStyle: Theme.of(context).textTheme.labelMedium
                         ?.copyWith(
                           color: charCount == entry.length
